@@ -36,6 +36,12 @@ def index_html(required_files):
     )
 
 
+def is_lesson_image(path):
+    # Lesson images live in <lesson-id>-img/ next to <lesson-id>.html and are not pages.
+    folder = path.parent
+    return folder.name.endswith("-img") and (folder.parent / f"{folder.name[:-4]}.html").is_file()
+
+
 def main():
     argument_parser = argparse.ArgumentParser()
     argument_parser.add_argument("--fix", action="store_true")
@@ -44,7 +50,7 @@ def main():
     required_files = {
         path.relative_to(SITE)
         for path in SITE.rglob("*")
-        if path.is_file() and path != INDEX
+        if path.is_file() and path != INDEX and not is_lesson_image(path)
     }
     if args.fix:
         INDEX.write_text(index_html(required_files), encoding="utf-8")

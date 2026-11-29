@@ -56,7 +56,17 @@ const historySubject = {
     compareResults,
     validRecord: row => Object.hasOwn(MODES, row.mode) && Number.isFinite(row.total) && row.total >= 0 &&
         Number.isFinite(row.duration) && row.duration >= 0 && Number.isInteger(row.grade) && row.grade >= 1 && row.grade <= 5,
-    renderLearning({ $, node, paragraphs, hint, heading }, lesson) {
+    renderLearning({ $, node, paragraphs, hint, heading, figure }, lesson) {
+        const topicFigure = lesson.topicImage && figure(lesson.topicImage);
+        const chunkFigures = lesson.chunks.map(chunk => chunk.image && figure(chunk.image));
+        if (topicFigure || chunkFigures.some(Boolean)) {
+            const intro = node('section', undefined, 'learning-intro');
+            intro.setAttribute('aria-label', 'Úvod k učivu');
+            if (topicFigure) intro.append(topicFigure);
+            intro.append(node('p', 'Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové prameny.', 'ai-note'));
+            $('learning-content').append(intro);
+        }
+        let portraits = 0;
         const chunks = node('div');
         chunks.id = 'chunks';
         lesson.chunks.forEach((chunk, index) => {
@@ -64,10 +74,13 @@ const historySubject = {
             article.id = `learning-chunk-${index}`;
             article.dataset.learningCard = 'true';
             article.tabIndex = -1;
-            article.append(heading(chunk.heading, chunk.icon, '🏰'),
+            const image = chunkFigures[index];
+            const portrait = image?.classList.contains('lesson-figure-portrait');
+            if (portrait) image.classList.add(portraits++ % 2 ? 'lesson-figure-start' : 'lesson-figure-end');
+            article.append(heading(chunk.heading, chunk.icon, '🏰'), ...(portrait ? [image] : []),
                 hint(chunk.sentences.join(' '), chunk.explanation, 'p', {
                     prompt: `chunks.${index}.sentences`, explanation: `chunks.${index}.explanation`
-                }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`));
+                }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`), ...(image && !portrait ? [image] : []));
             chunks.append(article);
         });
         $('learning-content').append(chunks);

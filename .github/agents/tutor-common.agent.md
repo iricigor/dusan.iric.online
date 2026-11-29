@@ -96,6 +96,8 @@ wait for explicit confirmation to start implementation.
   reviewed dates only when useful, or intentionally omit the timeline.
 - Save draft JSON and output HTML in the caller's session artifact directory,
   outside the repository. Use absolute paths in handoffs and user-facing results.
+  History lessons with AI illustrations keep their images in `<lesson-id>-img`
+  next to `<lesson-id>.html`; see tutor-history.
   Do not overwrite an existing artifact without permission for that exact file.
 - Request `build` from `tutor-website`. It validates, generates and performs
   technical page checks for Původní text, Učit se and Hrát si, including the
@@ -121,5 +123,8 @@ wait for explicit confirmation to start implementation.
   of both the page and publication before copying to `site`, committing a
   generated lesson or opening a publication PR. Tooling approval is not page
   approval. The website helper never publishes.
+- A lesson with images is published as `<lesson-id>.html` together with its
+  whole `<lesson-id>-img` folder in the same `site` directory; never rename one
+  without the other. The site index omits these image folders.
 - Leave the independent `gems` workflow and existing published pages unchanged
   during draft creation or agent/tooling changes.

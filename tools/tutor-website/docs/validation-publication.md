@@ -149,4 +149,6 @@ or that a local English voice is installed. Disclose actual audio-review limits.
 Drafts remain in session artifacts. Give the user the absolute HTML path and
 request review/explicit approval. Only after approval may the calling subject
 workflow copy HTML to `site`, update its index and open a publication PR.
+History pages with images are copied together with their `<lesson-id>-img`
+folder into the same `site` directory ([History lesson images](images.md#publication)).
 Tooling PR approval is not approval of generated teaching material.

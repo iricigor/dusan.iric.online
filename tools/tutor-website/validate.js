@@ -4,6 +4,7 @@ const { schemaErrors } = require('./schema.js');
 const schema = require('./lesson.schema.json');
 const { parseNumber, parseInput, compare, evaluate, normalizeLanguage, knownWords } = require('./assessment.js');
 const { authored } = require('./highlights.js');
+const { referencedImages } = require('./images.js');
 const { PROGRESSIVE_MINIMUM, PROGRESSIVE_MEDIUM_MINIMUM } = require('./maths.js');
 
 function validateAssessment(policy, location, errors, subject) {
@@ -233,6 +234,13 @@ function validateLesson(subject, lesson) {
             ranges.set(correction.section, sectionRanges);
         });
     }
+    const images = referencedImages(lesson);
+    if (images.length && subject !== 'history') images.forEach(({ at }) => errors.push(`${at}: lesson images are currently history-only`));
+    const seenImages = new Set();
+    images.forEach(({ file, at }) => {
+        if (seenImages.has(file)) errors.push(`${at}: each image file may be used only once`);
+        seenImages.add(file);
+    });
     if (errors.length) throw new Error(`${label}:\n${errors.join('\n')}`);
     return lesson;
 }

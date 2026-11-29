@@ -1,7 +1,8 @@
 # Internal tutor website generator
 
 Requires Node.js 22+. No npm packages, Python, AI keys, runtime network, or
-external page assets. `tutor-website` remains internal-only; subject tutors own
+external page assets, except optional history images stored beside the page
+(see [History lesson images](docs/images.md)). `tutor-website` remains internal-only; subject tutors own
 educational content, Czech-language review, rendered educational review and
 publication approval. The website helper owns technical review of generated pages.
 Never change `gems` for this workflow.
@@ -67,6 +68,10 @@ See [Shared page behavior and ownership](docs/page-behavior.md#motivation-semant
 ### Learning progress and optional history timeline
 
 See [Shared page behavior and ownership](docs/page-behavior.md#learning-progress-and-optional-history-timeline).
+
+### Optional history images
+
+See [History lesson images](docs/images.md#files-and-naming) for AI illustrations, the `<lesson-id>-img` folder, manifest, WebP limits, conversion and publication.
 
 ### Authored and child-added inline highlighting
 

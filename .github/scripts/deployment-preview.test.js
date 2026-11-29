@@ -69,6 +69,15 @@ test('one changed file creates one comment with both links and an encoded file p
     assert.equal(args[5], `body=<!-- deployment-preview -->\n[Open the stage site](${siteUrl})\n\n[Open the changed file preview](${siteUrl}history/a%20lesson%20%231.html)`);
 });
 
+test('lesson image folders do not hide the direct link to their published page', () => {
+    const args = writes([
+        { filename: 'site/test/bila-hora.html', status: 'added' },
+        { filename: 'site/test/bila-hora-img/topic.webp', status: 'added' },
+        { filename: 'site/test/bila-hora-img/manifest.json', status: 'added' }
+    ]);
+    assert.equal(args[5], `body=<!-- deployment-preview -->\n[Open the stage site](${siteUrl})\n\n[Open the changed file preview](${siteUrl}test/bila-hora.html)`);
+});
+
 test('zero or multiple preview files keep the stage link and remove the direct link on update', () => {
     for (const files of [[], [
         { filename: 'site/a.html', status: 'modified' },
