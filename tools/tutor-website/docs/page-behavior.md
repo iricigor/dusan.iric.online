@@ -164,8 +164,8 @@ accessible field description; validation errors stay visible. The redundant
 privacy paragraph is omitted from setup; session-local storage remains unchanged.
 The mobile theme switch stays alongside the lesson identity, never in a
 standalone row above it. Tabs have the same full-width layout across all views.
-In Učit se, two icon-only `Rozbalit vše` / `Sbalit vše` controls sit in a separate
-toolbar below the tab bar, alongside highlighting tools, with Czech tooltips, accessible labels
+In Učit se, two icon-only `Rozbalit vše` / `Sbalit vše` controls sit in the
+lesson toolbar, alongside highlighting tools, with Czech tooltips, accessible labels
 and 44px targets. They affect only learning
 hints, steps, answers and explanations, never the glossary or quiz disclosures.
 Individual disclosures remain independently operable. Hints use a centered,
@@ -180,6 +180,47 @@ the explanation. Native step/result/solution reveals
 retain descriptive labels in compact, borderless numbered lists; touch targets
 remain 44px on coarse pointers. All hints, steps, results and solutions start
 collapsed in both subjects; the main lesson text stays visible.
+
+### Wide layout, reading measure and compact header
+
+The shared shell (header, tab row and lesson panel) is at most 1400px wide.
+From 1280px, the shell keeps at least 44px plus 1rem free on each side, so the glossary
+bookmark always sits outside the lesson panel instead of covering the timeline.
+Running text in Původní text and Učit se (paragraphs, list items, quotations,
+source text and callouts) is capped at `--measure` (46em, about 90–100 characters
+per line, measured ~95 at 1.1rem). Longer lines are deliberately avoided; the extra width goes
+to cards, images, tables, the timeline and the quiz instead. On screens 1024px and wider:
+
+- Landscape lesson images may be up to 32rem tall (26rem below 1024px);
+  portrait figures may be up to 19rem wide (15rem below 1024px).
+- With a timeline, the lesson column is at most 54rem and the timeline rail takes the
+  remaining width up to 26rem, so event labels rarely wrap.
+- Multiple-choice quiz answers form two equal columns; typed answers stay one column.
+- The lesson toolbar (highlighting, expand/collapse or quiz cog) sits at the right end of
+  the tab row. In Učit se, the learning progress segments and counter occupy the space
+  between the tabs and the toolbar. Between 1024px and 1279px only the numeric counter
+  (e.g. `3/7`) is visible; the progressbar keeps its full accessible value text.
+
+Narrower screens keep the toolbar and progress strip in their own rows below the tabs.
+
+After the page scrolls past the height the title row would save, the header becomes compact
+at every width: a 32px logo and a single-line ellipsized title (badge hidden up to 550px),
+without the subtitle. The runtime adds the saved height as the header's bottom margin, so the
+document height and content position never jump, and it expands again near the top.
+Programmatic scrolling (progress segments, timeline nodes, quiz questions and results) predicts
+the header height at the destination, so the target sits 16px below the visible header.
+A card navigated to near the end of the page, where it cannot reach the top, stays the active
+segment while it remains visible, until the learner scrolls with wheel, touch or keyboard.
+Theme, voice and all controls keep their 44px targets and labels in both states.
+
+Measured header heights (example lessons, 1870×900; Učit se with a timeline):
+
+| State | Before | After |
+|---|---|---|
+| Top of page, Učit se | 262px | 145px |
+| Top of page, Původní text / Hrát si | 202px | 145px |
+| Scrolled | 262px / 202px | 102px |
+| Phone 390px, Učit se (top / scrolled) | 297px | 291px / 204px |
 
 ### Learning progress and optional history timeline
 
@@ -321,7 +362,8 @@ Motivational subtitles use the subject accent, not purple. The transparent ident
 mark sits to the left, vertically centered against the combined title/subtitle
 block; the theme switch stays to the right and tabs remain below.
 The theme switch remains beside this block even on small phones, without
-a standalone row. The tools occupy their own toolbar below the full-width tabs.
+a standalone row. The lesson toolbar sits at the right end of the tab row on
+screens 1024px and wider, and in its own row below the full-width tabs on narrower screens.
 Trusted subject selectors in the one shared stylesheet provide sepia/amber
 history accents and blue/teal maths accents. Softly visible CSS-only paper grain or
 graph-paper backgrounds cover entire original/learning cards, including headings
@@ -332,7 +374,7 @@ Fun facts use warm golden/amber boxes, rounded icon badges and CSS-only sparkles
 Other semantic callouts retain their own styling. Quiz/results
 backgrounds remain neutral; no lesson-supplied CSS or external assets are used.
 
-A subdued, smaller cog in the separate toolbar below the tab bar toggles native quiz tools
+A subdued, smaller cog in the lesson toolbar toggles native quiz tools
 only in Hrát si, in the same action area as learning expand/collapse controls.
 It remains keyboard-accessible with a 44px target and brightens on focus/hover.
 `Stáhnout lekci (JSON)` downloads the complete embedded lesson locally as UTF-8
@@ -487,7 +529,7 @@ the package archive nor existing published lessons is changed by this integratio
 
 | Gems detail | Shared generator decision |
 |---|---|
-| Wide desktop shell and learning/glossary columns | A 1120px maximum shared shell and a bookmark-triggered overlay glossary drawer, with no reserved column; original text fills its card's inner width |
+| Wide desktop shell and learning/glossary columns | A 1400px maximum shared shell and a bookmark-triggered overlay glossary drawer, with no reserved column; original text fills its card's inner width up to the shared ~95-character reading measure |
 | Subject/audience badges and prominent active tabs | Subject badge retained, audience badge omitted; attached icon-and-label tabs use selected states, keyboard navigation and labelled panels |
 | Difficulty cards, on-demand hints and grade banner | Adapted in the common CSS; inline hint buttons expose expanded state and control explanations; all learning help starts collapsed |
 | Question progress and running score | Shared status header and labelled native progress bar; counts submitted tasks and sums adapter-awarded points, including history bonuses and maths partial credit |

@@ -1,6 +1,6 @@
 'use strict';
 
-function initializeLearning(lesson, document) {
+function initializeLearning(lesson, document, stickyHeader) {
     const $ = id => document.getElementById(id);
     const node = (tag, text, className) => {
         const element = document.createElement(tag);
@@ -17,6 +17,7 @@ function initializeLearning(lesson, document) {
     let activeCardId;
     let selectedTimelineRow;
     let mousePosition;
+    let navigatedCard;
     const cardHeading = card => card.querySelector('h2, h3').textContent;
     const sync = () => {
         cards.forEach((card, index) => {
@@ -26,7 +27,8 @@ function initializeLearning(lesson, document) {
             segments[index].setAttribute('aria-label', `${cardHeading(card)}: ${complete ? 'prozkoumáno' : 'neprozkoumáno'}`);
             controls[index].checked = complete;
         });
-        $('learning-counter').textContent = `${explored.size}/${cards.length} Prozkoumáno`;
+        $('learning-counter').replaceChildren(document.createTextNode(`${explored.size}/${cards.length} `),
+            node('span', 'Prozkoumáno', 'counter-label'));
         $('learning-counter').setAttribute('aria-valuenow', String(explored.size));
         $('learning-counter').setAttribute('aria-valuetext', $('learning-counter').textContent);
         const fraction = cards.length ? explored.size / cards.length : 0;
@@ -78,9 +80,13 @@ function initializeLearning(lesson, document) {
     };
     const focusCard = (card, row) => {
         selectedTimelineRow = row;
-        card.style.scrollMarginTop = `${offset()}px`;
+        navigatedCard = card;
+        offset();
+        card.style.scrollMarginTop = `${stickyHeader.heightFor(card) + 16}px`;
         card.focus({ preventScroll: true });
         card.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        // Instant scrolls update the header now; smooth scrolls update it from scroll events.
+        stickyHeader.sync();
         setActive(card.id, row);
     };
     if (lesson.timeline?.length) {
@@ -196,7 +202,11 @@ function initializeLearning(lesson, document) {
         const top = offset();
         const hovered = mousePosition && document.elementFromPoint(mousePosition.x, mousePosition.y)
             ?.closest('[data-learning-card]');
-        const card = cards.includes(hovered) ? hovered :
+        // A card navigated to near the end of the page cannot reach the top; keep it active while visible there.
+        const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+        const navigated = atEnd && navigatedCard?.getBoundingClientRect().top >= top - 16 &&
+            navigatedCard.getBoundingClientRect().top < innerHeight ? navigatedCard : undefined;
+        const card = cards.includes(hovered) ? hovered : navigated ||
             cards.find(card => card.getBoundingClientRect().bottom > top) || cards.at(-1);
         setActive(card.id, undefined, force);
     };
@@ -216,6 +226,9 @@ function initializeLearning(lesson, document) {
         if (event.pointerType === 'mouse' && !event.relatedTarget) clearMouse();
     }, { passive: true });
     window.addEventListener('blur', clearMouse);
+    for (const type of ['wheel', 'touchmove', 'keydown']) {
+        document.addEventListener(type, () => { navigatedCard = undefined; }, { passive: true });
+    }
     document.addEventListener('scroll', () => onScroll(), { passive: true });
     window.addEventListener('resize', () => onScroll(true));
     return { setTab(name) {

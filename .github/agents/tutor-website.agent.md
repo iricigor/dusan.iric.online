@@ -234,9 +234,13 @@ nonmodal slide-out drawer overlays the lesson on all screen sizes without a
 reserved column or text reflow. Support close/Escape/outside-click dismissal,
 focus restoration and reduced motion. Definitions open on click instead of
 filling the drawer. In Učit se, two icon-only Rozbalit vše / Sbalit vše controls
-in the separate toolbar below the full-width tab bar affect only learning
-disclosures. Keep them outside tablist semantics, with Czech tooltips,
-accessible labels and 44px targets.
+in the lesson toolbar affect only learning
+disclosures. The toolbar sits at the right end of the tab row from 1024px (with the
+learning progress strip between tabs and toolbar) and in its own row below the
+full-width tabs on narrower screens. Keep the controls outside tablist semantics, with Czech tooltips,
+accessible labels and 44px targets. Keep the 1400px shell, the ~95-character reading
+measure for running text and the scroll-compacted single-line header described in
+`tools\tutor-website\docs\page-behavior.md`.
 Hints use a bottom pill, 💡 Nápověda, opening
 an animated tinted inset drawer with a left accent. Single-hint cards share a
 bottom-border footer with the native Prozkoumáno checkbox, slightly overlapping
@@ -298,7 +302,7 @@ question and stay hidden for choice questions. Keep their accessible field
 description. Correct feedback must not repeat the same value as both submitted
 and expected; retain worked explanations, points and corrections for partial,
 incorrect or invalid answers in both immediate feedback and result reviews.
-The subdued quiz cog sits in the separate toolbar below the tab bar, outside tablist semantics,
+The subdued quiz cog sits in the lesson toolbar, outside tablist semantics,
 in the same action area as learning controls; show it only in Hrát si. Keep its
 44px target and keyboard access. It toggles tools for one local UTF-8 JSON export of the
 complete embedded lesson, named `<lesson-id>-lekce.json`, preserving its numeric
