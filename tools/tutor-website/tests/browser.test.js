@@ -28,6 +28,63 @@ assert.ok(Number.isSafeInteger(Number(concurrency)), 'TUTOR_BROWSER_CONCURRENCY 
 // Only independent browsers overlap; shared-page scenarios retain their order.
 describe('offline browser coverage', { concurrency: Number(concurrency) }, () => {
 
+test('history extra article labels appear only in the title while callouts stay accessible', {
+    skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification'
+}, async t => {
+    const { directory, client, evaluate, capture, exceptions, network } = await openBrowser(t);
+    const lesson = structuredClone(history);
+    lesson.chunks[0].heading = 'Zajímavost navíc: Další souvislosti';
+    lesson.chunks[0].paragraphs = [
+        { style: 'extra', text: `${lesson.glossary[0].term} má další souvislosti.` },
+        { style: 'extra', text: 'Druhá souvislost.' },
+        { style: 'note', text: 'Běžná poznámka.' },
+        { style: 'quote', text: 'Citovaná slova.' }
+    ];
+    lesson.chunks[1].heading = 'Běžný článek';
+    lesson.chunks[1].paragraphs = [{ style: 'extra', text: 'Samostatná zajímavost.' }];
+    const file = path.join(directory, 'history-extra-labels.html');
+    fs.writeFileSync(file, renderLesson('history', lesson));
+    await client.send('Page.navigate', { url: pathToFileURL(file).href });
+    for (let attempt = 0; attempt < 100; attempt++) {
+        if (await evaluate('document.querySelectorAll("#learning-chunk-0 .callout-extra").length === 2')) break;
+        await delay(20);
+    }
+    await evaluate(`window.switchTutorTab('learning')`);
+    for (const width of [320, 1280]) {
+        await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        for (const theme of ['light', 'dark']) {
+            await evaluate(`(() => {
+                if (document.getElementById('theme').getAttribute('aria-checked') !== '${theme === 'dark'}')
+                    document.getElementById('theme').click();
+            })()`);
+            assert.deepEqual(await evaluate(`(() => {
+                const card = document.getElementById('learning-chunk-0');
+                const extra = [...card.querySelectorAll('.callout-extra')];
+                return {
+                    heading: card.querySelector('.heading-text').textContent,
+                    visibleLabels: card.querySelectorAll('.callout-extra .callout-label').length,
+                    namedNotes: extra.every(block => block.getAttribute('role') === 'note' &&
+                        block.getAttribute('aria-label') === 'Zajímavost navíc'),
+                    dashed: extra.every(block => getComputedStyle(block).borderLeftStyle === 'dashed'),
+                    text: extra.map(block => block.querySelector('.highlight-text').textContent),
+                    glossary: extra[0].querySelectorAll('.term').length,
+                    note: card.querySelector('.callout-note .callout-label').textContent,
+                    quote: card.querySelector('blockquote.callout-quote .callout-label').textContent,
+                    normalLabel: document.querySelector('#learning-chunk-1 .callout-extra .callout-label').textContent,
+                    overflow: document.documentElement.scrollWidth > innerWidth
+                };
+            })()`), {
+                heading: lesson.chunks[0].heading, visibleLabels: 0, namedNotes: true, dashed: true,
+                text: lesson.chunks[0].paragraphs.slice(0, 2).map(block => block.text),
+                glossary: 1, note: 'Poznámka: ', quote: 'Citace: ', normalLabel: 'Zajímavost navíc: ', overflow: false
+            }, `${width}/${theme}`);
+            await capture(`history-extra-labels-${width}-${theme}`);
+        }
+    }
+    assert.deepEqual(exceptions, []);
+    assert.deepEqual(network, []);
+});
+
 test('topic-sized guided learning stays compact and transparent on phones', {
     skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification',
     timeout: 30000

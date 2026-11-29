@@ -6,6 +6,50 @@ const lesson = require('../examples/defenestrace.json');
 const mathsLesson = require('../examples/zlomky-a-prevody-delky.json');
 const { page } = require('./helpers/runtime.js');
 
+test('history extra article headings replace only repeated extra paragraph labels', () => {
+    const source = structuredClone(lesson);
+    source.chunks[0].heading = 'Zajímavost navíc: Další souvislosti';
+    source.chunks[0].paragraphs = [
+        { style: 'extra', text: 'První souvislost.' },
+        { style: 'extra', text: 'Druhá souvislost.' },
+        { style: 'note', text: 'Důležitá poznámka.' },
+        { style: 'quote', text: 'Citovaná slova.' },
+        { style: 'plain', text: 'Běžný odstavec.' }
+    ];
+    const runtime = page('history', [], source);
+    const card = runtime.get('learning-content').querySelectorAll('[data-learning-card]')[0];
+    assert.equal(card.querySelector('h2').querySelector('.heading-text').textContent, source.chunks[0].heading);
+    const extra = card.querySelectorAll('.callout-extra');
+    assert.equal(extra.length, 2);
+    extra.forEach((paragraph, index) => {
+        assert.equal(paragraph.textContent, source.chunks[0].paragraphs[index].text);
+        assert.equal(paragraph.classList.contains('callout'), true);
+        assert.equal(paragraph.querySelector('.callout-label'), undefined);
+        assert.equal(paragraph.getAttribute('aria-label'), 'Zajímavost navíc');
+        assert.equal(paragraph.getAttribute('role'), 'note');
+    });
+    assert.equal(card.querySelector('.callout-note').textContent, 'Poznámka: Důležitá poznámka.');
+    assert.equal(card.querySelector('blockquote').textContent, 'Citace: Citovaná slova.');
+    assert.ok(card.querySelectorAll('p').some(paragraph => paragraph.textContent === 'Běžný odstavec.'));
+});
+
+test('extra labels stay visible without the exact history heading prefix and in maths', () => {
+    for (const heading of ['Běžný článek', 'Další Zajímavost navíc: Souvislosti', 'Zajímavost navíc bez dvojtečky']) {
+        const source = structuredClone(lesson);
+        source.chunks[0].heading = heading;
+        source.chunks[0].paragraphs = [{ style: 'extra', text: 'Další souvislost.' }];
+        const runtime = page('history', [], source);
+        const extra = runtime.get('learning-content').querySelector('.callout-extra');
+        assert.equal(extra.querySelector('.callout-label').textContent, 'Zajímavost navíc: ', heading);
+    }
+    const source = structuredClone(mathsLesson);
+    source.examples[0].heading = 'Zajímavost navíc: Další postup';
+    source.examples[0].paragraphs = [{ style: 'extra', text: 'Další souvislost.' }];
+    const runtime = page('maths', [], source);
+    assert.equal(runtime.get('learning-content').querySelector('.callout-extra')
+        .querySelector('.callout-label').textContent, 'Zajímavost navíc: ');
+});
+
 test('the whole bonus indicator fades over 12 seconds without changing its 15-second deadline', () => {
     const runtime = page();
     runtime.start('easy');

@@ -82,7 +82,9 @@ const historySubject = {
             article.append(heading(chunk.heading, chunk.icon, '🏰'), ...(portrait ? [image] : []),
                 hint(chunk.sentences.join(' '), chunk.explanation, 'p', {
                     prompt: `chunks.${index}.sentences`, explanation: `chunks.${index}.explanation`
-                }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`), ...(image && !portrait ? [image] : []));
+                }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`, {
+                    extraLabelled: !chunk.heading.startsWith('Zajímavost navíc:')
+                }), ...(image && !portrait ? [image] : []));
             chunks.append(article);
         });
         $('learning-content').append(chunks);
