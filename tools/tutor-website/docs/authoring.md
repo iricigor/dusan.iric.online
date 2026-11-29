@@ -24,23 +24,24 @@ Unsupported subjects/operations fail with a nonzero exit code, not a fallback.
 `examplePath` identifies prepared, reusable default lesson JSON for all subjects.
 The structural test fixture is not teaching material. All subjects use
 **`tools\tutor-website\lesson.schema.json`** and `validate.js`;
-capabilities selects history v3, progressive maths v4 or English v5.
+capabilities selects history v6, progressive maths v4 or English v6.
 Common fields and definitions have one source; conditional subject sections
 preserve their different teaching and assessment needs.
 
 | Subject | Contract | Output now |
 |---|---|---|
-| History | Shared v3, history section | Original text, factual review/corrections, learning, quiz and session results |
+| History | Shared v6, history section | Original text, factual review/corrections, learning, quiz (including optional multiple selection) and session results |
 | Maths | Shared v4, maths section | Original material, guided worked examples, separate quiz practice, exact checking, untimed quizzes, partial scoring and named session results |
-| English | Shared v5, English section | Czech guidance, English learning, writing/translation/listening exercises, untimed quizzes and named session results |
+| English | Shared v6, English section | Czech guidance, English learning, writing/translation/listening/multiple-selection exercises, untimed quizzes and named session results |
 
-See [English v5](english.md) for bilingual source handling, topic-only content
+See [English v6](english.md) for bilingual source handling, topic-only content
 size, exercise shapes, local speech requirements and bounded typo policies.
 
 Legacy history v1 and maths v2 JSON remain accepted without rewriting source
 material. Compatibility is limited to lesson data and grading, not old tool
 paths or APIs: use the shared builder and schema for all subjects.
-Legacy maths v3 is also preserved. New history content uses v3 and maths uses v4 with
+Legacy maths v3, history v3 and English v5 are also preserved. New history and
+English content uses v6 and maths uses v4 with
 `subject`, `language: "cs-CZ"` and a nonblank motivational `subtitle`.
 The schema can enforce presence, not whether wording is genuinely encouraging;
 that review belongs to `tutor-common` and the subject tutor.
@@ -56,6 +57,9 @@ symbolic answer evaluation and interactive geometry remain unsupported.
 structural validator rule. `minimumTasks` is 30 for each subject, counting
 history questions or whole maths/English exercises (`taskUnit`), never maths answer
 fields. History `minimumByDifficulty` remains 2/5/3 and its recommendation 6/15/9.
+History and English `authoringRequirements.multipleSelection` describes the
+optional v6 `multiChoice` format (four options, easy 4/4 or medium 1–3
+correct, `minimumPerLesson: 0`). It counts toward its difficulty like any other task.
 Maths v4 minimums are 3/4/3, with at least two medium `choice` and two medium
 `number` tasks (`minimumMediumByType`). Recommendations are 9/12/9, including
 six medium choices and six medium numerical tasks (`recommendedMediumByType`).
@@ -217,9 +221,15 @@ This wording rule does not change assessment policies or preserved source text.
 | Medium, 5 questions | 1 | 2 | 2 |
 | Hard, 10 questions | 2 | 5 | 3 |
 
+V6 easy and medium banks may also contain optional four-option
+[multiple-selection questions](assessment.md#multiple-selection-questions):
+all four correct when easy, one to three correct when medium. They are drawn
+from the same difficulty pools, with no required minimum, and earn partial
+credit. Only a fully correct selection earns the speed bonus.
+
 Sampling is without replacement within each difficulty. Every hard-mode run
 includes a year question. Questions earn 10/20/30 base points by difficulty,
-regardless of quiz mode. V3 questions declare full/partial answer matchers as
+regardless of quiz mode. V3/v6 questions declare full/partial answer matchers as
 documented in [assessment policies](assessment.md#shared-fullpartial-answer-policies),
 including all full-credit name variants in `acceptedAnswers`.
 Only fully correct answers strictly before **15000 ms** earn the mandatory

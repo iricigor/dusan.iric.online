@@ -51,12 +51,14 @@ function validateLesson(subject, lesson) {
             }
         };
         if (subject === 'history') lesson.questions.forEach((question, index) => {
+            if (question.type === 'multiChoice') return;
             const at = `$.questions[${index}]`;
             if (question.options && question.assessment.input !== 'number') errors.push(`${at}.assessment.input: choice answers require number input (option index)`);
             if (question.year && question.assessment.input !== 'number') errors.push(`${at}.assessment.input: year answers require number input`);
             check(question.assessment, question.type === 'text' ? question.acceptedAnswers : [String(question.answer)], at);
         });
         else if (subject === 'english') lesson.exercises.forEach((exercise, index) => {
+            if (exercise.type === 'multiChoice') return;
             const at = `$.exercises[${index}]`;
             const policy = exercise.assessment;
             if (exercise.options) {
@@ -212,6 +214,9 @@ function validateLesson(subject, lesson) {
         }
     }
     if (subject === 'history' || subject === 'english') {
+        if (subject === 'english') pool.forEach(exercise => {
+            if (exercise.type === 'multiChoice') unique(exercise.options, `$.exercises options for ${exercise.id}`);
+        });
         const key = subject === 'history' ? 'corrections' : 'originalNotes';
         const urls = new Set((lesson.sources || []).map(source => source.url));
         const ranges = new Map();

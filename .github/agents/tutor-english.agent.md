@@ -14,7 +14,7 @@ Only participate when explicitly selected or requested.
 
 Use the common capability/default/build/review flow and the handoff in
 `.github\agents\tutor-website.agent.md` with `subject: english`.
-Read the returned version 5 schema and
+Read the returned version 6 schema and
 `tools\tutor-website\docs\english.md` before authoring.
 For a default/example request or no supplied topic/material, reuse
 `capabilities.examplePath` unchanged: the A1 lesson about collections and things
@@ -134,17 +134,27 @@ progressing in these educational structures:
 - **Easy:** yes/no recognition of directly taught vocabulary or meaning,
   including both English-to-Czech and Czech-to-English meaning checks and
   basic understanding such as whether an apple is a fruit. Use `trueFalse`
-  with Czech `Ano` / `Ne` choices. Explain negative answers too.
+  with Czech `Ano` / `Ne` choices. Explain negative answers too. Optionally,
+  an easy multiple-selection question whose four English options are all
+  correct, such as four taught words that all name collection items.
 - **Medium:** multiple choice, one focused gap-fill, short vocabulary
   translation, guided word ordering or a single fact from a short listening
   passage. Use unambiguous offered options and manageable sentences.
+  Optionally, a medium multiple-selection question with four English options
+  and one, two or three correct answers, using plausible but clearly wrong
+  distractors.
 - **Hard:** connected reading/listening comprehension, sentence translation
   or independent question/statement ordering using taught grammar. Bound the
   expected written answer; difficulty comes from applying learning, not
   obscure vocabulary or long free-form writing.
 
-Support `trueFalse`, `choice`, `gapFill`, `wordOrder`, `text`, `translation` and
-`listening`. Translation works in both directions. Listening uses browser
+Support `trueFalse`, `choice`, `multiChoice`, `gapFill`, `wordOrder`, `text`, `translation` and
+`listening`. `multiChoice` is optional, has no required minimum and does not
+replace the other formats. It uses zero-based `correctAnswers` and no `answer`,
+`acceptedAnswers`, `answerLanguage` or `assessment`. The Czech prompt must ask
+for all correct answers, and the lesson must teach every option. Follow
+`authoringRequirements.multipleSelection` from capabilities.
+Translation works in both directions. Listening uses browser
 English speech with unrestricted replay, no microphone, speaking tasks or
 speech recognition. Create reviewed English scripts, not external URLs.
 Require the shared player's local English voice and disclose unavailable

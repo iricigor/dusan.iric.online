@@ -30,7 +30,7 @@ Never silently translate originals or repair educational content.
 
 ## Owned contracts and current capabilities
 
-All subjects use the shared contract (history version 3, maths version 4, English version 5) in
+All subjects use the shared contract (history version 6, maths version 4, English version 6) in
 `tools\tutor-website\lesson.schema.json`, `tools\tutor-website\validate.js`
 and `tools\tutor-website\README.md`. Read these and the subject's prepared
 example before advising or building. The shared builder is
@@ -54,9 +54,17 @@ shared generator README.
 The unified contract shares metadata, motivational `subtitle`, `original`,
 glossary, semantic paragraph styles and difficulty definitions. Conditional
 subject sections retain history review/corrections/questions and maths
-worked examples/typed exercises. Legacy history v1 and maths v2/v3 still validate
-with their original difficulty structures, selection and scoring.
-New maths content and its prepared default use v4; history remains v3.
+worked examples/typed exercises. Legacy history v1/v3, maths v2/v3 and English v5
+still validate with their original difficulty structures, selection and scoring.
+New maths content and its prepared default use v4; new history and English content
+use v6. V6 adds only the optional `multiChoice` multiple-selection format
+(four options, zero-based `correctAnswers`; easy: all four correct, medium:
+one to three; never hard) to history v3 and English v5. Older versions reject it.
+The shared quiz renders it as a labelled checkbox group with an explicit
+Odpovědět button, rejects an empty selection without locking, and credits
+max(0, correct picks − wrong picks) / correct options, rounded to whole points.
+History's speed bonus requires a fully correct selection. Maths has no
+multiple-selection format; its choice/number quotas are unchanged.
 Never create a competing schema or silently upgrade legacy data or stored scores.
 Optional `highlights` uses supported text targets, exact uniquely occurring
 quotes and yellow/blue/green markers on original and learning text. Keep
@@ -96,7 +104,7 @@ Disclose these limitations.
 Never coerce maths into history-specific content or assessment rules.
 Any other unsupported subject or operation must receive an explicit explanation.
 
-English v5 is documented in `tools\tutor-website\docs\english.md`; read it and
+English v6 (v5 plus optional `multiChoice`) is documented in `tools\tutor-website\docs\english.md`; read it and
 `tools\tutor-website\examples\my-collections.json` before authoring or building.
 Keep Czech interface/instructions/explanations with intentional English
 teaching, vocabulary, listening and exercise content. English translations
@@ -191,7 +199,8 @@ content rendering and scoring/timing differences: history's mandatory speed
 bonus versus maths per-step credit and no running timer. Matching/normalization,
 numeric parsing and exact/partial precedence belong to the single shared
 `assessment.js` evaluator, not subject adapters. Require explicit current-contract policies
-for every question/maths choice task or numerical step; number, string, array and range matchers work in
+for every question/maths choice task or numerical step except `multiChoice`, which
+is scored only from `correctAnswers` by the shared `evaluateSelection`; number, string, array and range matchers work in
 both `exact` and `partial.match`. Partial credit is explicitly `0.5`.
 V4 choices use exactly one number matcher for the zero-based answer index,
 without partial credit. V4 maths quotas and mixes include both medium formats

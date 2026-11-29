@@ -40,7 +40,7 @@ history-tutor tool directory, legacy CLI implementation, or subject schema alias
 |---|---|---|
 | `tutor-common` | Shared teaching and workflow policy, including motivation, explicit answer credit, increasing difficulty, source handling, defaults and approval boundaries | Read/search guidance only; it does not execute builds or browser checks |
 | `tutor-website` helper and capabilities | Bank size, numerical difficulty quotas, quiz-mode counts, generation and technical review of actual drafts | Subject tutors consume requirements and retain educational review; fixture tests alone do not prove draft behavior |
-| `tutor-website` schema and validator | One schema for history v3, progressive maths v4 and legacy lessons; shared metadata/original/glossary/styles | One authoritative definition avoids drift without requiring fictional dates/sources in maths or numeric steps in history |
+| `tutor-website` schema and validator | One schema for history/English v6, progressive maths v4 and legacy lessons; shared metadata/original/glossary/styles | One authoritative definition avoids drift without requiring fictional dates/sources in maths or numeric steps in history |
 | Template, CSS, runtime, assessment and utilities | Shared, entirely in this directory | Color, animation, callouts, navigation, names, numeric/unit parsing, string normalization, exact/partial matching, feedback/progression, grades, results and storage warnings must behave consistently |
 | `history.js` | Separate content/scoring adapter in this directory | Factual chunks, mandatory speed bonus, base-only grades and duration tie-breaking are history rules; declared aliases and year ranges use the shared evaluator |
 | `maths.js` | Separate content/scoring adapter in this directory | V4 understanding/choice/numerical tasks, independent step points and no timing; legacy accuracy points remain version-gated. Parsing and declared policies use the shared evaluator |
@@ -431,6 +431,10 @@ communicates them. Incorrect and partial attempts retain the learner response
 and the expected answer or worked solution. A shared verdict header shows the
 outcome and points before the subject-specific explanation, including in the
 final answer review. These states do not change scoring or answer assessment.
+Multiple-selection questions use the same lock and marks on their checkbox
+labels: each selected option and each correct option is marked. They require
+an explicit Odpovědět submission, and an empty selection is rejected without
+locking. See [multiple selection](assessment.md#multiple-selection-questions).
 
 Both subjects save `answerDurationMs`: the sum of active question-answering
 intervals, stopped on submission and restarted when the next question is shown.
