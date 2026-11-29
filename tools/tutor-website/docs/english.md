@@ -57,7 +57,7 @@ are authored Czech guidance and do not contribute to `contentSize.englishWords`.
 
 #### Introductions and general guidance
 
-The website explains Czech descriptions once near the top of **Původní text**:
+The website explains Czech descriptions once near the top of **Text**:
 "Menší český text popisuje obrázky. Text z komiksu je přepsaný beze změn."
 This is part of one small, muted, readable opening paragraph under **Jak číst
 přepis**, to the left of the QR code on wider screens and above it on mobile.
@@ -101,7 +101,7 @@ Coherence and grounding require educational review, not just schema validation.
 ### Original-text spelling feedback
 
 English uses an orange accent in both light and dark themes. Genuine spelling
-mistakes must be explicitly called out on **Původní text**, not only recorded
+mistakes must be explicitly called out on **Text**, not only recorded
 in the non-visible `review` field. Author optional `originalNotes`:
 
 ```json
@@ -186,7 +186,7 @@ educational vocabulary; displayed group and chapter headings are.
 
 English cards use subtler notebook lines and boundaries in both themes.
 Listening controls use compact 44px-minimum pills on the lower card border,
-alongside the existing hint and manual-completion actions in Učit se.
+alongside the existing hint and manual-completion actions in Studuj.
 On narrow learning cards, listening and completion text is visually hidden
 while accessible names remain; the listening icon still changes for
 play/pause/resume and the explanation action retains its visible label.
@@ -324,7 +324,7 @@ subjects is unchanged.
 
 ## Listening and shared UI
 
-On **Původní text**, every nonempty `original` section marked `en-GB`
+On **Text**, every nonempty `original` section marked `en-GB`
 automatically receives its own listening control. Use one section per comic
 panel or original explanation section. Playback reads that section's exact
 `text`, including original spelling and punctuation, not headings, Czech panel
@@ -369,7 +369,7 @@ Recognition requires a Microsoft voice name plus local service and English
 language metadata. Other platforms and unidentified names deliberately do not
 get gender labels. Do not infer gender from first names alone or use cloud voices.
 
-English keeps Původní text, Učit se, Hrát si, the name/nickname gate, shared
+English keeps the Text, Studuj, Kvíz and Tisk tabs, the name/nickname gate, shared
 feedback/results, session-only storage, highlighting, learning progress,
 export and both themes. Its integer-scoring storage prefix is
 `english-tutor:v5:integer-v1`, followed by the lesson ID.

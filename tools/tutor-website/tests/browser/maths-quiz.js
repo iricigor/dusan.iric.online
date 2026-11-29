@@ -46,10 +46,10 @@ async function checkMathsQuiz({ client, evaluate, lesson }) {
         $('player').value = 'Kontrola';
         const random = Math.random;
         if (${policyPartial}) Math.random = () => .999999;
-        $('quiz-tools').open = true;
+        $('settings').open = true;
         document.querySelector('[data-mode="${mode}"]').click();
         Math.random = random;
-        if ($('quiz-tools').open) throw new Error('Export tools obscure a newly started quiz');
+        if ($('settings').open) throw new Error('Export tools obscure a newly started quiz');
         if ($('name-error').textContent || $('player').hasAttribute('aria-invalid')) throw new Error('Valid name rejected');
         if ($('score').textContent !== 'Skóre: 0 b') throw new Error('Score did not reset');
         if ($('quiz-progress').max !== ${count} || $('quiz-progress').value !== 0) throw new Error('Invalid initial progress');

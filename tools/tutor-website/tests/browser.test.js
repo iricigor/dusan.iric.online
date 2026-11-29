@@ -388,16 +388,18 @@ test('compact learning controls fit narrow screens across text fonts', {
                 await evaluate('document.getElementById("highlight-tools").open = false');
                 if (tab === 'learning') {
                     const header = await evaluate(`(() => {
-                        const tabs = [...document.querySelectorAll('[role="tab"]')].map(button => ({
+                        const tabs = [...document.querySelectorAll('[role="tab"]')].filter(button => button.checkVisibility()).map(button => ({
                             ...button.getBoundingClientRect().toJSON(),
                             label: button.querySelector('span').getBoundingClientRect().toJSON()
                         }));
+                        const groups = [...document.querySelectorAll('.tab-group-label')].map(label => label.getBoundingClientRect().toJSON());
                         const tools = ['#highlight-tools > summary', '#expand-learning', '#collapse-learning']
                             .map(selector => document.querySelector(selector).getBoundingClientRect().toJSON());
-                        return { tabs, tools };
+                        return { tabs, groups, tools };
                     })()`);
-                    assert.ok(header.tabs.every(button => button.width >= 44 && button.height >= 44 &&
-                        button.label.left >= button.left && button.label.right <= button.right),
+                    assert.ok(header.tabs.length === 2 && header.tabs.every(button => button.width >= 44 && button.height >= 44 &&
+                        button.label.left >= button.left && button.label.right <= button.right) &&
+                        header.groups.every(label => label.left >= 0 && label.right <= 320),
                     `${font}/${theme}: wider mobile tabs keep their labels inside: ${JSON.stringify(header)}`);
                     assert.ok(header.tools.every((button, index) => button.width >= 44 && button.height >= 44 &&
                         (!index || Math.abs(button.left - header.tools[index - 1].right) <= 1)),

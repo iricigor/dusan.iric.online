@@ -17,17 +17,38 @@
                     <p id="subtitle" class="motivation"></p>
                 </div>
             </div>
-            @@VOICE_SWITCH@@
-            <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Tmavý režim" title="Přepnout světlý nebo tmavý režim">
-                <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-                <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 13A9 9 0 0 1 11 3.5 9 9 0 1 0 20.5 13Z"/></svg>
-            </button>
+            <div class="header-actions">
+                <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Tmavý režim" title="Přepnout světlý nebo tmavý režim">
+                    <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                    <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 13A9 9 0 0 1 11 3.5 9 9 0 1 0 20.5 13Z"/></svg>
+                </button>
+                <details id="settings" class="settings">
+                    <summary aria-label="Nastavení" title="Nastavení"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></summary>
+                    <div id="settings-panel" class="settings-panel">
+                        @@VOICE_SWITCH@@
+                        <button id="lesson-export" type="button" title="Celá lekce včetně původního textu, učiva a všech otázek se správnými odpověďmi." aria-describedby="lesson-export-help">Stáhnout lekci (JSON)</button>
+                        <span id="lesson-export-help" class="visually-hidden">Export obsahuje celou lekci včetně všech otázek a správných odpovědí.</span>
+                        <p id="export-error" role="alert" hidden></p>
+                    </div>
+                </details>
+            </div>
         </div>
         <div class="tab-bar">
-        <nav role="tablist" aria-label="Části lekce">
-            <button id="tab-original" type="button" role="tab" data-tab="original" aria-controls="original" aria-selected="true" tabindex="0"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg><span>Původní text</span></button>
-            <button id="tab-learning" type="button" role="tab" data-tab="learning" aria-controls="learning" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v16m0-16C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg><span>Učit se</span></button>
-            <button id="tab-quiz" type="button" role="tab" data-tab="quiz" aria-controls="quiz" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10c3 0 5 11 3 12-1 1-4-3-4-3H8s-3 4-4 3C2 18 4 7 7 7ZM6 11h6m-3-3v6"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/></svg><span>Hrát si</span></button>
+        <nav class="tab-groups" aria-label="Části lekce">
+            <div class="tab-group" data-group="learn">
+                <button id="group-learn" class="tab-group-label" type="button" aria-expanded="true" aria-controls="tabs-learn" title="Otevřít Učení">Učení<svg class="tab-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button>
+                <div id="tabs-learn" class="tab-group-tabs" role="tablist" aria-labelledby="group-learn">
+                    <button id="tab-original" type="button" role="tab" data-tab="original" aria-controls="original" aria-selected="true" tabindex="0"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg><span>Text</span></button>
+                    <button id="tab-learning" type="button" role="tab" data-tab="learning" aria-controls="learning" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v16m0-16C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg><span>Studuj</span></button>
+                </div>
+            </div>
+            <div class="tab-group" data-group="test">
+                <button id="group-test" class="tab-group-label" type="button" aria-expanded="false" aria-controls="tabs-test" title="Otevřít Test">Test<svg class="tab-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button>
+                <div id="tabs-test" class="tab-group-tabs" role="tablist" aria-labelledby="group-test" hidden>
+                    <button id="tab-quiz" type="button" role="tab" data-tab="quiz" aria-controls="quiz" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10c3 0 5 11 3 12-1 1-4-3-4-3H8s-3 4-4 3C2 18 4 7 7 7ZM6 11h6m-3-3v6"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/></svg><span>Kvíz</span></button>
+                    <button id="tab-print" type="button" role="tab" data-tab="print" aria-controls="print" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z"/></svg><span>Tisk</span><span class="tab-soon">brzy</span></button>
+                </div>
+            </div>
         </nav>
         </div>
         <div class="lesson-tools" role="group" aria-label="Nástroje lekce">
@@ -48,14 +69,6 @@
             <button id="expand-learning" type="button" aria-controls="learning-content" aria-label="Rozbalit vše" title="Rozbalit vše"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9V3m-4 4 4-4 4 4M12 15v6m-4-4 4 4 4-4"/></svg></button>
             <button id="collapse-learning" type="button" aria-controls="learning-content" aria-label="Sbalit vše" title="Sbalit vše"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6m-4-4 4 4 4-4M12 21v-6m-4 4 4-4 4 4"/></svg></button>
         </div>
-        <details id="quiz-tools" hidden>
-            <summary aria-label="Nástroje kvízu" title="Nástroje kvízu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 3-1 2 3h3l1-3 3-1 2-3-2-2 1-3-3-2-3 1-2-3Z"/><circle cx="11.5" cy="10.5" r="3"/></svg></summary>
-            <div id="quiz-tools-panel">
-                <button id="quiz-export" type="button" title="Celá lekce včetně původního textu, učiva a všech otázek se správnými odpověďmi." aria-describedby="quiz-export-help">Stáhnout lekci (JSON)</button>
-                <span id="quiz-export-help" class="visually-hidden">Export obsahuje celou lekci včetně všech otázek a správných odpovědí.</span>
-                <p id="export-error" role="alert" hidden></p>
-            </div>
-        </details>
         </div>
         <div id="learning-progress" class="learning-progress" hidden>
             <div id="learning-segments" role="navigation" aria-label="Přejít na kartu lekce"></div>
@@ -124,6 +137,12 @@
                 <p id="leaderboard-rank" hidden></p>
                 <div id="leaderboard-content" class="table-scroll"></div>
             </details>
+        </section>
+        <section id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden>
+            <article class="card print-placeholder">
+                <h2><span class="card-icon" aria-hidden="true">🖨️</span>Tištěný test připravujeme</h2>
+                <p>Brzy si tu vytiskneš test z otázek této lekce a vyplníš ho na papíře.</p>
+            </article>
         </section>
     </main>
     <footer class="lesson-footer">

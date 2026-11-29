@@ -17,7 +17,8 @@ function capabilities(subject) {
     const modes = subject === 'maths' ? PROGRESSIVE_MODES : MODES;
     return {
         subject, version: { history: 3, maths: 4, english: 5 }[subject], language: 'cs-CZ', standalone: true,
-        tabs: ['original', 'learning', 'quiz'], playerNameRequired: true,
+        tabs: ['original', 'learning', 'quiz', 'print'], tabGroups: { learn: ['original', 'learning'], test: ['quiz', 'print'] },
+        playerNameRequired: true,
         schemaPath: path.join(__dirname, 'lesson.schema.json'),
         validatorPath: path.join(__dirname, 'validate.js'),
         builderPath: __filename,

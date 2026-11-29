@@ -1,7 +1,7 @@
 'use strict';
 
 function initializeTutorQuiz(lesson, subject, context) {
-    const { $, node, button, points, focusContent, closeQuizTools } = context;
+    const { $, node, button, points, focusContent, closeSettings } = context;
     subject.rules.forEach(rule => $('scoring').append(node('li', rule)));
     if (subject.modeCounts) document.querySelectorAll('[data-mode]').forEach(control => {
         const count = subject.modeCounts[control.dataset.mode];
@@ -9,7 +9,7 @@ function initializeTutorQuiz(lesson, subject, context) {
     });
     $('answer-help').textContent = subject.answerHelp || '';
     $('answer-guide').hidden = !subject.answerHelp;
-    $('quiz-export').addEventListener('click', () => {
+    $('lesson-export').addEventListener('click', () => {
         $('export-error').hidden = true;
         let url;
         let link;
@@ -21,7 +21,7 @@ function initializeTutorQuiz(lesson, subject, context) {
             link.download = `${lesson.id}-lekce.json`;
             document.body.append(link);
             link.click();
-            closeQuizTools(true);
+            closeSettings(true);
         } catch (error) {
             console.error('Tutor: cannot export lesson.', error);
             $('export-error').textContent = 'JSON se nepodařilo stáhnout. Zkus to znovu.';
@@ -246,7 +246,7 @@ function initializeTutorQuiz(lesson, subject, context) {
             answerDurationMs: 0, questionElapsedMs: 0, answerStarted: null
         };
         window.addEventListener('beforeunload', warnBeforeUnload);
-        $('quiz-tools').open = false;
+        $('settings').open = false;
         $('setup').hidden = true;
         $('results').hidden = true;
         $('leaderboard').hidden = true;

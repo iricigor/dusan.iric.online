@@ -46,7 +46,8 @@ test('discovery identifies real subject-version contracts and untimed maths asse
         }
         assert.equal(result.timing, subject === 'maths' ? 'none' : 'mandatory-speed-bonus-before-15000ms');
         assert.equal(result.version, subject === 'maths' ? 4 : 3);
-        assert.deepEqual(result.tabs, ['original', 'learning', 'quiz']);
+        assert.deepEqual(result.tabs, ['original', 'learning', 'quiz', 'print']);
+        assert.deepEqual(result.tabGroups, { learn: ['original', 'learning'], test: ['quiz', 'print'] });
         assert.equal(result.playerNameRequired, true);
         assert.equal(result.answerDuration, 'active-answering-only-excludes-feedback-and-hidden-quiz');
         assert.equal(result.assessment, 'available');

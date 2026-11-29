@@ -773,9 +773,12 @@ test('English real page covers all exercise formats, listening lifecycle, gradin
                 const card = document.querySelector('[data-learning-card]');
                 const toggle = document.querySelector('.listening-toggle');
                 const voice = document.getElementById('voice-switch');
+                const settings = document.getElementById('settings');
+                const closedByDefault = !settings.open && !voice.checkVisibility();
+                settings.open = true;
                 const voiceBounds = voice.getBoundingClientRect();
-                const themeBounds = document.getElementById('theme').getBoundingClientRect();
-                const titleBounds = document.querySelector('.lesson-identity').getBoundingClientRect();
+                const panelBounds = document.getElementById('settings-panel').getBoundingClientRect();
+                const labelBounds = document.getElementById('voice-label').getBoundingClientRect();
                 const active = voice.querySelector(voice.getAttribute('aria-checked') === 'true' ? '.voice-female' : '.voice-male');
                 const inactive = voice.querySelector(voice.getAttribute('aria-checked') === 'true' ? '.voice-male' : '.voice-female');
                 return { overflow: document.documentElement.scrollWidth > innerWidth,
@@ -785,8 +788,10 @@ test('English real page covers all exercise formats, listening lifecycle, gradin
                         toggle.getBoundingClientRect().height <= 48 && parseFloat(getComputedStyle(toggle).borderRadius) >= 20,
                     switchVisible: voice.checkVisibility() && voice.getAttribute('role') === 'switch' && !!voice.getAttribute('aria-label'),
                     activeFilter: getComputedStyle(active).filter, inactiveFilter: getComputedStyle(inactive).filter,
-                    noOverlap: voiceBounds.right <= themeBounds.left &&
-                        (voiceBounds.left >= titleBounds.right || voiceBounds.bottom <= titleBounds.top),
+                    noOverlap: closedByDefault && voiceBounds.left >= labelBounds.right &&
+                        voiceBounds.left >= panelBounds.left && voiceBounds.right <= panelBounds.right &&
+                        panelBounds.left >= 0 && panelBounds.right <= innerWidth &&
+                        settings.closest('.header-actions') !== null && (settings.open = false, true),
                     warningAtTop: document.getElementById('voice-warning').parentElement.tagName === 'MAIN',
                     english: [...document.querySelectorAll('#learning-content p[lang="en-GB"]')].length };
             })()`);

@@ -81,7 +81,7 @@ test('subjects author JSON only and website owns shared page behavior and techni
     for (const name of ['tutor-common', 'tutor-website']) {
         const body = profiles.find(profile => profile.name === name).body;
         assert.ok(body.includes('JSON only'), `${name}: JSON-only responsibility`);
-        for (const tab of ['Původní text', 'Učit se', 'Hrát si']) {
+        for (const tab of ['Text', 'Studuj', 'Kvíz', 'Tisk']) {
             assert.ok(body.includes(tab), `${name}: ${tab} tab`);
         }
         assert.ok(body.includes('name/nickname'), `${name}: common name requirement`);
@@ -107,7 +107,7 @@ test('subjects author JSON only and website owns shared page behavior and techni
 test('English spelling review uses visible source notes without treating dialect variants as errors', () => {
     const english = profiles.find(profile => profile.name === 'tutor-english').body.replace(/\s+/g, ' ');
     for (const text of ['`originalNotes`', 'kind: "spelling"', 'kind: "spellingVariant"',
-        'Původní text', 'not mistakes', 'one or two', 'three or more', 'not merely because it uses American English']) {
+        'Text tab', 'not mistakes', 'one or two', 'three or more', 'not merely because it uses American English']) {
         assert.ok(english.includes(text), text);
     }
     const website = profiles.find(profile => profile.name === 'tutor-website').body.replace(/\s+/g, ' ');

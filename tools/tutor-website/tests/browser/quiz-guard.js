@@ -30,7 +30,7 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
     const unfinished = await quizSnapshot();
     const contentBeforeExport = await evaluate(`document.getElementById('lesson-data').textContent`);
     const recordsBeforeExport = await evaluate(`JSON.stringify(Object.entries(sessionStorage))`);
-    await evaluate(`document.querySelector('#quiz-tools summary').click(); document.getElementById('quiz-export').click()`);
+    await evaluate(`document.querySelector('#settings summary').click(); document.getElementById('lesson-export').click()`);
     assert.deepEqual(await quizSnapshot(), unfinished, `${subject}: export preserves an active quiz and entered answers`);
     assert.equal(await evaluate(`document.getElementById('lesson-data').textContent`), contentBeforeExport,
         `${subject}: export does not mutate embedded lesson data`);
@@ -100,6 +100,10 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
     await evaluate(`window.switchTutorTab('learning')`);
     await evaluate(`document.getElementById('quiz-stay').click()`);
     assert.deepEqual(await quizSnapshot(), unfinished, `${subject}: explicit continue button preserves quiz`);
+    await evaluate(`document.getElementById('group-learn').click()`);
+    assert.equal(await evaluate(`document.getElementById('quiz-leave-dialog').open`), true, `${subject}: group labels also guard an unfinished quiz`);
+    await evaluate(`document.getElementById('quiz-stay').click()`);
+    assert.deepEqual(await quizSnapshot(), unfinished, `${subject}: continuing after a group label click preserves quiz`);
     await evaluate(`window.switchTutorTab('learning')`);
     await evaluate(`(async () => {
         document.getElementById('quiz-leave').click();
@@ -135,7 +139,7 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
         return { original, invalid, tabs: [...document.querySelectorAll('[data-tab]')].map(tab => tab.dataset.tab) };
     })()`), {
         original: lesson.original.map(section => section.text),
-        invalid: Array(12).fill(true), tabs: ['original', 'learning', 'quiz']
+        invalid: Array(12).fill(true), tabs: ['original', 'learning', 'quiz', 'print']
     });
 }
 

@@ -80,7 +80,11 @@ test('unfinished quizzes guard unload and tab activation, preserving canceled at
         };
         assert.equal(runtime.unloadProtected(), false, subject);
         runtime.tab('learning');
-        runtime.key('learning', 'End');
+        runtime.key('learning', 'Home');
+        assert.equal(runtime.selectedTab(), 'original');
+        runtime.key('original', 'End');
+        assert.equal(runtime.selectedTab(), 'learning', 'keyboard navigation stays inside the open group');
+        runtime.tab('quiz');
         assert.equal(runtime.selectedTab(), 'quiz');
         assert.equal(runtime.confirmations.length, 0);
         runtime.start('easy');
@@ -132,8 +136,8 @@ test('unfinished quizzes guard unload and tab activation, preserving canceled at
         assert.equal(runtime.intervals.size, 0);
         runtime.get('next').dispatch('click');
         runtime.confirm(true);
-        runtime.key('quiz', 'Home');
-        assert.equal(runtime.selectedTab(), 'original');
+        runtime.key('quiz', 'End');
+        assert.equal(runtime.selectedTab(), 'print');
         assert.equal(runtime.unloadProtected(), false);
         assert.equal(runtime.unload().defaultPrevented, false);
         assert.equal(runtime.intervals.size, 0);
@@ -175,4 +179,21 @@ test('unfinished quizzes guard unload and tab activation, preserving canceled at
         assert.equal(runtime.intervals.size, 0);
         assert.ok(runtime.confirmations.every(dialog => dialog === 'quiz-leave-dialog'));
     }
+});
+
+test('only one tab group is open and a collapsed group label opens its first tab', () => {
+    const runtime = page('history');
+    assert.equal(runtime.selectedTab(), 'quiz');
+    assert.deepEqual(runtime.groupState(), [['false', true], ['true', false]]);
+    runtime.group('learn');
+    assert.equal(runtime.selectedTab(), 'original');
+    assert.deepEqual(runtime.groupState(), [['true', false], ['false', true]]);
+    runtime.tab('learning');
+    runtime.group('learn');
+    assert.equal(runtime.selectedTab(), 'learning', 'the open group label keeps the current tab');
+    runtime.group('test');
+    assert.equal(runtime.selectedTab(), 'quiz');
+    runtime.tab('print');
+    assert.equal(runtime.get('highlight-tools').hidden, true);
+    assert.equal(runtime.get('learning-controls').hidden, true);
 });

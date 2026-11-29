@@ -100,7 +100,7 @@ wait for explicit confirmation to start implementation.
   next to `<lesson-id>.html`; see tutor-history.
   Do not overwrite an existing artifact without permission for that exact file.
 - Request `build` from `tutor-website`. It validates, generates and performs
-  technical page checks for Původní text, Učit se and Hrát si, including the
+  technical page checks for the Text, Studuj, Kvíz and Tisk tabs, including the
   name/nickname gate. Return educational/language/contract errors to the
   subject tutor for correction and retry; never hide errors or drop content.
 - Subject tutors review the actual rendered educational content, source

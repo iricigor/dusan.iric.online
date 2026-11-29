@@ -37,8 +37,8 @@ Progress from simple guidance to more complex examples, everyday applications
 and a final challenge where appropriate. Use concrete
 quantities, meaningful hints, explained terminology, connected calculation
 steps and final answers with units where appropriate. Define glossary forms.
-Učit se contains guided teaching examples, not the quiz bank or independent
-practice exercises. Keep practice questions in Hrát si; do not request or create
+Studuj contains guided teaching examples, not the quiz bank or independent
+practice exercises. Keep practice questions in Kvíz; do not request or create
 a separate practice tab. Teach every tested concept through the examples.
 
 ## Difficulty and answer authoring

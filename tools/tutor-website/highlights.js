@@ -157,7 +157,7 @@ const tutorHighlights = (() => {
             const selection = document.getSelection();
             if (selection?.isCollapsed && tools.contains(document.activeElement)) return;
             pending = [];
-            if (selection && !selection.isCollapsed && selection.rangeCount === 1 && tab !== 'quiz') {
+            if (selection && !selection.isCollapsed && selection.rangeCount === 1 && !tools.hidden) {
                 const range = selection.getRangeAt(0);
                 for (const entry of roots) {
                     if (entry.root.closest('[role="tabpanel"]').id !== tab || !entry.root.checkVisibility() ||
@@ -224,7 +224,7 @@ const tutorHighlights = (() => {
             if (pending.length) tools.open = true;
         });
         document.addEventListener('keydown', event => {
-            if (event.altKey && event.code === 'KeyH' && tab !== 'quiz') {
+            if (event.altKey && event.code === 'KeyH' && !tools.hidden) {
                 event.preventDefault();
                 capture();
                 tools.open = true;
@@ -251,7 +251,7 @@ const tutorHighlights = (() => {
             },
             setTab(name) {
                 tab = name;
-                tools.hidden = name === 'quiz';
+                tools.hidden = !['original', 'learning'].includes(name);
                 tools.open = false;
                 pending = [];
                 sync();

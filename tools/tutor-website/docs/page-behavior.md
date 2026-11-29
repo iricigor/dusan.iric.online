@@ -123,12 +123,12 @@ For example, this keeps both paragraphs and their exact blank-line separator:
 }
 ```
 
-When Původní text opens, Důležité receives one brief CSS outline glow, without
+When Text opens, Důležité receives one brief CSS outline glow, without
 moving text or changing paragraph layout. Other original paragraphs stay still.
 There is no new grouping, splitting, nesting or collapsing metadata; the existing
 exact `\n\n` mapping and single-paragraph correction-quote rule still apply.
 
-Term explanations opened from Učit se use a short CSS 3D flip-card entrance:
+Term explanations opened from Studuj use a short CSS 3D flip-card entrance:
 the popup turns toward the reader and finishes upright. It does not flip or
 replace the term's paragraph. Selecting another learning term replays the flip.
 Original correction popups and glossary-drawer definitions retain their existing
@@ -138,10 +138,18 @@ are disabled for reduced motion and use the shared light/dark subject accents.
 They apply to future generated history and maths pages, not published snapshots.
 
 Shared Fluent-inspired attached icon-and-label tabs, soft elevated cards and
-theme-aware accents establish hierarchy without a UI library. The active tab
-joins the content panel; all three tabs share a 12rem desktop width and shrink
-equally on smaller screens. Tab/tabpanel semantics, a single tab stop and
-Left/Right/Home/End navigation support keyboard users.
+theme-aware accents establish hierarchy without a UI library. Four one-word tabs
+sit in two browser-style tab groups: **Učení** (Text, Studuj) uses the subject
+accent and **Test** (Kvíz, Tisk) uses violet. Each group starts with a colored
+label. Only the active tab's group is open; the other group collapses to its
+label with a `›` chevron. Clicking a collapsed label opens that group at its
+first tab (Text or Kvíz) and focuses it; the open group's label does nothing.
+The active tab joins the content panel; tabs share a 10rem desktop width and
+shrink equally on screens up to 550px, where tab icons are hidden at 400px and
+below. Each group's tabs form a labelled tablist with a single tab stop;
+Left/Right/Home/End move within the open group.
+**Tisk** is a placeholder with a `brzy` badge and a short notice that printed
+tests are coming; it has no tools and changes no lesson data.
 On screens up to 550px, helper controls have no gaps between them, leaving more
 width for the tabs. Learning-tab labels use minimal horizontal padding while
 helper controls retain their 44px targets.
@@ -152,8 +160,9 @@ replace pending transitions rather than queueing outdated tabs. Reduced motion
 disables both paths. A stable root scrollbar gutter (always-reserved scrollbar
 fallback on older browsers) prevents sideways jumps between short and long tabs;
 the document scrolls naturally without fixed-height or nested scrolling panels.
-The binary sun/moon
-switch exposes its current dark-mode state and follows system-theme changes
+The single-icon theme
+switch shows a sun in light mode and a moon in dark mode, exposes its current
+dark-mode state and follows system-theme changes
 until explicitly toggled. Audience remains authoring metadata, not a visible
 age badge. Mode pills use stronger theme-aware colored fills and show
 only difficulty (with green/yellow/red emoji) and question counts. All scoring
@@ -162,9 +171,9 @@ The short `Přezdívka` label and input share a row, including on mobile.
 The three-letter/60-character requirements appear in a native tooltip and an
 accessible field description; validation errors stay visible. The redundant
 privacy paragraph is omitted from setup; session-local storage remains unchanged.
-The mobile theme switch stays alongside the lesson identity, never in a
+The mobile theme and settings buttons stay alongside the lesson identity, never in a
 standalone row above it. Tabs have the same full-width layout across all views.
-In Učit se, two icon-only `Rozbalit vše` / `Sbalit vše` controls sit in a separate
+In Studuj, two icon-only `Rozbalit vše` / `Sbalit vše` controls sit in a separate
 toolbar below the tab bar, alongside highlighting tools, with Czech tooltips, accessible labels
 and 44px targets. They affect only learning
 hints, steps, answers and explanations, never the glossary or quiz disclosures.
@@ -319,8 +328,8 @@ the text column on mobile, retaining distinct badge and heading typography.
 Long titles wrap within their column.
 Motivational subtitles use the subject accent, not purple. The transparent identity
 mark sits to the left, vertically centered against the combined title/subtitle
-block; the theme switch stays to the right and tabs remain below.
-The theme switch remains beside this block even on small phones, without
+block; the theme and settings buttons stay to the right and tabs remain below.
+They remain beside this block even on small phones, without
 a standalone row. The tools occupy their own toolbar below the full-width tabs.
 Trusted subject selectors in the one shared stylesheet provide sepia/amber
 history accents and blue/teal maths accents. Softly visible CSS-only paper grain or
@@ -332,9 +341,11 @@ Fun facts use warm golden/amber boxes, rounded icon badges and CSS-only sparkles
 Other semantic callouts retain their own styling. Quiz/results
 backgrounds remain neutral; no lesson-supplied CSS or external assets are used.
 
-A subdued, smaller cog in the separate toolbar below the tab bar toggles native quiz tools
-only in Hrát si, in the same action area as learning expand/collapse controls.
-It remains keyboard-accessible with a 44px target and brightens on focus/hover.
+A `⚙` settings cog (`Nastavení`) next to the theme button opens a native disclosure
+menu on every tab. It holds the English reading-voice switch (`Hlas předčítání`,
+shown only when a male/female voice pair is available) and lesson download.
+It is keyboard-accessible with a 44px target; outside clicks, focus leaving
+the menu, Escape (restoring cog focus), switching tabs and starting a quiz close it.
 `Stáhnout lekci (JSON)` downloads the complete embedded lesson locally as UTF-8
 JSON named `<lesson-id>-lekce.json`, without starting a quiz or reading learner
 records. This single download replaces the question-bank-only export. It preserves
@@ -449,7 +460,7 @@ keeps the selected tab, answers and progress intact and resumes answer-duration
 measurement without restarting the history bonus deadline. Confirming stops the
 quiz and its timer, returns quiz setup for the next visit and does not save the
 abandoned attempt. Previously completed session results remain available.
-Pointer activation and keyboard arrows/Home/End use the same confirmation;
+Pointer activation, group labels and keyboard arrows/Home/End use the same confirmation;
 selecting the already selected tab does not warn. No warning appears before
 starting or after showing the completed results, including after restart.
 
@@ -499,14 +510,14 @@ Answer-only duration is additive for both subjects.
 New lessons declare their acceptance policies explicitly;
 legacy lesson grading and stored result values are not rewritten.
 
-Every page has exactly **Původní text → Učit se → Hrát si**. Original material
+Every page has exactly **Učení: Text → Studuj** and **Test: Kvíz → Tisk**. Original material
 is displayed separately from generated explanations. A topic-only request
 needs only its short Czech wording in the original tab, not an invented passage.
 Both quizzes require a name or nickname containing at least three Unicode
 letters, at most 60 characters. It is entered in the browser, never embedded
 in lesson JSON, and shown in the session-local results table.
 
-Maths Učit se contains guided worked examples only; practice belongs in Hrát si.
+Maths Studuj contains guided worked examples only; practice belongs in Kvíz.
 The example count follows the provided text or user agreement; topic-only
 lessons default to six. All examples initially leave hints, steps and results
 collapsed. The full question bank remains embedded for quiz selection and export.

@@ -119,7 +119,7 @@ test('both subjects embed transparent, theme-aware decorative page marks offline
             ['lesson-header-mark', '64', '64'], ['lesson-footer-mark', '96', '96']
         ]);
         assert.deepEqual(marks.map(([, , , , svg]) => svg), [logo, logo]);
-        assert.match(html, /class="lesson-title-group">[\s\S]*?id="topic"[\s\S]*?id="subtitle"[\s\S]*?<\/div>\s*<\/div>\s*<button id="theme"/);
+        assert.match(html, /class="lesson-title-group">[\s\S]*?id="topic"[\s\S]*?id="subtitle"[\s\S]*?<\/div>\s*<\/div>\s*<div class="header-actions">\s*<button id="theme"[\s\S]*?<details id="settings"/);
         assert.match(html, /<\/main>\s*<footer class="lesson-footer">\s*<svg class="lesson-footer-mark"/);
         assert.doesNotMatch(html, /@@[A-Z_]+@@/);
         assert.doesNotMatch(logo, /<(?:rect|script|image|text|foreignObject)\b|\bhref=/i);
@@ -161,7 +161,7 @@ test('both subjects embed the same shell and quiz controller, with no practice t
         assert.ok(html.includes(adapter));
         assert.doesNotMatch(html, /module\.exports = require|let appData =|DEFAULT_EDU_PAYLOAD/);
         assert.equal((html.match(/function initializeTutor\(/g) || []).length, 1);
-        assert.deepEqual([...html.matchAll(/<button[^>]+data-tab="([^"]+)"/g)].map(match => match[1]), ['original', 'learning', 'quiz']);
+        assert.deepEqual([...html.matchAll(/<button[^>]+data-tab="([^"]+)"/g)].map(match => match[1]), ['original', 'learning', 'quiz', 'print']);
         assert.match(html, /id="player"/);
         assert.match(html, /id="name-error" role="alert"/);
         assert.match(html, /id="score" role="status" aria-atomic="true"/);

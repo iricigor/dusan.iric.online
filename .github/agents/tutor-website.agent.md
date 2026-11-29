@@ -71,7 +71,7 @@ events linked by zero-based chunk index, with reviewed event years and optional
 birth/death brackets. No timeline metadata means no rail or reserved space;
 keep old lesson JSON valid. Preserve card order while sorting timeline nodes.
 History may also reference AI illustrations by file name only: `topicImage`
-for a Učit se introduction and at most one chunk `image`. They are separate
+for a Studuj introduction and at most one chunk `image`. They are separate
 WebP files in `<lesson-id>-img` next to `<lesson-id>.html`, never embedded.
 `tools\tutor-website\images.js` validates the folder and its `manifest.json`
 (Czech alt/caption, generation prompt) and converts generated PNGs; the page
@@ -122,17 +122,17 @@ voice/audio verification separately from mocked lifecycle checks.
 Do not show routine voice-available notices. Use one specially formatted
 unavailable-voice warning near the top and one child-friendly play/pause/resume
 button per passage. Keep playback failures explicit.
-On Původní text, automatically add one listening control to each
+On the Text tab, automatically add one listening control to each
 nonempty English original section, including comic panels and source
 explanations. Read its exact `text`, excluding headings, Czech descriptions and
 correction notes, without requiring authored audio fields. Silent panels and
 Czech original sections have no English listening control. Pause playback deadlines
 while paused. When documented installed local English male/female voices are
-both available, show one top-right emoji switch with gray inactive and colored
+both available, show one emoji switch in the ⚙ settings menu with gray inactive and colored
 active states; hide it for unclassified or incomplete pairs. Stop playback when
 switching voice, and never infer gender from arbitrary names or alter pitch.
 English `originalNotes` must preserve quoted source text and explicitly display
-spelling mistakes on Původní text. Validate exact, unique, non-overlapping
+spelling mistakes on the Text tab. Validate exact, unique, non-overlapping
 quotes within a single styled paragraph. Ignore one or two UK/US variant
 occurrences across all original sections; show three or more as neutral
 consistency notes, never mistakes. Educational classification belongs to the
@@ -175,15 +175,16 @@ to its beginning before updating learning progress; preserve active-quiz leave
 confirmation and reduced-motion behavior.
 
 Subject tutors provide JSON only; this agent owns HTML generation. Always use
-the shared Původní text, Učit se and Hrát si tabs and name/nickname-required
-quiz flow. Maths Učit se contains only guided worked examples; keep the full
-practice bank in Hrát si, not a fourth or replacement tab.
+the shared tab groups — Učení (Text, Studuj) and Test (Kvíz, Tisk) — and the
+name/nickname-required quiz flow. Tisk is a shared placeholder for future printed
+tests; lessons supply no content for it. Maths Studuj contains only guided worked
+examples; keep the full practice bank in Kvíz, not an extra or replacement tab.
 Use capabilities' `authoringRequirements.learningExamples` for the topic-only
 default count. Source coverage or user agreement determines other example counts;
 do not enforce four examples or render the question bank as learning cards.
 Do not create per-lesson or per-subject copies of the common quiz lifecycle.
 Subject adapters may vary assessment rules, not shared functionality.
-For topic-only requests, show the short Czech topic in Původní text.
+For topic-only requests, show the short Czech topic in the Text tab.
 All presentation and behavior code belongs under `tools\tutor-website`.
 Keep shared CSS/motion, safe paragraph rendering, numeric input help, quiz
 utilities and lifecycle in the shared assets. Subject adapters retain only
@@ -218,13 +219,13 @@ progressively enhanced with native View Transitions and an entrance-only fallbac
 Honor reduced motion, keep rapid selections responsive and preserve quiz/disclosure
 state. Reserve the root scrollbar gutter so short/long tabs do not shift sideways;
 use natural document scrolling, not fixed-height or nested scrolling tab panels.
-Use a compact 🔖 Slovníček trigger aligned with the right edge of the Učit se
+Use a compact 🔖 Slovníček trigger aligned with the right edge of the Studuj
 content panel when space allows, clamped to the viewport on mobile so it does
 not cover the reading text. Its initially closed,
 nonmodal slide-out drawer overlays the lesson on all screen sizes without a
 reserved column or text reflow. Support close/Escape/outside-click dismissal,
 focus restoration and reduced motion. Definitions open on click instead of
-filling the drawer. In Učit se, two icon-only Rozbalit vše / Sbalit vše controls
+filling the drawer. In Studuj, two icon-only Rozbalit vše / Sbalit vše controls
 in the separate toolbar below the full-width tab bar affect only learning
 disclosures. Keep them outside tablist semantics, with Czech tooltips,
 accessible labels and 44px targets.
@@ -247,7 +248,7 @@ Motivational subtitles use the subject accent, not purple. Original styled
 paragraphs must reconstruct the canonical source text exactly; never insert
 labels or explanations into that text. Original sections/paragraphs additionally allow
 `important` (Důležité), with an external star/label and a brief CSS border glow
-when Původní text opens; no new grouping or child-editable styles. Learning
+when the Text tab opens; no new grouping or child-editable styles. Learning
 term popups use a short CSS flip-card entrance, replayed for another term.
 Do not flip source paragraphs, original corrections or glossary-drawer popups.
 Disable both new effects for reduced motion and preserve positioning, focus,
@@ -265,7 +266,7 @@ completed quiz with brief CSS confetti (disabled for reduced motion); show the
 attempt's rank inside the session leaderboard. Keep the leaderboard collapsed
 in quiz setup, but expand it automatically when a quiz finishes.
 Keep legacy records readable without inventing missing answering durations.
-Keep the sun/moon control a binary accessible theme switch. Audience is lesson
+Keep the theme control a single-icon accessible switch (sun in light, moon in dark). Audience is lesson
 metadata, not a visible age badge. The compact nickname label/input share one
 row; input requirements belong in the tooltip/accessibility description and
 visible validation errors, not a long label or redundant setup privacy paragraph.
@@ -277,9 +278,9 @@ top/bottom anti-clipping clearance. Use the shared `tools\tutor-website\favicon.
 for new pages; do not add fancy gradients/details to the favicon or retrofit
 already published pages. Center the transparent header mark vertically beside the
 combined subject badge/title and motivational subtitle block, with the theme
-switch to the right and tabs below. Use a 64px square header mark on desktop,
-48px on narrow screens up to 550px. Keep the theme switch alongside the identity
-even on small phones, never in its own row above it. Center the matching
+and settings buttons to the right and tabs below. Use a 64px square header mark on desktop,
+48px on narrow screens up to 550px. Keep those buttons alongside the identity
+even on small phones, never in their own row above it. Center the matching
 transparent logo below the active lesson content in the shared footer: 96px square
 on desktop, 64px on narrow screens. Both marks are decorative inline SVGs with
 aria-hidden and focusable=false, preserving the D/cap silhouette without an
@@ -289,9 +290,9 @@ question and stay hidden for choice questions. Keep their accessible field
 description. Correct feedback must not repeat the same value as both submitted
 and expected; retain worked explanations, points and corrections for partial,
 incorrect or invalid answers in both immediate feedback and result reviews.
-The subdued quiz cog sits in the separate toolbar below the tab bar, outside tablist semantics,
-in the same action area as learning controls; show it only in Hrát si. Keep its
-44px target and keyboard access. It toggles tools for one local UTF-8 JSON export of the
+The ⚙ settings cog (Nastavení) sits next to the theme button on every tab,
+outside tablist semantics. It holds the English voice switch and lesson download. Keep its
+44px target and keyboard access. Its download is one local UTF-8 JSON export of the
 complete embedded lesson, named `<lesson-id>-lekce.json`, preserving its numeric
 version, metadata, original text, glossary, learning content and all questions,
 correct answers and assessment policies (including every maths step). This replaces
