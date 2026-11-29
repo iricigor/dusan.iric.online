@@ -23,7 +23,7 @@ Read the linked contracts before authoring or reviewing a lesson. `capabilities.
 
 ## English tutor
 
-See [English v5](docs/english.md) for A1 bilingual authoring, the 800-1,000-word
+See [English v6](docs/english.md) for A1 bilingual authoring, the 800-1,000-word
 topic-only target and measurement, listening, writing/translation/word-order
 formats, bounded spelling partial credit and untimed scoring.
 Browser listening requires a local English voice; text pages have no external
@@ -91,13 +91,18 @@ See [Shared page behavior and ownership](docs/page-behavior.md#selective-gems-in
 
 ## Shared v3 content contract and maths section
 
-The same schema now also defines progressive maths v4; history remains v3.
+The same schema now also defines progressive maths v4. History and English use v6,
+which adds optional multiple-selection questions to history v3 and English v5.
 
 See [Shared content contract](docs/content-contract.md#shared-v3-content-contract-and-maths-section).
 
 ### Shared full/partial answer policies
 
 See [Assessment and answer formats](docs/assessment.md#shared-fullpartial-answer-policies).
+
+### Multiple-selection questions
+
+See [Assessment and answer formats](docs/assessment.md#multiple-selection-questions).
 
 ### Legacy assessment compatibility
 

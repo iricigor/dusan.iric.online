@@ -2,7 +2,7 @@
 
 const { MODES, POINTS, shuffle, grade } = typeof module !== 'undefined' && module.exports
     ? require('./runtime.js') : tutorQuiz;
-const { evaluate, parseInput, normalizeLanguage, knownWords } = typeof module !== 'undefined' && module.exports
+const { evaluate, evaluateSelection, parseInput, normalizeLanguage, knownWords } = typeof module !== 'undefined' && module.exports
     ? require('./assessment.js') : tutorAssessment;
 
 function selectExercises(exercises, mode, random = Math.random) {
@@ -172,6 +172,11 @@ function evaluateEnglishAnswer(exercise, raw, vocabulary) {
 }
 
 function scoreExercise(exercise, answers, vocabulary) {
+    if (exercise.type === 'multiChoice') {
+        const assessment = evaluateSelection(exercise, answers);
+        const base = Math.round(POINTS[exercise.difficulty] * assessment.fraction);
+        return { fraction: assessment.fraction, base, bonus: 0, total: base, assessment };
+    }
     const raw = exercise.options ? String(answers[0]) : answers[0];
     const validChoice = !exercise.options || (Number.isInteger(answers[0]) && answers[0] >= 0 && answers[0] < exercise.options.length);
     const assessment = !validChoice ? { fraction: 0, correct: false, valid: false, message: 'Vyber jednu z nabízených odpovědí.' } :
@@ -202,7 +207,7 @@ function contentSize(lesson) {
             ...(exercise.text && exercise.direction !== 'cs-en' ? [exercise.text] : []),
             ...(exercise.audio ? [exercise.audio.text] : []),
             ...(exercise.words || []),
-            ...(exercise.type === 'choice' ? exercise.options : [])
+            ...(['choice', 'multiChoice'].includes(exercise.type) ? exercise.options : [])
         ])
     ];
     return {
@@ -323,13 +328,16 @@ function subjectForLesson(lesson) {
             material.hidden = !material.children.length;
         },
         feedback({ node }, container, { question, values, score }) {
-            const correct = question.options ? question.options[question.answer] : question.acceptedAnswers[0];
-            const actual = question.options ? question.options[values[0]] : values[0];
+            const multiple = question.type === 'multiChoice';
+            const labels = indices => [...indices].sort((a, b) => a - b).map(index => question.options[index]).join('; ');
+            const correct = multiple ? labels(question.correctAnswers) :
+                question.options ? question.options[question.answer] : question.acceptedAnswers[0];
+            const actual = multiple ? labels(values) : question.options ? question.options[values[0]] : values[0];
             const points = formatPoints(score.total);
             const status = score.fraction === 1 ? [] : [node('p', score.assessment.message)];
             const response = score.fraction === 1 ? [] : [node('p', `Tvoje odpověď: ${actual || '(bez odpovědi)'}`)];
             container.append(...status, ...response,
-                ...(score.fraction === 1 ? [] : [node('p', `Správná odpověď: ${correct}`)]),
+                ...(score.fraction === 1 ? [] : [node('p', `${multiple ? 'Správné odpovědi' : 'Správná odpověď'}: ${correct}`)]),
                 node('p', question.explanation), node('p', `Body: ${points}.`));
             if (question.audio) {
                 const transcript = node('p', `Text poslechu: ${question.audio.text}`);

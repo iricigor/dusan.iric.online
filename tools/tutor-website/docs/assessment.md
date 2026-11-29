@@ -91,6 +91,62 @@ so quarter-point scores remain supported. Feedback and
 results show partial status, the canonical correct answer, explanation and
 actual awarded points; the learner still explicitly continues.
 
+### Multiple-selection questions
+
+History and English v6 add the optional `type: "multiChoice"` format. Maths
+has no multiple-selection format. V1/v3 history and v5 English reject it and
+keep their grading unchanged. A v6 lesson is an explicit opt-in. Published
+pages change only when deliberately rebuilt and republished.
+
+```json
+{
+  "id": "even-numbers",
+  "difficulty": "medium",
+  "type": "multiChoice",
+  "prompt": "Vyber všechna sudá čísla.",
+  "options": ["2", "3", "4", "5"],
+  "correctAnswers": [0, 2],
+  "explanation": "Čísla 2 a 4 jsou dělitelná dvěma beze zbytku."
+}
+```
+
+English exercises also declare `skill`. The validator enforces:
+
+- exactly four distinct, nonblank options (unique ignoring case and whitespace);
+- `correctAnswers`: unique zero-based indices referring to the options;
+- easy: all four options correct; medium: one to three correct; hard is not allowed;
+- no `answer`, `acceptedAnswers`, `assessment`, history `year`, or English
+  `answerLanguage`, `words` or `direction`. `correctAnswers` is the single
+  source of truth, so `assessment.exact` arrays are never repurposed: they
+  still mean "any one alternative".
+
+The quiz shows a labelled group of unchecked checkboxes with the Czech
+instruction "Vyber všechny správné odpovědi a potom stiskni Odpovědět."
+Checking or unchecking options never submits or reveals anything. An empty
+submission shows "Vyber alespoň jednu odpověď." without locking or consuming
+the question. Single-choice buttons still submit immediately.
+
+The shared `evaluateSelection` in `assessment.js` validates the submitted
+indices (integers, in range, no duplicates) and awards
+`max(0, correctSelected − incorrectSelected) / correctCount` of the question's
+points, rounded to whole points. Selection order is irrelevant. For
+`correctAnswers: [0, 2]` (20 points):
+
+| Selection | Credit | Points |
+|---|---:|---:|
+| `[0, 2]` or `[2, 0]` | 100 % | 20 |
+| `[0]` or `[0, 1, 2]` | 50 % | 10 |
+| `[0, 1]`, `[1, 3]` or `[0, 1, 2, 3]` | 0 % | 0 |
+
+On an easy all-correct question, each ticked option earns a quarter of the
+points (3, 5, 8 or 10). History's speed bonus applies only to a fully correct
+selection before 15000 ms. Grade thresholds and point weights are unchanged.
+Feedback and the final review mark every selected and every correct option and
+list "Tvoje odpověď" and "Správné odpovědi" for partial or incorrect attempts,
+plus the counts of correct and incorrect selections. When the lesson contains
+such questions, the quiz rules explain this scoring. JSON export preserves
+`correctAnswers`.
+
 ### Legacy assessment compatibility
 
 V1 history and v2 maths JSON must not declare `assessment`; opt into v3 explicitly

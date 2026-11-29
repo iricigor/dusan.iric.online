@@ -140,6 +140,27 @@ const tutorAssessment = (() => {
                 'Tentokrát to nevyšlo. Porovnej svůj postup s řešením.'
         };
     }
+    // Multiple-selection credit: max(0, correct picks - wrong picks) / number of correct options.
+    function evaluateSelection(question, selected) {
+        const count = question.options.length;
+        if (!Array.isArray(selected) || !selected.length) {
+            return { fraction: 0, correct: false, valid: false, status: 'invalid', message: 'Vyber alespoň jednu odpověď.' };
+        }
+        if (selected.some(index => !Number.isInteger(index) || index < 0 || index >= count) ||
+            new Set(selected).size !== selected.length) {
+            return { fraction: 0, correct: false, valid: false, status: 'invalid', message: 'Vyber jen z nabízených odpovědí, každou nejvýše jednou.' };
+        }
+        const expected = new Set(question.correctAnswers);
+        const right = selected.filter(index => expected.has(index)).length;
+        const wrong = selected.length - right;
+        const fraction = Math.max(0, right - wrong) / expected.size;
+        const detail = `správně označeno ${right} z ${expected.size}, špatně označeno ${wrong}.`;
+        return {
+            fraction, correct: fraction === 1, valid: true, right, wrong,
+            status: fraction === 1 ? 'correct' : fraction > 0 ? 'partial' : 'incorrect',
+            message: fraction === 1 ? 'Správně.' : fraction > 0 ? `Částečně správně: ${detail}` : `Tentokrát ne: ${detail}`
+        };
+    }
     function legacyMathsPolicy(answer) {
         if (!['integer', 'fraction', 'decimal', 'length'].includes(answer.format)) throw new Error(`Unsupported maths answer format: ${answer.format}`);
         return {
@@ -159,7 +180,7 @@ const tutorAssessment = (() => {
             partial: { credit: .5, match: { type: 'range', min: String(year - 9), max: String(year + 9), includeMin: true, includeMax: true } }
         };
     }
-    return { parseNumber, parseInput, compare, evaluate, normalizeAnswer, normalizeLanguage, knownWords,
+    return { parseNumber, parseInput, compare, evaluate, evaluateSelection, normalizeAnswer, normalizeLanguage, knownWords,
         oneLetterApart, legacyMathsPolicy, legacyHistoryPolicy };
 })();
 
