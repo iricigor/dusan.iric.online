@@ -27,7 +27,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check site index
-        run: python3 .github/scripts/check_site_index.py
+        run: |
+          python3 .github/scripts/check_site_index.test.py
+          node --test .github/scripts/lesson-migration.test.js
+          python3 .github/scripts/check_site_index.py
       - name: Build And Deploy
         id: deploy
         uses: Azure/static-web-apps-deploy@v1
@@ -50,7 +53,7 @@ jobs:
           fi
 
           files="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files?per_page=100" | jq -s 'add')"
-          preview_files="$(jq '[.[] | select(.filename | startswith("site/")) | select(.filename != "site/i/index.html") | select(.filename | test("-img/[^/]+$") | not) | select(.status != "removed")]' <<< "$files")"
+          preview_files="$(jq '[.[] | select(.filename | startswith("site/")) | select(.filename != "site/i/index.html" and .filename != "site/staticwebapp.config.json") | select(.filename | test("-img/[^/]+$") | not) | select(.status != "removed")]' <<< "$files")"
           file_count="$(jq 'length' <<< "$preview_files")"
           comments="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100" | jq -s 'add')"
           preview_comment_ids="$(jq -r '.[] | select(.user.login == "github-actions[bot]") | select((.body | contains("<!-- deployment-preview -->")) or (.body | contains("<!-- single-file-preview -->")) or (.body | startswith("Azure Static Web Apps: Your stage site is ready! Visit it here:"))) | .id' <<< "$comments")"

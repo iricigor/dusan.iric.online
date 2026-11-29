@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Velká válka a cesta k Československu</title>
+    <title>Narozeniny, měsíce a přivlastňování</title>
     <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0D%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23f1f5f9%22%2F%3E%0D%0A%20%20%3Cg%20id%3D%22mark%22%20transform%3D%22matrix(1.47619%200%200%201.47619%20-4.66666%20-11.30952)%22%3E%0D%0A%20%20%20%20%3Cpath%20fill%3D%22%231e3c72%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%2012h5c5.5%200%209%203%209%208.5S20.5%2029%2015%2029h-5a1%201%200%200%201-1-1V13a1%201%200%200%201%201-1zm4%204.5v8h1c2.5%200%204-1.5%204-4s-1.5-4-4-4z%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M17%209%205%2014v5%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0D%0A%20%20%3C%2Fg%3E%0D%0A%3C%2Fsvg%3E%0D%0A">
     <style>:root {
     color-scheme: light;
@@ -39,12 +39,12 @@
 }
 body[data-subject="history"] { --subject-accent: var(--history-accent); --subject-paper: var(--history-paper); --subject-pattern: radial-gradient(color-mix(in srgb, var(--subject-accent) 8.5%, transparent) .675px, transparent .9px); --subject-pattern-size: 5px 7px; }
 body[data-subject="maths"] { --subject-accent: var(--maths-accent); --subject-paper: var(--maths-paper); --subject-pattern: linear-gradient(color-mix(in srgb, var(--subject-accent) 8.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--subject-accent) 8.5%, transparent) 1px, transparent 1px); --subject-pattern-size: 1rem 1rem; }
-body[data-subject="english"] { --subject-accent: var(--english-accent); --subject-paper: var(--card); --subject-pattern: linear-gradient(transparent 97%, color-mix(in srgb, var(--subject-accent) 4%, transparent) 97%); --subject-pattern-size: 100% 1.75rem; }
+body[data-subject="english"] { --subject-accent: var(--english-accent); --subject-paper: var(--card); --subject-pattern: linear-gradient(transparent 95%, color-mix(in srgb, var(--subject-accent) 8%, transparent) 95%); --subject-pattern-size: 100% 1.5rem; }
 body[data-subject="english"] .original-note.callout-note { --callout: var(--subject-accent); }
 .listening-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
 .listening-controls p { flex-basis: 100%; margin: 0; }
-body[data-subject="english"] .listening-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; border: 1px solid var(--english-accent); border-radius: 2rem; padding: .35rem .6rem; color: var(--english-accent); background: color-mix(in srgb, var(--english-accent) 6%, var(--card)); font-size: .85rem; font-weight: 600; }
-.listening-icon { font-size: 1.1em; }
+body[data-subject="english"] .listening-toggle { display: inline-flex; align-items: center; gap: .65rem; min-height: 52px; border: 2px solid var(--english-accent); border-radius: 2rem; padding: .5rem 1.1rem; color: var(--english-accent); background: color-mix(in srgb, var(--english-accent) 9%, var(--card)); font-weight: 600; }
+.listening-icon { font-size: 1.4em; }
 .voice-warning { color: var(--warning); }
 .voice-switch { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex: 0 0 92px; min-width: 92px; padding: .2rem .5rem; border-radius: 2rem; }
 .voice-switch span { font-size: 1.4rem; filter: grayscale(1); opacity: .5; }
@@ -115,8 +115,6 @@ main { max-width: 1088px; width: calc(100% - 2rem); margin: 0 auto 1.5rem; paddi
 .callout-fun::after { top: 1.6rem; right: .65rem; width: .55rem; height: .55rem; }
 .callout-fun > .callout-label { display: table; padding: .1rem .6rem; margin-bottom: .5rem; border-radius: 2rem; background: color-mix(in srgb, var(--fun) 16%, transparent); }
 .callout-fun .card-icon { display: inline-grid; place-items: center; min-width: 2rem; min-height: 2rem; border-radius: 50%; background: color-mix(in srgb, var(--fun) 20%, transparent); }
-.callout-extra { --callout: var(--primary); border-left-style: dashed; background: color-mix(in srgb, var(--callout) 7%, var(--card)); }
-.callout-extra > .callout-label { display: table; padding: .1rem .6rem; margin-bottom: .5rem; border: 1px solid var(--callout); border-radius: 2rem; }
 .callout-quote { --callout: var(--teal); font-style: italic; margin-inline: 0; }
 .comic-context { overflow-wrap: anywhere; }
 .comic-context h2 { margin-top: 0; color: var(--primary); }
@@ -175,22 +173,6 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
 .explored-control { grid-column: 3; justify-self: end; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--card); color: var(--primary); font-size: .85rem; white-space: nowrap; cursor: pointer; user-select: none; }
 .explored-control input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--primary); cursor: pointer; }
 .explored-control:has(:checked) { background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
-body[data-subject="english"] :is(#original-content, #learning-content) .card:not(.callout) { border-color: color-mix(in srgb, var(--border) 65%, var(--card)); box-shadow: none; }
-body[data-subject="english"] #original-content .card:has(.original-card-footer) { margin-bottom: 2rem; }
-body[data-subject="english"] .lesson-section { min-width: 0; margin-block: 0 2.5rem; }
-body[data-subject="english"] .lesson-section-heading { margin: 0 0 1.25rem; padding-top: .5rem; color: var(--text); font-size: 1.5rem; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere; }
-body[data-subject="english"] .lesson-section .card > h3:first-child { margin-top: 0; font-size: 1.15rem; line-height: 1.4; color: var(--primary); }
-body[data-subject="english"] .english-passage { max-width: 70ch; }
-body[data-subject="english"] .english-dialogue p { margin-block: .6rem; }
-body[data-subject="english"] .english-examples p { margin-block: .85rem; }
-body[data-subject="english"] .original-card-footer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5rem; margin: .75rem 0 calc(-1 * var(--card-padding) - 22px); }
-body[data-subject="english"] .learning-card-footer { grid-template-columns: auto auto minmax(0, 1fr); }
-body[data-subject="english"] :is(.original-card-footer, .learning-card-footer) .listening-controls { display: contents; }
-body[data-subject="english"] :is(.original-card-footer, .learning-card-footer) .listening-controls p { grid-column: 1 / -1; grid-row: 1; margin: 0; text-align: left; color: var(--bad); }
-body[data-subject="english"] :is(.original-card-footer, .learning-card-footer) .listening-toggle { grid-column: 1; grid-row: 2; }
-body[data-subject="english"] .learning-card-footer :is(.hint-toggle, .explored-control) { grid-row: 2; }
-body[data-subject="english"] .learning-card-footer .explored-control { grid-column: 3; }
-body[data-subject="english"] .original-note { margin-block: 1rem; }
 #learning.has-timeline { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1rem; }
 #learning-content { min-width: 0; }
 .learning-timeline { position: sticky; top: var(--learning-offset, 12rem); max-height: calc(100dvh - var(--learning-offset, 12rem) - 1rem); overflow: auto; align-self: start; padding-right: 2rem; }
@@ -261,30 +243,10 @@ input[type="text"] { width: 100%; max-width: 35rem; border: 1px solid var(--bord
 .question-heading { display: flex; align-items: baseline; }
 .question-heading h2 { min-width: 0; }
 #answers { display: grid; gap: .75rem; }
-#answers button { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-width: 0; text-align: left; }
-#answers button:disabled { opacity: 1; }
-#answers .answer-correct { border: 2px solid var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); color: var(--good); font-weight: bold; }
-#answers .answer-incorrect { border: 2px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); color: var(--bad); }
-.answer-state-label { flex-shrink: 0; border: 1px solid currentColor; border-radius: 2rem; padding: .15rem .55rem; font-size: .78rem; font-weight: bold; white-space: nowrap; }
-#feedback { padding: 1rem; margin: 1rem 0; border: 2px solid var(--border); border-radius: .75rem; }
+#answers button { text-align: left; }
+#feedback { padding: 1rem; margin: 1rem 0; border: 2px solid var(--border); border-radius: .6rem; }
 #feedback.success { border-color: var(--good); background: color-mix(in srgb, var(--good) 8%, var(--card)); }
-#feedback.encouragement { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
-#feedback.try-again { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
-.feedback-heading { display: flex; align-items: center; gap: .65rem; margin-bottom: .65rem; }
-.feedback-icon { display: inline-grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--card); font-weight: bold; line-height: 1; }
-.feedback-heading-success { color: var(--good); }
-.feedback-heading-partial { color: var(--warning); }
-.feedback-heading-incorrect { color: var(--bad); }
-.feedback-heading-success :is(.feedback-icon, .feedback-points) { background: var(--good); }
-.feedback-heading-partial :is(.feedback-icon, .feedback-points) { background: var(--warning); }
-.feedback-heading-incorrect :is(.feedback-icon, .feedback-points) { background: var(--bad); }
-.feedback-title { font-size: 1.2rem; }
-.feedback-points { margin-left: auto; border-radius: 2rem; padding: .2rem .65rem; color: var(--card); font-size: .9rem; font-weight: bold; white-space: nowrap; }
-#feedback > :last-child { margin-bottom: 0; }
-#feedback h3 { margin-bottom: .2rem; }
-#feedback h3 + p { margin-top: 0; }
-#next { width: 100%; font-weight: bold; }
-#feedback.success + #next { border-color: var(--good); background: var(--good); color: var(--card); }
+#feedback.encouragement, #feedback.try-again { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
 .correct { color: var(--good); }
 .incorrect, #name-error, #storage-warning { color: var(--bad); }
 .grade { font-size: 1.4rem; font-weight: bold; text-align: center; padding: 1rem; border-radius: .75rem; background: var(--bg); color: var(--primary); }
@@ -357,14 +319,7 @@ a { color: var(--primary); }
     #timeline-details:not([open]) + .timeline-track .timeline-year-link:hover { --year-background: color-mix(in srgb, var(--primary) 8%, var(--card)); --year-border: var(--primary); }
     #timeline-details:not([open]) + .timeline-track .timeline-year:has([aria-current]) .timeline-year-link { --year-background: color-mix(in srgb, var(--primary) 12%, var(--card)); --year-border: var(--primary); color: var(--primary); }
 }
-@media (min-width: 1100px) {
-    body[data-subject="english"] #original { grid-template-columns: minmax(0, 1fr) 22rem; }
-}
 @media (max-width: 760px) {
-    #answers button { align-items: flex-start; flex-wrap: wrap; }
-    .answer-state-label { margin-left: auto; }
-    .feedback-heading { flex-wrap: wrap; }
-    .feedback-points { margin-left: 0; }
     #learning.has-timeline { display: flex; flex-direction: column; gap: .5rem; }
     .learning-timeline { order: -1; position: static; width: 100%; padding-right: 0; max-height: none; overflow: visible; }
     .learning-timeline details { position: static; }
@@ -392,12 +347,6 @@ a { color: var(--primary); }
     .learning-card-footer { grid-template-columns: auto auto; justify-content: space-between; gap: .25rem; margin-inline: calc(-1 * var(--card-padding)); }
     .learning-card-footer .hint-toggle { grid-column: 1; padding-inline: .2rem; }
     .explored-control { grid-column: 2; padding-inline: .2rem; }
-    body[data-subject="english"] .learning-card-footer { margin-inline: -.5rem; }
-    body[data-subject="english"] .learning-card-footer :is(.listening-toggle, .explored-control) { min-width: 44px; padding-inline: .35rem; }
-    body[data-subject="english"] .learning-card-footer .listening-toggle > span:last-child,
-    body[data-subject="english"] .learning-card-footer .explored-control > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    body[data-subject="english"] .learning-card-footer .explored-control { justify-content: center; }
-    body[data-subject="english"] .learning-card-footer .hint-toggle { grid-column: 2; padding-inline: .6rem; }
     .tab-bar { gap: 0; }
     .tab-bar nav { gap: 0; }
     .lesson-tools { gap: 0; }
@@ -409,7 +358,7 @@ a { color: var(--primary); }
 }
 </style>
 </head>
-<body data-subject="history">
+<body data-subject="english">
     <header id="page-header">
         <div class="heading">
             <div class="lesson-identity">
@@ -419,11 +368,11 @@ a { color: var(--primary); }
 </g>
 </svg>
                 <div class="lesson-title-group">
-                    <div class="lesson-heading"><span class="badge">Dějepis</span><h1 id="topic"></h1></div>
+                    <div class="lesson-heading"><span class="badge">Angličtina</span><h1 id="topic"></h1></div>
                     <p id="subtitle" class="motivation"></p>
                 </div>
             </div>
-            
+            <button id="voice-switch" class="voice-switch" type="button" role="switch" aria-label="Ženský hlas" aria-checked="false" hidden></button>
             <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Tmavý režim" title="Přepnout světlý nebo tmavý režim">
                 <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
                 <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 13A9 9 0 0 1 11 3.5 9 9 0 1 0 20.5 13Z"/></svg>
@@ -470,12 +419,12 @@ a { color: var(--primary); }
     </header>
     <main>
         <noscript>Pro interaktivní lekci zapni JavaScript v prohlížeči.</noscript>
-        
+        <p id="voice-warning" class="voice-warning callout callout-warning" role="status" aria-live="polite" aria-atomic="true" hidden></p>
         <p id="storage-warning" role="alert" hidden></p>
         <p id="highlight-warning" role="alert" hidden></p>
         <section id="original" role="tabpanel" aria-labelledby="tab-original" tabindex="0">
             <div id="original-content"></div>
-            <aside class="lesson-share" aria-label="Odkaz na lekci"><div><p>Otevři si tuto lekci na jiném zařízení naskenováním QR kódu nebo kliknutím na odkaz:</p><a href="https://dusan.iric.online/test/velka-valka-a-masaryk.html">https://dusan.iric.online/test/velka-valka-a-masaryk.html</a></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM24 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM35 12h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM5 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM21 33h1v1h-1zM23 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM21 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg></aside>
+            <aside class="lesson-share" aria-label="Odkaz na lekci"><div><p>Otevři si tuto lekci na jiném zařízení naskenováním QR kódu nebo kliknutím na odkaz:</p><a href="https://dusan.iric.online/english/birthdays-months-and-possessives.html">https://dusan.iric.online/english/birthdays-months-and-possessives.html</a></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM36 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM35 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM36 23h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM34 24h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1z"/></svg></aside>
         </section>
         <section id="learning" role="tabpanel" aria-labelledby="tab-learning" tabindex="0" hidden>
             <div id="learning-content"></div>
@@ -502,7 +451,7 @@ a { color: var(--primary); }
                     <p id="score" role="status" aria-atomic="true"></p>
                 </div>
                 <progress id="quiz-progress" aria-labelledby="progress" max="1" value="0"></progress>
-                <div id="bonus" aria-hidden="true"><div id="bonus-bar"></div></div>
+                
                 <p id="difficulty" class="difficulty"></p>
                 <div class="question-heading"><span id="question-icon" class="card-icon" aria-hidden="true"></span><h2 id="question" tabindex="-1"></h2></div>
                 <div id="question-material" hidden></div>
@@ -560,7 +509,7 @@ a { color: var(--primary); }
             <button id="quiz-leave" type="button">Ukončit kvíz a přepnout</button>
         </div>
     </dialog>
-    <script id="lesson-data" type="application/json">{"version":3,"subject":"history","language":"cs-CZ","id":"velka-valka-a-masaryk","topic":"Velká válka a cesta k Československu","subtitle":"Objev, jak spolu souvisejí příběhy vojáků a úsilí o nový stát.","audience":"Pro desetileté děti, také pro děti, které se učí česky","original":[{"heading":"Velká válka","text":"Velká válka – válčící strany, frontové linie, legie a nové zbraně"},{"heading":"Cesta k Československu","text":"Role Tomáše Garrigue Masaryka při utváření budoucího Československa"}],"review":"Místní návrh z 21. listopadu 2026, nyní s upravenými dvěma kartami o Jugoslávii a dvěma zajímavostmi v komentářových odstavcích. Původní dvě česká zadání jsou zachována s jedinou uživatelem výslovně vyžádanou změnou: druhé zadání začíná velkým písmenem Role místo role; doplnění není vydáváno za doslovně dodaný učebnicový text. Ověření první světové války, legií, Masarykova odboje a deklarace vychází z české Wikipedie, Vojenského historického ústavu, Ministerstva zahraničních věcí, ČT24 a Českého rozhlasu. Rozlišujeme dlouhodobé příčiny a červencovou krizi, okupaci Bosny roku 1878 a anexi roku 1908, císaře a následníka i Mladou Bosnu a Černou ruku. Vysoký věk císaře není sám vysvětlením války. Podíl osob spojených s Černou rukou není automaticky Principovým členstvím ani doloženým rozkazem celé srbské vlády. České životopisy ověřily role, životní data a otce uvedených osob; údaje o otcích nejsou zkoušeny. Vidovdan popisujeme jako historickou paměť, nikoli úplný rozbor bitvy roku 1389. ČT24 dokládá Principovo úmrtí v terezínské vojenské nemocnici 28. dubna 1918. Masarykovy srbské doklady dokládá Český rozhlas a Po stopách T. G. Masaryka; jednotlivé krycí údaje ani použití pasu při každé cestě nejsou tvrzeny. Vznik Království SHS ze Srbska, území někdejšího Černohorského království a jihoslovanských oblastí bývalého Rakouska-Uherska porovnáváme s ČT24 a českým heslem o Černohorském království; neprezentujeme všechny části jako dvě rovnoprávně a jednomyslně spojená království. Na žádost uživatele zjednodušujeme poválečný přehled: rozpad začal roku 1991, války v oblasti probíhaly v letech 1991–1999 a válka v Kosovu skončila roku 1999. Netvrdíme nepřetržité trvání původní federace do roku 1999 nebo 2006 ani konec všech regionálních konfliktů roku 1999. OSN dokládá správu Kosova od června 1999 a konečné rozdělení společného státu Srbska a Černé Hory roku 2006; nejde o tvrzení, že po roce 2006 už nikdo další nevyhlásil nezávislost. Cizojazyčné důvěryhodné zdroje uživatel výslovně povolil. Podrobný rok přejmenování 2003 již není součástí této výuky ani správné odpovědi v kvízu; související otázka m25 nyní ověřuje rozdělení roku 2006. U Československa zůstává rozlišení roku 1939, obnovení roku 1945 a zániku federace 31. prosince 1992 podle ústavního zákona č. 542/1992 Sb.; text zákona byl správně přečten s windows-1250. Zajímavost o mužích ve Vídni vychází z BBC News: uživatel uvedl rok 1912, zdroj dokládá rok 1913, kdy Hitler ještě žil ve Vídni, Tito pracoval ve Wiener Neustadtu a Stalin pobyl asi měsíc; vzájemná setkání se netvrdí. Zajímavosti o poštovních holubech a krycím názvu tank vycházejí z Českého rozhlasu a Ministerstva obrany a nejsou zkoušeny. Dřívější blokovaný článek iDNES a chybné heslo Bosenská anexní krize nebyly použity; aktuální Britannica byla blokována a stránka NATO poskytla pouze přihlašovací obsah, proto netvoří plně konzultované prameny. Všech 50 otázek zůstává českých. Neproběhlo archivní ověření ani úplný rozbor právní kontinuity států.","sources":[{"title":"Česká Wikipedie: první světová válka, strany, fronty a technika","url":"https://cs.wikipedia.org/wiki/Prvn%C3%AD_sv%C4%9Btov%C3%A1_v%C3%A1lka"},{"title":"Česká Wikipedie: československé legie","url":"https://cs.wikipedia.org/wiki/%C4%8Ceskoslovensk%C3%A9_legie"},{"title":"Vojenský historický ústav: bitva u Zborova","url":"https://www.vhu.cz/bitva-u-zborova/"},{"title":"Vojenský historický ústav: počátky tanků","url":"https://www.vhu.cz/15411/"},{"title":"Česká Wikipedie: Tomáš Garrigue Masaryk, život a zahraniční odboj","url":"https://cs.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Garrigue_Masaryk"},{"title":"Česká Wikipedie: Edvard Beneš, život a diplomacie","url":"https://cs.wikipedia.org/wiki/Edvard_Bene%C5%A1"},{"title":"Česká Wikipedie: Milan Rastislav Štefánik, život a legie","url":"https://cs.wikipedia.org/wiki/Milan_Rastislav_%C5%A0tef%C3%A1nik"},{"title":"Ministerstvo zahraničních věcí: Washingtonská deklarace z 18. října 1918","url":"https://mzv.gov.cz/jnp/cz/zahranicni_vztahy/verejna_diplomacie/vyroci_2018/rok_1918/washingtonska_deklarace_pariz_18_rijna.html?force_format=mobile"},{"title":"ČT24: dlouhodobé příčiny války a soupeření na Balkáně","url":"https://ct24.ceskatelevize.cz/clanek/svet/atentat-v-sarajevu-velkou-valku-zahajil-co-ji-ale-zpusobilo-332954"},{"title":"Česká Wikipedie: okupace Bosny roku 1878 a anexe roku 1908","url":"https://cs.wikipedia.org/wiki/Rakousko-uhersk%C3%A1_okupace_Bosny_a_Hercegoviny"},{"title":"Česká Wikipedie: František Josef I., život a vláda","url":"https://cs.wikipedia.org/wiki/Franti%C5%A1ek_Josef_I."},{"title":"Česká Wikipedie: František Ferdinand d’Este, život a otec","url":"https://cs.wikipedia.org/wiki/Franti%C5%A1ek_Ferdinand_d%E2%80%99Este"},{"title":"Česká Wikipedie: Vidovdan","url":"https://cs.wikipedia.org/wiki/Vidovdan"},{"title":"ČT24: Gavrilo Princip, Mladá Bosna, Černá ruka a věznění v Terezíně","url":"https://ct24.ceskatelevize.cz/clanek/domaci/pred-sto-lety-zemrel-muz-ktery-dal-zaminku-k-prvni-svetove-valce-79944"},{"title":"Česká Wikipedie: Gavrilo Princip, životopis a příslušnost k Mladé Bosně","url":"https://cs.wikipedia.org/wiki/Gavrilo_Princip"},{"title":"Český rozhlas: Masarykovy srbské pasy","url":"https://plus.rozhlas.cz/martin-jezek-aleksandar-i-karadjordjevic-6557180"},{"title":"Po stopách T. G. Masaryka: srbský pas vystavený roku 1917","url":"https://tg-masaryk.cz/cs/mapa/?id=298\u0026misto=Pobyt-T.-G.-Masaryka-v-roce-1917"},{"title":"ČT24: vznik Království Srbů, Chorvatů a Slovinců a pozdější Jugoslávie","url":"https://ct24.ceskatelevize.cz/clanek/svet/snatek-z-rozumu-spojil-vzdalene-narody-do-jednoho-statu-pred-sto-lety-vznikla-jugoslavie-72734"},{"title":"Česká Wikipedie: různé podoby Jugoslávie a jejich zánik","url":"https://cs.wikipedia.org/wiki/Jugosl%C3%A1vie"},{"title":"Česká Wikipedie: Československo, okupace a obnovení státu","url":"https://cs.wikipedia.org/wiki/%C4%8Ceskoslovensko"},{"title":"Poslanecká sněmovna: ústavní zákon č. 542/1992 Sb. o zániku federace","url":"https://www.psp.cz/docs/laws/1992/542.html"},{"title":"Český rozhlas: poštovní holubi za první světové války","url":"https://plus.rozhlas.cz/iva-pekarkova-pocta-postovnim-holubum-9084392"},{"title":"Ministerstvo obrany: původ krycího názvu tank","url":"https://spojar.mo.gov.cz/clanky/tank-vojenske-tajemstvi-ktere-zlidovelo"},{"title":"Česká Wikipedie: Černohorské království a začlenění do společného státu","url":"https://cs.wikipedia.org/wiki/%C4%8Cernohorsk%C3%A9_kr%C3%A1lovstv%C3%AD"},{"title":"OSN: rozpad Jugoslávie a rozdělení Srbska a Černé Hory roku 2006","url":"https://www.un.org/en/about-us/member-states/yugoslavia"},{"title":"OSN: mezinárodní správa Kosova od června 1999","url":"https://peacekeeping.un.org/en/factsheet/unmik"},{"title":"ČT24: konec války v Kosovu a mezinárodní mise roku 1999","url":"https://ct24.ceskatelevize.cz/clanek/svet/zajistovat-bezpeci-vsem-obyvatelum-mise-v-kosovu-byla-pro-cechy-prvni-v-ramci-nato-28013"},{"title":"Česká Wikipedie: Sarajevo dnes a za Rakouska-Uherska","url":"https://cs.wikipedia.org/wiki/Sarajevo"},{"title":"BBC News (Andy Walker): 1913 – Hitler, Trotsky, Tito, Freud and Stalin in Vienna (přetisk BBC)","url":"https://www.transcend.org/tms/2013/04/1913-when-hitler-trotsky-tito-freud-and-stalin-all-lived-in-the-same-place/"}],"corrections":[],"glossary":[{"term":"Velká válka","forms":["Velké války","Velkou válku"],"definition":"Dobové označení první světové války z let 1914–1918. Bojovalo se na několika světadílech a na moři."},{"term":"Dohoda","forms":["Dohody","Dohodě","Dohodou"],"definition":"Skupina spojeneckých států. Její základ tvořily Francie, Velká Británie a Rusko. Později na této straně bojovaly také Itálie a USA."},{"term":"ústřední mocnosti","forms":["Ústřední mocnosti","ústředních mocností","ústředním mocnostem"],"definition":"Válčící skupina Německa a Rakouska-Uherska, ke které se přidaly Osmanská říše a Bulharsko. Proti ní bojovala Dohoda."},{"term":"Trojspolek","forms":["Trojspolku"],"definition":"Předválečné spojenectví Německa, Rakouska-Uherska a Itálie. Není totožné s ústředními mocnostmi ve válce: Itálie do války vstoupila na opačné straně."},{"term":"mobilizace","forms":["mobilizaci"],"definition":"Povolání vojáků a příprava armády k válce. Mnozí povolaní muži museli opustit práci a rodinu."},{"term":"fronta","forms":["fronty","frontě","frontu","frontové linie"],"definition":"Oblast, kde se střetávají nepřátelské armády. Frontová linie ukazuje jejich dotyk na mapě, ne státní hranici. V čase se může posouvat."},{"term":"zákop","forms":["zákopy","zákopu","zákopech","zákopů"],"definition":"Dlouhý vyhloubený příkop, který vojákům poskytoval kryt. V zákopech bylo často bláto, chlad a špatné hygienické podmínky."},{"term":"kulomet","forms":["kulomety","kulometů"],"definition":"Zbraň, která dokáže rychle vystřelit mnoho ran za sebou. Kulomety existovaly už před první světovou válkou."},{"term":"dělostřelectvo","forms":["dělostřelectva"],"definition":"Část armády používající děla. Děla ostřelovala cíle na velkou vzdálenost a ničila také zákopy."},{"term":"tank","forms":["tanky","tanků"],"definition":"Obrněné bojové vozidlo na pásech. První tanky měly pomoci překonávat překážky a zákopy, ale často se porouchaly."},{"term":"bojové plyny","forms":["bojových plynů"],"definition":"Jedovaté chemické látky používané jako zbraň. Vojáci se proti nim chránili plynovými maskami; ani ochrana neodstranila všechna nebezpečí."},{"term":"ponorka","forms":["ponorky","ponorek"],"definition":"Loď schopná plout pod hladinou. Za války ponorky útočily i na obchodní lodě, které převážely zásoby."},{"term":"zázemí","forms":[],"definition":"Oblast mimo přímé boje. Lidé zde pracují, zásobují vojsko a pečují o rodiny; i oni mohou trpět válkou."},{"term":"legie","forms":["legií","legiím","legionáři","legionářů"],"definition":"Československé dobrovolnické vojenské jednotky v zahraničí. Vznikaly hlavně v Rusku, Francii a Itálii a bojovaly na straně Dohody za samostatný stát."},{"term":"krajané","forms":["krajanů","krajané v zahraničí"],"definition":"Lidé pocházející ze stejné země, kteří žijí jinde. Čeští a slovenští krajané podporovali zahraniční odboj penězi, veřejnými akcemi i vstupem do vojska."},{"term":"odboj","forms":["odboje","odboji"],"definition":"Organizované úsilí proti stávající moci. Za první světové války usiloval československý odboj o samostatnost mimo Rakousko-Uhersko."},{"term":"diplomacie","forms":["diplomacii","diplomatická jednání","diplomatické"],"definition":"Vyjednávání mezi představiteli států. Masaryk a jeho spolupracovníci tak získávali podporu pro budoucí Československo."},{"term":"Tomáš Garrigue Masaryk","forms":["Tomáše Garrigue Masaryka","Tomáše Garrigua Masaryka","Masaryk","Masaryka","Masarykovu","Masarykovým","TGM"],"definition":"Profesor, politik a vůdce zahraničního odboje, později první prezident Československa. Žil v letech 1850–1937. Jeho otcem byl kočí Josef Masaryk. Prezidentem Československa byl v letech 1918–1935. Zkratka TGM označuje jeho jméno."},{"term":"Edvard Beneš","forms":["Edvarda Beneše","Beneš","Beneše"],"definition":"Politik a diplomat, Masarykův spolupracovník v zahraničním odboji. Žil v letech 1884–1948. Jeho otcem byl Matěj Beneš. V Československé národní radě působil jako generální tajemník a jednal se zahraničními představiteli."},{"term":"Milan Rastislav Štefánik","forms":["Milana Rastislava Štefánika","Štefánik","Štefánika"],"definition":"Slovenský astronom, politik a generál francouzské armády. Žil v letech 1880–1919. Jeho otcem byl evangelický farář Pavel, slovensky Pavol, Štefánik. Pomáhal organizovat legie a získávat zahraniční podporu."},{"term":"Československá národní rada","forms":["Československé národní rady","Československou národní radu","národní rada","rady"],"definition":"Vedení zahraničního odboje založené roku 1916 v Paříži. Masaryk byl jeho předsedou. Rada zastupovala úsilí o společný stát Čechů a Slováků."},{"term":"Washingtonská deklarace","forms":["Washingtonské deklarace","Washingtonskou deklaraci"],"definition":"Prohlášení nezávislosti připravené pod Masarykovým vedením ve Washingtonu a zveřejněné 18. října 1918. Popsalo budoucí Československo jako demokratickou republiku."},{"term":"republika","forms":["republiky","republiku","republikou"],"definition":"Stát, jehož hlava není dědičný král nebo císař. Československo mělo v čele voleného prezidenta."},{"term":"demokracie","forms":["demokratickou","demokratická","demokratické"],"definition":"Způsob správy státu, v němž se lidé podílejí na rozhodování, zejména prostřednictvím voleb. Důležitá jsou také občanská práva a pravidla omezující moc."},{"term":"příměří","forms":[],"definition":"Dohoda o zastavení bojů. Není to totéž jako mírová smlouva, která řeší také podmínky míru."},{"term":"Národní výbor","forms":["Národního výboru"],"definition":"Domácí politický orgán. Jeho představitelé 28. října 1918 v Praze převzali moc a vyhlásili československý stát."},{"term":"kolonialismus","forms":["kolonialismu","kolonie","kolonií"],"definition":"Ovládání jiných zemí a jejich obyvatel cizí mocností. Velmoci získávaly suroviny, trhy a moc; kolonizovaní lidé často nemohli rozhodovat o vlastní zemi."},{"term":"imperialismus","forms":["imperialismu"],"definition":"Snaha rozšiřovat moc státu nad jinými zeměmi. Může jít o vojenské ovládání, kolonie nebo hospodářský a politický vliv."},{"term":"nacionalismus","forms":["nacionalismu"],"definition":"Zdůrazňování příslušnosti k národu a jeho zájmů. Požadavek samostatnosti není totéž co nenávist k ostatním; vyhrocený nacionalismus však může ostatní národy ohrožovat."},{"term":"Osmanská říše","forms":["Osmanské říše","Osmanskou říši"],"definition":"Velká říše s centrem na území dnešního Turecka. Před první světovou válkou ztrácela území a vliv na Balkáně. Není totožná s dnešní Tureckou republikou."},{"term":"Balkán","forms":["Balkáně","Balkánu"],"definition":"Oblast jihovýchodní Evropy, do které patří například Srbsko a Bosna a Hercegovina. Žijí zde různé národy a náboženské skupiny."},{"term":"Sarajevo","forms":["Sarajevu","Sarajeva"],"definition":"Dnes je Sarajevo hlavním městem Bosny a Hercegoviny na Balkáně. Roku 1914 leželo v Bosně a Hercegovině, která po anexi roku 1908 patřila k Rakousku-Uhersku. Nebylo tedy městem tehdejšího Království Srbska."},{"term":"okupace","forms":["okupaci","okupací","okupované"],"definition":"Obsazení území cizím vojskem. Rakousko-Uhersko obsadilo Bosnu a Hercegovinu roku 1878, ale území formálně stále patřilo Osmanské říši."},{"term":"anexe","forms":["anexi","anexí","anektovalo"],"definition":"Připojení cizího území ke svému státu. Rakousko-Uhersko anektovalo Bosnu a Hercegovinu roku 1908. To není stejná událost jako okupace roku 1878."},{"term":"František Josef I.","forms":["Františka Josefa I.","Františku Josefovi I."],"definition":"Rakouský císař z rodu Habsburků, žil v letech 1830–1916. Jeho otcem byl arcivévoda František Karel. Vládl rakouské monarchii od roku 1848; od roku 1867 stál v čele Rakouska-Uherska. Byl také českým a uherským králem. Nebyl obětí sarajevského atentátu."},{"term":"František Ferdinand d’Este","forms":["Františka Ferdinanda d’Este","František Ferdinand","Františka Ferdinanda"],"definition":"Rakousko-uherský následník trůnu, žil v letech 1863–1914. Jeho otcem byl arcivévoda Karel Ludvík. Byl synovcem císaře Františka Josefa I. V Sarajevu byl zavražděn, než nastoupil na trůn."},{"term":"Vidovdan","forms":["Vidovdanu"],"definition":"Srbský náboženský a památný den, dnes 28. června. Připomíná bitvu na Kosově poli roku 1389 a v srbské paměti utrpení, oběť i odpor. Na tento den připadl sarajevský atentát roku 1914."},{"term":"Gavrilo Princip","forms":["Gavrila Principa","Princip","Principa"],"definition":"Bosenskosrbský student a politický aktivista z hnutí Mladá Bosna, žil v letech 1894–1918. Jeho otcem byl rolník Petar Princip. Spáchal sarajevský atentát, byl zatčen a odsouzen k vězení. Zemřel na tuberkulózu v Terezíně, tehdy v Rakousku-Uhersku."},{"term":"Mladá Bosna","forms":["Mladé Bosny","Mladou Bosnu"],"definition":"Hnutí mladých lidí různých národností v Bosně proti rakousko-uherské nadvládě. Patřil k němu Gavrilo Princip. Mělo vazby na lidi z Černé ruky, ale šlo o jiné hnutí."},{"term":"Černá ruka","forms":["Černé ruky","Černou ruku","Crna Ruka"],"definition":"Tajná nacionalistická organizace v Srbsku, srbsky Crna Ruka. Lidé spojení s ní pomohli sarajevským atentátníkům. Není totožná s Mladou Bosnou ani se srbskou vládou."},{"term":"ultimátum","forms":["ultimáta","ultimátu"],"definition":"Poslední požadavek spojený s hrozbou, pokud nebude splněn. Rakousko-Uhersko předložilo Srbsku ultimátum v červenci 1914."},{"term":"Terezín","forms":["Terezíně","Terezína"],"definition":"Město a pevnost v dnešní České republice. Princip tam byl vězněn a zemřel roku 1918. Tehdy toto místo patřilo Rakousku-Uhersku; Československo ještě nevzniklo."},{"term":"pas","forms":["pasy","pasu"],"definition":"Cestovní doklad. Masaryk v zahraničním odboji získal pasy vydané zastupitelstvími Království Srbska. Takový doklad neznamená, že se člověk narodil v Srbsku."},{"term":"Království Srbů, Chorvatů a Slovinců","forms":["Království SHS"],"definition":"Společný jihoslovanský stát vzniklý 1. prosince 1918. Roku 1929 byl přejmenován na Království Jugoslávie. Nebyl to další název Československa."},{"term":"Jugoslávie","forms":["Jugoslávii","Jugoslávská","jugoslávská","Jugoslávií"],"definition":"Název několika postupně existujících jihoslovanských států. Království bylo obsazeno roku 1941; po válce vznikla federativní republika. Rozpad velké federace začal roku 1991 a provázely ho války, později také válka v Kosovu, která skončila roku 1999. Poslední společný stát Srbska a Černé Hory se rozdělil roku 2006."},{"term":"federace","forms":["federaci","federativní","federativní republika"],"definition":"Společný stát složený z částí s vlastními institucemi. Československou federaci tvořily česká a slovenská republika; poválečnou Jugoslávii tvořilo šest republik."}],"chunks":[{"heading":"Proč se malé místo objevilo ve světové válce?","sentences":["Velká válka je jiné označení první světové války z let 1914–1918.","Na Vidovdan, 28. června 1914, došlo v Sarajevu k atentátu na rakousko-uherského následníka trůnu.","Atentát byl podnětem, ale napětí mezi velmocemi, zbrojení a soupeření existovaly už dříve.","Dne 28. července 1914 vyhlásilo Rakousko-Uhersko válku Srbsku.","Rozhodnutí dalších vlád a jejich spojenectví rozšířila boje; mobilizace povolala muže do armád."],"explanation":"Představ si několik propojených sporů. Jeden může rozpoutat další, ale lidé stále rozhodují, co udělají. Válku tedy nezpůsobil jen jeden atentát ani automatický příkaz ze smlouvy."},{"heading":"Kořeny války: moc, kolonie a strach","sentences":["První světová válka neměla jednu jedinou kořenovou příčinu.","Británie, Francie, Německo a další velmoci soupeřily o vliv, kolonie, suroviny a trhy.","Kolonialismus znamenal ovládání cizích zemí a jejich obyvatel; souvisel s imperialismem, snahou rozšiřovat moc.","Spory o Maroko například zhoršily vztahy Německa s Francií a Británií.","Státy budovaly větší armády a loďstva; strach z protivníka podporoval další zbrojení.","Nacionalismus, spojenectví a rozhodnutí vlád pak pomohly změnit místní spor ve světovou válku."],"explanation":"Rozlišuj dlouhodobé příčiny a bezprostřední podnět. Koloniální soupeření a zbrojení zvyšovaly napětí; atentát v Sarajevu vyvolal krizi. Ani jedno samo nevysvětluje všechna rozhodnutí.","paragraphs":[{"style":"tip","text":"Zkus dokončit dvě věty: Napětí rostlo, protože… Válka začala v létě 1914, když… První věta patří ke kořenům konfliktu, druhá k jeho vypuknutí."}]},{"heading":"Slábnoucí Osmanská říše a Bosna","sentences":["Osmanská říše měla centrum na území dnešního Turecka, ale před válkou ztrácela území a vliv na Balkáně.","Balkánské národy chtěly větší samostatnost a velmoci soupeřily o vliv v této oblasti.","Srbsko rozšiřovalo svůj vliv; Rakousko-Uhersko se obávalo jeho posílení a Rusko Srbsko podporovalo.","Roku 1878 Rakousko-Uhersko vojensky obsadilo a začalo spravovat Bosnu a Hercegovinu, která formálně zůstala osmanská.","Roku 1908 toto území anektovalo, tedy prohlásilo za připojené ke své říši.","Anexe zhoršila vztahy se Srbskem a Ruskem; Srbsko samo Bosnu předtím nespravovalo.","Balkánské války v letech 1912–1913 dále změnily hranice a prohloubily spory."],"explanation":"Oprava časté záměny: 1878 je okupace, 1908 je anexe. Bosna měla obyvatele různých národností a vyznání; nelze ji jednoduše označit za území patřící pouze jednomu národu."},{"heading":"Starý císař a jeho následník nejsou stejný člověk","sentences":["František Josef I. byl rakouský císař a český i uherský král; žil v letech 1830–1916 a jeho otcem byl arcivévoda František Karel.","Rakouské monarchii vládl od roku 1848 do roku 1916; od roku 1867 stál v čele Rakouska-Uherska.","Při vypuknutí války v červenci 1914 mu bylo 83 let a v srpnu oslavil 84. narozeniny.","Jeho vysoký věk a otázka nástupnictví patří k dobovému kontextu, nejsou však samy vysvětlením světové války.","František Ferdinand d’Este byl jeho synovec a následník trůnu; žil v letech 1863–1914 a jeho otcem byl arcivévoda Karel Ludvík.","Právě následník, nikoli císař, byl v Sarajevu zavražděn; František Ferdinand nikdy na trůn nenastoupil.","František Josef schválil válku proti Srbsku roku 1914 a zemřel až během války roku 1916."],"explanation":"V podobných jménech pomůže role: František Josef už vládl, František Ferdinand měl teprve nastoupit. Rozhodnutí o válce dělali panovník, vlády a vojenské vedení, ne císařův věk."},{"heading":"Srbsko a význam Vidovdanu","sentences":["Srbsko bylo samostatný balkánský stát, ne součást Rakouska-Uherska.","Mnozí Srbové však žili i mimo jeho hranice, například v Bosně a Hercegovině.","Vidovdan je srbský náboženský a památný den, který dnes připadá na 28. června.","Připomíná bitvu na Kosově poli roku 1389, v níž se střetla vojska vedená srbským knížetem s osmanským vojskem.","V srbské historické paměti je spojen s obětí, utrpením a odporem; není jen obyčejným datem v kalendáři.","Návštěva následníka trůnu v Sarajevu 28. června 1914 mohla být některými Srby vnímána jako provokace."],"explanation":"Památný den může lidem připomínat dávný příběh a ovlivňovat jejich pocity. Vidovdan ale není příkaz k násilí a návštěvu ani atentát nelze vydávat za názor všech Srbů."},{"heading":"Gavrilo Princip: Mladá Bosna, Černá ruka a Terezín","sentences":["Gavrilo Princip byl bosenskosrbský student a politický aktivista; žil v letech 1894–1918 a jeho otcem byl rolník Petar Princip.","Pocházel z Bosny, tehdy ovládané Rakouskem-Uherskem, nikoli z Království Srbska.","Patřil k hnutí Mladá Bosna, které usilovalo o konec rakousko-uherské nadvlády.","Lidé spojení se srbskou tajnou organizací Černá ruka, srbsky Crna Ruka, pomohli atentátníkům získat zbraně a další podporu.","Mladá Bosna a Černá ruka nebyly stejná organizace; Principa zde nepovažujeme za člena Černé ruky.","Dne 28. června 1914 Princip v Sarajevu zavraždil Františka Ferdinanda a jeho manželku.","Byl ihned zatčen a kvůli věku pod 20 let nedostal trest smrti, ale dvacet let vězení.","Byl vězněn v Malé pevnosti v Terezíně a 28. dubna 1918 zemřel na tuberkulózu v terezínské vojenské nemocnici."],"explanation":"Terezín leží v dnešní České republice, ale roku 1918 patřil Rakousku-Uhersku. Československo vzniklo až později. Vysvětlení Principových cílů není schvalováním vraždy ani přenášením viny na celý národ."},{"heading":"Od atentátu k válce: rozhodnutí a role Srbska","sentences":["Rakousko-Uhersko obvinilo Srbsko ze souvislosti s atentátem a 23. července 1914 mu předložilo ultimátum.","Srbsko přijalo většinu požadavků, ale odmítlo některé zásahy rakousko-uherských orgánů do své svrchovanosti.","Vídeň odpověď nepovažovala za dostatečnou a 28. července vyhlásila válku.","Německo podporovalo Rakousko-Uhersko; Rusko podporovalo Srbsko.","Mobilizace a další rozhodnutí velmocí pak rozšířily válku mimo Balkán.","Srbská armáda se roku 1914 bránila a dosáhla několika vítězství, ale roku 1915 byla země napadena silami Německa, Rakouska-Uherska a Bulharska.","Srbsko bojovalo na straně Dohody a utrpělo velké vojenské i civilní ztráty."],"explanation":"Rozlišuj srbský stát, jednotlivé důstojníky, tajnou organizaci a obyvatele Bosny. Jejich role nejsou totožné. Podpora atentátníků lidmi z Černé ruky sama nedokazuje rozkaz srbské vlády k atentátu."},{"heading":"Dvě válčící strany","sentences":["Základ Dohody tvořily Francie, Velká Británie a Rusko; na této straně bojovalo také Srbsko.","Proti nim stály ústřední mocnosti: Německo a Rakousko-Uhersko.","K ústředním mocnostem se roku 1914 přidala Osmanská říše a roku 1915 Bulharsko.","Itálie byla před válkou členem Trojspolku s Německem a Rakouskem-Uherskem.","Roku 1914 však zůstala neutrální a roku 1915 vstoupila do války na straně Dohody.","USA vstoupily do války proti Německu roku 1917 a pomáhaly Dohodě."],"explanation":"Předválečný seznam spojenců není seznamem válčících stran. U Itálie se proto vždy ptej: mluvíme o době před válkou, nebo o bojích od roku 1915?","paragraphs":[{"style":"tip","text":"Načrtni dva sloupce. Do jednoho napiš Dohoda a do druhého ústřední mocnosti. Vedle Itálie a USA připiš rok jejich vstupu."}]},{"heading":"Západní fronta: Francie a Belgie","sentences":["Fronta je oblast střetu armád a frontová linie se může v čase posouvat.","Západní fronta procházela hlavně Francií a Belgií.","Německo zde bojovalo proti Francii a britským vojskům, později i proti americkým.","Po zastavení počátečního postupu se velká část fronty proměnila v soustavu zákopů.","Bitvy u Verdunu a na Sommě roku 1916 přinesly těžké ztráty a ukázaly, jak obtížné bylo obranu prolomit."],"explanation":"Vojáci mohli bojovat celé měsíce a posunout frontu jen málo. Čára na mapě neukazuje, kolik lidí přitom trpělo."},{"heading":"Východní, italská a balkánská fronta","sentences":["Na východní frontě bojovalo Rusko hlavně proti Německu a Rakousku-Uhersku.","Boje zasahovaly například území dnešního Polska a Ukrajiny; fronta se často posouvala více než na západě.","Po vstupu Itálie roku 1915 se bojovalo také na italské frontě proti Rakousku-Uhersku, zejména v Alpách a u řeky Soči.","Na Balkáně se bojovalo proti Srbsku a později také v okolí Soluně.","Osmanská říše bojovala i na Blízkém východě, například v Mezopotámii; válka zasáhla také Afriku a světová moře.","Po revolucích roku 1917 nová bolševická vláda v Rusku uzavřela v březnu 1918 mír s ústředními mocnostmi."],"explanation":"Názvy front pomáhají určit místo, ne jeden neměnný seznam vojáků. Rusko bylo na začátku s Dohodou, ale roku 1918 z války vystoupilo."},{"heading":"Zákopy a síla obrany","sentences":["Zákopy poskytovaly vojákům kryt, ale život v nich provázely bláto, chlad a nemoci.","Mezi nepřátelskými zákopy leželo nebezpečné území nikoho.","Ostnatý drát zpomaloval útočníky a kulomety rychle střílely mnoho ran.","Dělostřelectvo ostřelovalo cíle na dálku a ničilo také zákopy.","Kulomety a děla existovaly před válkou; jejich rozsáhlé nasazení však výrazně změnilo boje."],"explanation":"Když útok zpomalily překážky a obránci měli silnou palbu, bylo těžké postoupit. Proto se hledaly nové prostředky, jak zákopovou obranu překonat."},{"heading":"Nové zbraně a nové využití techniky","sentences":["Britové poprvé nasadili tanky v boji roku 1916 na Sommě.","Pásy a pancíř měly pomoci překonat překážky a zákopy, ale první tanky byly pomalé a poruchové.","Letadla nejprve pomáhala zjišťovat polohu nepřítele; používala se i k bombardování a vzdušným bojům.","Ponorky útočily na lodě a ohrožovaly dopravu zásob po moři.","Bojové plyny vážně ohrožovaly zdraví vojáků; armády proto zlepšovaly plynové masky.","Tanky byly novinkou na bojišti, ale letadla, ponorky a kulomety existovaly už před válkou."],"explanation":"Slova nové zbraně mohou znamenat nový vynález i nový způsob použití. Technika válku nezměnila v bezpečnou hru; zvýšila její ničivost."},{"heading":"Válka zasáhla i lidi doma","sentences":["České země a Slovensko byly za války součástí Rakouska-Uherska.","Většina českých a slovenských vojáků sloužila v jeho armádě, nikoli v legiích.","V zázemí chybělo jídlo a další zboží, protože válka spotřebovávala mnoho zásob.","Ženy často přebíraly práci mužů odvedených do armády a rodiny se obávaly o své blízké."],"explanation":"Nemůžeme říci, že všichni Češi bojovali za Dohodu. Stát povolával své obyvatele do armády a jejich zkušenosti i názory byly různé."},{"heading":"Legie: vojsko pro stát, který ještě neexistoval","sentences":["Československé legie byly dobrovolnické jednotky Čechů a Slováků v zahraničí.","Vznikaly hlavně v Rusku, Francii a Itálii a bojovaly na straně Dohody.","Vstupovali do nich krajané a také někteří zajatci či přeběhlíci z rakousko-uherské armády.","Jejich cílem bylo pomoci získat samostatný stát Čechů a Slováků.","Dne 2. července 1917 se československá brigáda vyznamenala u Zborova na východní frontě, na území dnešní Ukrajiny.","Úspěch u Zborova zvýšil zahraniční pozornost a pomohl rozšiřování legií."],"explanation":"Legionáři bojovali ještě před vznikem Československa. Jejich účast ukazovala spojencům, že snaha o samostatnost má také vojenskou podporu."},{"heading":"Proč se legionáři z Ruska vraceli tak dlouho?","sentences":["Po změně poměrů v Rusku se legie měly přesunout, aby mohly pokračovat v boji na straně Dohody.","Cesta vedla po Transsibiřské magistrále, dlouhé železnici napříč Sibiří, k přístavu Vladivostok.","Legie se však zapletly do bojů ruské občanské války a ovládaly úseky železnice.","Návrat vojáků z Ruska trval i po vzniku Československa a poslední transporty dorazily roku 1920."],"explanation":"Konec světové války neznamenal okamžitý konec všech dalších bojů. Vlak a loď také potřebovaly bezpečnou cestu, zásoby a čas."},{"heading":"Masaryk a jeho spolupracovníci","sentences":["Tomáš Garrigue Masaryk byl profesor, politik a vůdce zahraničního odboje; žil v letech 1850–1937 a jeho otcem byl kočí Josef Masaryk.","Koncem roku 1914 odešel do zahraničí a prosazoval samostatný stát Čechů a Slováků místo jejich dalšího setrvání v Rakousku-Uhersku.","Edvard Beneš byl politik a diplomat, žil v letech 1884–1948 a jeho otcem byl Matěj Beneš.","Milan Rastislav Štefánik byl slovenský astronom, politik a generál francouzské armády; žil v letech 1880–1919 a jeho otcem byl farář Pavel Štefánik.","Roku 1916 vznikla v Paříži Československá národní rada s Masarykem jako předsedou.","Beneš zajišťoval diplomatická jednání a Štefánik pomáhal organizovat legie a získávat vlivné spojence."],"explanation":"Každý přinášel jinou zkušenost: politický program, vyjednávání nebo vojenské kontakty. Jejich práce se doplňovala; nový stát nevytvořil jediný člověk."},{"heading":"Jak Masaryk získával podporu?","sentences":["Masaryk vysvětloval zahraničním představitelům, proč má vzniknout samostatné Československo.","Psal, přednášel, vyjednával a spolupracoval s krajany, kteří pomáhali penězi i veřejnou podporou.","Podporoval také legie: diplomatické úsilí a vojenská účast společně posilovaly postavení odboje.","V roce 1918 dohodové velmoci postupně uznaly Československou národní radu jako představitele československého hnutí a budoucího státu.","Masaryk působil v roce 1918 také v USA, kde se snažil získat podporu pro samostatnost."],"explanation":"Diplomacie znamená vyjednávání, ne boj se zbraní. Uznání rady bylo důležité: zahraniční vlády přijímaly její představitele jako partnery pro jednání o novém státě.","paragraphs":[{"style":"note","text":"Masaryk měl i pasy vydané zastupitelstvími Království Srbska. První získal roku 1915 od srbského zastupitelství v Paříži; další srbský doklad získal roku 1917 v Londýně. Je to konkrétní příklad srbské pomoci jeho zahraniční práci, nikoli doklad srbského původu. Používal také jiné cestovní doklady, proto nemůžeme každou jeho cestu připsat srbskému pasu."}]},{"heading":"Washingtonská deklarace: jaký má nový stát být?","sentences":["Pod Masarykovým vedením vznikla Washingtonská deklarace, zveřejněná 18. října 1918.","Prohlásila nezávislost a popsala budoucí Československo jako demokratickou republiku.","Počítala s občanskými svobodami, rovnými právy a volebním právem žen.","Text byl připraven ve Washingtonu v USA, přestože v jeho záhlaví byla uvedena Paříž."],"explanation":"Nešlo jen o otázku, kde povede hranice. Deklarace říkala také, jak mají lidé v novém státě žít. Republika nemá dědičného krále; demokracie potřebuje volby i práva občanů."},{"heading":"28. říjen, prezident a konec války","sentences":["Dne 28. října 1918 převzali představitelé Národního výboru v Praze moc a vyhlásili československý stát.","Masaryk byl tehdy ještě v USA, nikoli mezi lidmi vyhlašujícími stát v Praze.","Vznik Československa umožnily zahraniční a domácí odboj, úsilí legií i porážka a rozpad Rakouska-Uherska.","Masaryk byl 14. listopadu 1918 zvolen prvním prezidentem Československa; tuto funkci zastával do roku 1935.","Dne 11. listopadu 1918 zastavilo příměří boje s Německem na západní frontě; toto datum běžně označuje konec první světové války.","Mírové smlouvy následovaly později a určovaly podmínky poválečného uspořádání."],"explanation":"Pamatuj si rozdíl: 18. říjen je deklarace, 28. říjen vznik státu a 11. listopad příměří s Německem. Československo vzniklo ještě před tímto příměřím.","paragraphs":[{"style":"note","text":"Shrň příběh vlastními slovy: válka oslabila říši, odboj získával podporu, legie bojovaly a domácí představitelé převzali moc. Masaryk tomu pomáhal především vedením odboje a diplomacií."}]},{"heading":"Rok 1918: dva různé společné státy","sentences":["Československo vzniklo 28. října 1918 jako společný stát Čechů a Slováků; žily v něm i další národnosti.","Na Balkáně vzniklo 1. prosince 1918 Království Srbů, Chorvatů a Slovinců, zkráceně Království SHS.","Spojilo Srbsko, Černou Horu a jihoslovanská území někdejšího Rakouska-Uherska.","Roku 1929 bylo přejmenováno na Království Jugoslávie; název odkazuje k jižním Slovanům.","Československo bylo republikou, nový jihoslovanský stát královstvím.","Vznik společného státu neodstranil rozdíly mezi jeho obyvateli ani spory o rozdělení moci."],"explanation":"Jugoslávie a Československo nejsou dvě jména stejné země. Oba státy souvisejí s koncem války, ale vznikly jinde, v jiný den a s odlišným uspořádáním."},{"heading":"Do kdy trvalo Československo?","sentences":["Pro základní přehled si pamatuj období od roku 1918 do konce roku 1992.","Nebylo to však 74 let stejné vlády ani nepřerušené vlády nad stejným územím.","Roku 1939 bylo Československo rozbito; české země byly pod německou okupací a na Slovensku vznikl samostatný stát.","Československý odboj a exilové státní orgány usilovaly o jeho obnovení.","Roku 1945 byl společný stát obnoven, ovšem s jinými hranicemi než před válkou.","Česká a Slovenská Federativní Republika zanikla uplynutím 31. prosince 1992.","Od 1. ledna 1993 existují samostatná Česká republika a Slovenská republika."],"explanation":"Rozlišuj zánik první republiky roku 1938, rozbití státu roku 1939 a konečné rozdělení federace roku 1992. Rozdělení v roce 1992 proběhlo dohodou politických představitelů, bez války mezi Čechy a Slováky."},{"heading":"Jugoslávie: království a federace","sentences":["První jihoslovanské království vzniklo roku 1918 a od roku 1929 neslo název Jugoslávie.","Základem nového státu bylo Království Srbska a území někdejšího Království Černé Hory.","Patřila k němu i jihoslovanská území bývalého Rakouska-Uherska, například Slovinsko, Chorvatsko a Bosna a Hercegovina.","Roku 1941 bylo napadeno a jeho území obsadily a rozdělily cizí mocnosti; exilové orgány a odboj pokračovaly.","Roku 1945 byla monarchie zrušena a Jugoslávie se stala federativní republikou.","Poválečný společný stát tvořilo šest republik: Slovinsko, Chorvatsko, Bosna a Hercegovina, Srbsko, Černá Hora a Makedonie."],"explanation":"Srbsko i Černá Hora měly před vznikem společného státu vlastní království. Nová země však zahrnovala také další jihoslovanské oblasti, ne pouze tato dvě království. Poválečná federace byla jiným uspořádáním: šest republik tvořilo společný stát."},{"heading":"Rozpad Jugoslávie: roky 1991–1999 a rozdělení roku 2006","sentences":["Rozpad velké jugoslávské federace začal roku 1991, kdy se jednotlivé republiky začaly osamostatňovat.","V letech 1991–1999 oblast zasáhly války spojené s rozpadem, zejména v Chorvatsku, Bosně a Hercegovině a později v Kosovu.","Válka v Kosovu skončila roku 1999 a území přešlo pod mezinárodní správu; tím se však nevyřešily všechny spory.","Srbsko a Černá Hora vytvořily roku 1992 menší Svazovou republiku Jugoslávii.","Jejich poslední společný stát, později nazývaný Srbsko a Černá Hora, se rozdělil roku 2006.","Od roku 2006 existují samostatná Republika Srbsko a Černá Hora."],"explanation":"Pamatuj si tři body: rok 1991 je začátek rozpadu, rok 1999 konec války v Kosovu a rok 2006 rozdělení posledního společného státu Srbska a Černé Hory. Není to nepřetržitá existence původní federace až do roku 2006 ani tvrzení, že po roce 1999 už v oblasti nebyly další konflikty."},{"heading":"Zajímavost navíc: Jak poslat zprávu bez mobilu?","sentences":["Představ si frontu bez mobilů.","Důležitá zpráva přesto musí dorazit."],"explanation":"Vojáci využívali schopnost holuba vrátit se domů. Museli tedy vědět, do kterého holubníku zprávu odnese.","paragraphs":[{"style":"extra","text":"Za první světové války armády používaly poštovní holuby k přenosu důležitých zpráv přes frontu. Holub neuměl hledat libovolnou adresu: vracel se do svého známého holubníku. I ve válce plné nových strojů tak mohlo předání zprávy záviset na malém ptákovi."}]},{"heading":"Zajímavost navíc: Proč se obrněnec jmenuje nádrž?","sentences":["Název může skrývat tajemství.","Tank je jeden takový případ."],"explanation":"Krycí název skrývá skutečný účel věci. Slovo tank mělo vyvolat představu nádrže, ne nové zbraně.","paragraphs":[{"style":"extra","text":"Britové vyvíjeli první tanky tajně a používali pro ně krycí označení „tank“, které anglicky znamená nádrž. Mělo zakrýt, že vzniká nové obrněné vozidlo pro překonávání zákopů. Původně tajné označení nakonec zůstalo názvem zbraně i v češtině."}]},{"heading":"Zajímavost navíc: Sedm slavných mužů v jednom městě","sentences":["Vídeň byla před válkou hlavním městem Rakouska-Uherska.","Ve stejné době tu žili vedle sebe lidé, jejichž jména později znal celý svět."],"explanation":"Stejné město neznamená, že se všichni setkali. Jde o zajímavou shodu okolností, ne o důkaz společné schůzky.","paragraphs":[{"style":"extra","text":"V roce 1913 žili ve Vídni nebo blízko ní císař František Josef I. v Hofburgu, následník trůnu František Ferdinand v Belvederu a lékař Sigmund Freud na Berggasse. Mladý Adolf Hitler bydlel v ubytovně pro muže a prodával namalované pohlednice, Josip Broz, pozdější Tito, pracoval v továrně ve Wiener Neustadtu jižně od Vídně a Stalin přijel asi na měsíc za Trockým. Nikdo neví, zda se někteří z nich potkali; zajímavé je, jak blízko si byli."}]}],"timeline":[{"chunk":4,"year":1389,"label":"Bitva na Kosově poli připomínaná o Vidovdanu"},{"chunk":2,"year":1878,"label":"Rakousko-uherská okupace Bosny a Hercegoviny"},{"chunk":2,"year":1908,"label":"Anexe Bosny a Hercegoviny"},{"chunk":5,"year":1914,"label":"28. června: sarajevský atentát"},{"chunk":0,"year":1914,"label":"Začátek první světové války"},{"chunk":7,"year":1915,"label":"Itálie vstupuje do války na straně Dohody"},{"chunk":15,"year":1916,"label":"Vznik Československé národní rady"},{"chunk":11,"year":1916,"label":"První bojové nasazení tanků"},{"chunk":3,"year":1916,"label":"Úmrtí císaře Františka Josefa I.","lifespan":{"birth":1830,"death":1916}},{"chunk":7,"year":1917,"label":"Vstup USA do války"},{"chunk":13,"year":1917,"label":"Bitva u Zborova"},{"chunk":5,"year":1918,"label":"28. dubna: Princip umírá v Terezíně","lifespan":{"birth":1894,"death":1918}},{"chunk":17,"year":1918,"label":"18. října: Washingtonská deklarace"},{"chunk":18,"year":1918,"label":"28. října: vznik Československa"},{"chunk":18,"year":1918,"label":"11. listopadu: příměří s Německem"},{"chunk":19,"year":1918,"label":"1. prosince: vznik Království SHS"},{"chunk":14,"year":1920,"label":"Dokončení návratu legií z Ruska"},{"chunk":19,"year":1929,"label":"Království SHS přejmenováno na Jugoslávii"},{"chunk":20,"year":1939,"label":"Rozbití Československa"},{"chunk":21,"year":1941,"label":"Napadení a okupace Jugoslávie"},{"chunk":20,"year":1945,"label":"Obnovení Československa"},{"chunk":21,"year":1945,"label":"Jugoslávie se stává republikou"},{"chunk":22,"year":1991,"label":"Začátek rozpadu šestirepublikové Jugoslávie"},{"chunk":22,"year":1992,"label":"Vznik menší Svazové republiky Jugoslávie"},{"chunk":20,"year":1992,"label":"31. prosince: zánik Československa"},{"chunk":20,"year":1993,"label":"1. ledna: samostatné Česko a Slovensko"},{"chunk":22,"year":1999,"label":"Konec války v Kosovu a začátek mezinárodní správy"},{"chunk":22,"year":2006,"label":"Rozdělení Srbska a Černé Hory: samostatné Srbsko"}],"highlights":[{"target":"chunks.7.sentences","quote":"roku 1915 vstoupila do války na straně Dohody","color":"yellow"},{"target":"chunks.13.sentences","quote":"Dne 2. července 1917","color":"yellow"},{"target":"chunks.17.sentences","quote":"demokratickou republiku","color":"green"},{"target":"chunks.18.sentences","quote":"Masaryk byl tehdy ještě v USA","color":"blue"},{"target":"chunks.2.explanation","quote":"1878 je okupace, 1908 je anexe","color":"yellow"},{"target":"chunks.5.sentences","quote":"Mladá Bosna a Černá ruka nebyly stejná organizace","color":"blue"},{"target":"chunks.20.sentences","quote":"31. prosince 1992","color":"yellow"},{"target":"chunks.22.sentences","quote":"Od roku 2006 existují samostatná Republika Srbsko a Černá Hora.","color":"green"}],"questions":[{"id":"e1","difficulty":"easy","type":"trueFalse","prompt":"Velká válka je označení první světové války.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Konflikt z let 1914–1918 se označoval jako Velká válka. Později se ustálil název první světová válka."},{"id":"e2","difficulty":"easy","type":"trueFalse","prompt":"Německo bojovalo v první světové válce na straně Dohody.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Německo patřilo k ústředním mocnostem a bojovalo proti Dohodě."},{"id":"e3","difficulty":"easy","type":"trueFalse","prompt":"Zákop sloužil vojákům jako kryt.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Vyhloubený příkop poskytoval kryt. Život v něm však byl nebezpečný a obtížný."},{"id":"e4","difficulty":"easy","type":"trueFalse","prompt":"Všichni čeští vojáci sloužili za první světové války v legiích.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Většina českých vojáků sloužila v rakousko-uherské armádě. Legie byly dobrovolnické jednotky v zahraničí."},{"id":"e5","difficulty":"easy","type":"trueFalse","prompt":"Československé legie bojovaly už před vznikem Československa.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Legie se snažily pomoci získat stát, který vznikl až roku 1918."},{"id":"e6","difficulty":"easy","type":"trueFalse","prompt":"Příměří a mírová smlouva znamenají totéž.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Příměří zastavuje boje. Mírová smlouva řeší také podmínky míru a může následovat později."},{"id":"m1","difficulty":"medium","type":"choice","prompt":"Která trojice tvořila základ Dohody na začátku války?","options":["Německo, Rakousko-Uhersko, Bulharsko","Francie, Velká Británie, Rusko","Itálie, Německo, Rakousko-Uhersko","Francie, Osmanská říše, Německo"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Základ Dohody tvořily Francie, Velká Británie a Rusko. Itálie a USA bojovaly na této straně až později."},{"id":"m2","difficulty":"medium","type":"choice","prompt":"Která země se přidala k ústředním mocnostem roku 1915?","options":["USA","Francie","Bulharsko","Itálie"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Bulharsko se přidalo k Německu, Rakousku-Uhersku a Osmanské říši. Itálie vstoupila ve stejném roce na opačné straně."},{"id":"m3","difficulty":"medium","type":"choice","prompt":"Proč nemůžeme Itálii zařadit ve válce podle předválečného Trojspolku?","options":["Protože roku 1915 vstoupila do války na straně Dohody","Protože bojovala jedině za Rusko","Protože nikdy do války nevstoupila","Protože Trojspolek tvořily pouze mimoevropské státy"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Itálie byla před válkou spojencem Německa a Rakouska-Uherska, ale roku 1914 zůstala neutrální a roku 1915 se přidala k Dohodě."},{"id":"m4","difficulty":"medium","type":"choice","prompt":"Kde ležela hlavní oblast západní fronty?","options":["Na Sibiři","V Alpách a u Soči","V Mezopotámii","Ve Francii a Belgii"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Na západní frontě se střetávaly armády hlavně ve Francii a Belgii."},{"id":"m5","difficulty":"medium","type":"choice","prompt":"Která armáda bojovala na východní frontě proti Německu a Rakousku-Uhersku?","options":["Italská","Ruská","Americká","Bulharská"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Na východní frontě byla hlavním protivníkem Německa a Rakouska-Uherska ruská armáda. Rusko z války vystoupilo roku 1918."},{"id":"m6","difficulty":"medium","type":"choice","prompt":"Které místo souvisí s italskou frontou?","options":["Vladivostok","Washington","Alpy a řeka Soča","Paříž"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Na italské frontě se bojovalo zejména v Alpách a u Soči. Horské prostředí ztěžovalo pohyb a zásobování."},{"id":"m7","difficulty":"medium","type":"choice","prompt":"Co nejlépe vysvětluje obtížnost útoku proti zákopové obraně?","options":["Ostnatý drát zpomaloval postup a kulomety rychle střílely","Zákopy bránily obráncům použít jakoukoli zbraň","Obě strany měly zakázáno střílet","Každý útok vedl ihned k vítězství"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Překážky zpomalovaly útočníky a vystavovaly je silné palbě. Obranu proto bylo těžké prolomit."},{"id":"m8","difficulty":"medium","type":"choice","prompt":"Která technika pomáhala zjišťovat polohu nepřátelských jednotek z výšky?","options":["Ponorky","Plynové masky","Ostnatý drát","Letadla"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Letadla se využívala k pozorování. Během války sloužila také k bombardování a vzdušným bojům."},{"id":"m9","difficulty":"medium","type":"choice","prompt":"Jak ponorky ohrožovaly zásobování?","options":["Ničily pouze železniční koleje","Útočily na lodě převážející zásoby","Odstraňovaly ostnatý drát","Přenášely zásoby do zákopů"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Obchodní lodě převážely zásoby po moři. Útoky ponorek tuto dopravu ohrožovaly."},{"id":"m10","difficulty":"medium","type":"choice","prompt":"Která trojice zemí byla hlavním místem vzniku československých legií?","options":["Německo, Bulharsko, Osmanská říše","Španělsko, Švýcarsko, Nizozemsko","Rusko, Francie, Itálie","Rakousko-Uhersko, Německo, Švýcarsko"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Hlavní legionářské jednotky vznikaly v Rusku, Francii a Itálii a bojovaly na straně Dohody."},{"id":"m11","difficulty":"medium","type":"choice","prompt":"Proč byl úspěch legií u Zborova důležitý i pro odboj?","options":["Získal legiím pozornost spojenců a pomohl jejich rozšíření","Okamžitě ukončil všechny boje v Evropě","Zrušil Československou národní radu","Přesunul západní frontu do USA"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Zborov ukázal vojenskou schopnost legií. Posílil jejich postavení a tím také úsilí o samostatnost."},{"id":"m12","difficulty":"medium","type":"choice","prompt":"Proč se někteří legionáři z Ruska vraceli až po skončení světové války?","options":["Československo vzniklo až roku 1935","Rusko nemělo žádnou železnici","Legie čekaly na vynález první lodi","Jejich dlouhou cestu komplikovala ruská občanská válka"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Legie cestovaly přes Sibiř a Vladivostok. Další boje a obtížná doprava zdržovaly návrat, dokončený roku 1920."},{"id":"m13","difficulty":"medium","type":"choice","prompt":"Jak se v zahraničním odboji doplňovali Masaryk, Beneš a Štefánik?","options":["Všichni měli pouze stejný úkol v zákopech","Propojovali politický program, diplomacii a organizování legií","Usilovali o zrušení všech kontaktů s Dohodou","Všichni prosazovali dědičného československého císaře"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Masaryk vedl odboj a prosazoval samostatnost. Beneš vyjednával a Štefánik pomáhal s legiemi a zahraničními kontakty."},{"id":"m14","difficulty":"medium","type":"choice","prompt":"Jaký stát popsala Washingtonská deklarace?","options":["Dědičné císařství","Území bez občanských práv","Demokratickou republiku","Trvalou součást Rakouska-Uherska"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Deklarace prohlásila nezávislost a navrhla demokratickou republiku s občanskými právy a volebním právem žen."},{"id":"m15","difficulty":"medium","type":"choice","prompt":"Které tvrzení správně spojuje Masarykovu práci se vznikem státu 28. října 1918?","options":["Masaryk získával podporu v zahraničí; v Praze převzali moc domácí představitelé","Masaryk osobně vyhlásil stát 28. října v Praze","Stát vznikl bez zahraničního i domácího odboje","Československo vzniklo jako výsledek jediného Masarykova projevu"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Masaryk byl tehdy v USA. Jeho zahraniční práce pomáhala, ale vznik státu byl výsledkem více souvisejících událostí a úsilí mnoha lidí."},{"id":"h1","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce začala první světová válka? Napiš přesný rok.","acceptedAnswers":["1914"],"assessment":{"input":"number","exact":{"type":"number","value":"1914"}},"explanation":"Válka začala roku 1914. Rakousko-Uhersko vyhlásilo válku Srbsku 28. července."},{"id":"h2","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce vznikla v Paříži Československá národní rada? Napiš přesný rok.","acceptedAnswers":["1916"],"assessment":{"input":"number","exact":{"type":"number","value":"1916"}},"explanation":"Rada vznikla roku 1916. Jejím předsedou byl Masaryk a organizovala zahraniční odboj."},{"id":"h3","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce se československá brigáda vyznamenala u Zborova? Napiš přesný rok.","acceptedAnswers":["1917"],"assessment":{"input":"number","exact":{"type":"number","value":"1917"}},"explanation":"Bitva u Zborova proběhla 2. července 1917 na východní frontě."},{"id":"h4","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce vzniklo Československo a bylo uzavřeno příměří s Německem? Napiš přesný společný rok.","acceptedAnswers":["1918"],"assessment":{"input":"number","exact":{"type":"number","value":"1918"}},"explanation":"Obě události patří do roku 1918: stát vznikl 28. října a příměří s Německem následovalo 11. listopadu."},{"id":"h5","difficulty":"hard","type":"text","year":false,"prompt":"Kdo vedl Československou národní radu a později se stal prvním prezidentem Československa? Napiš jeho příjmení nebo celé jméno.","acceptedAnswers":["Masaryk","Tomáš Masaryk","Tomáš Garrigue Masaryk","Tomáš Garrigua Masaryk"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Masaryk","normalization":"czech"},{"type":"string","value":"Tomáš Masaryk","normalization":"czech"},{"type":"string","value":"Tomáš Garrigue Masaryk","normalization":"czech"},{"type":"string","value":"Tomáš Garrigua Masaryk","normalization":"czech"}]}},"explanation":"Tomáš Garrigue Masaryk vedl zahraniční odboj a radu. Prvním prezidentem byl zvolen 14. listopadu 1918."},{"id":"h6","difficulty":"hard","type":"text","year":false,"prompt":"Jak se nazývá vyjednávání mezi představiteli států, kterým odboj získával podporu pro samostatnost? Napiš jeden pojem.","acceptedAnswers":["diplomacie","diplomatické vyjednávání","diplomatická jednání"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"diplomacie","normalization":"czech"},{"type":"string","value":"diplomatické vyjednávání","normalization":"czech"},{"type":"string","value":"diplomatická jednání","normalization":"czech"}]}},"explanation":"Diplomacie získávala politickou podporu a uznání odboje. Doplňovala vojenské úsilí legií."},{"id":"h7","difficulty":"hard","type":"text","year":false,"prompt":"Který Masarykův spolupracovník byl slovenský astronom a generál francouzské armády a pomáhal organizovat legie? Napiš příjmení nebo celé jméno.","acceptedAnswers":["Štefánik","Milan Štefánik","Milan Rastislav Štefánik"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Štefánik","normalization":"czech"},{"type":"string","value":"Milan Štefánik","normalization":"czech"},{"type":"string","value":"Milan Rastislav Štefánik","normalization":"czech"}]}},"explanation":"Milan Rastislav Štefánik propojoval slovenské úsilí, zahraniční kontakty a organizování vojenských jednotek."},{"id":"h8","difficulty":"hard","type":"text","year":false,"prompt":"Jak se nazývalo prohlášení nezávislosti, které pod Masarykovým vedením popsalo nový stát jako demokratickou republiku? Napiš název deklarace.","acceptedAnswers":["Washingtonská deklarace"],"assessment":{"input":"text","exact":{"type":"string","value":"Washingtonská deklarace","normalization":"czech"}},"explanation":"Washingtonská deklarace byla zveřejněna 18. října 1918. Vyjadřovala nezávislost a zásady budoucí republiky."},{"id":"h9","difficulty":"hard","type":"text","year":false,"prompt":"Které obrněné vozidlo na pásech mělo od roku 1916 pomáhat překonávat zákopy a překážky? Napiš název vozidla.","acceptedAnswers":["tank","tanky"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"tank","normalization":"czech"},{"type":"string","value":"tanky","normalization":"czech"}]}},"explanation":"Tanky byly poprvé nasazeny Brity na Sommě roku 1916. Pásy pomáhaly při pohybu v terénu, ale první stroje byly poruchové."},{"id":"e7","difficulty":"easy","type":"trueFalse","prompt":"Vysoký věk rakouského císaře sám vysvětluje vypuknutí první světové války.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Věk patří k dobovému kontextu. Válku vysvětlují také soupeření velmocí, zbrojení, nacionalismus a rozhodnutí během červencové krize."},{"id":"e8","difficulty":"easy","type":"trueFalse","prompt":"Gavrilo Princip pocházel z Bosny, nikoli z Království Srbska.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Princip byl bosenský Srb. Jeho národnost a stát, ve kterém žil, nejsou stejná věc."},{"id":"e9","difficulty":"easy","type":"trueFalse","prompt":"František Josef I. byl zavražděn při sarajevském atentátu roku 1914.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Obětí byl následník František Ferdinand a jeho manželka. Císař František Josef zemřel až roku 1916."},{"id":"e10","difficulty":"easy","type":"trueFalse","prompt":"Československo a Jugoslávie byly dva různé státy.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Československo vzniklo ve střední Evropě jako republika. Jihoslovanský stát vznikl na Balkáně jako království."},{"id":"m16","difficulty":"medium","type":"choice","prompt":"Jak koloniální soupeření přispívalo k napětí před válkou?","options":["Velmoci soupeřily o území, suroviny, trhy a moc","Všechny kolonie měly plně svobodné rozhodování","Koloniální spory se evropských velmocí netýkaly","Kolonie odstranily všechny národnostní spory"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Kolonialismus a imperialismus byly součástí soupeření velmocí. Nebyly však jedinou příčinou války."},{"id":"m17","difficulty":"medium","type":"choice","prompt":"Proč slábnutí Osmanské říše zvýšilo spory na Balkáně?","options":["Zabránilo všem změnám hranic","Zmizely všechny velmoci","Různé státy a národy usilovaly o území, vliv a samostatnost","Balkán přestal být obydlený"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Osmanské ztráty nevedly automaticky k dohodě. O budoucnost území soupeřily místní národy i velmoci."},{"id":"m18","difficulty":"medium","type":"choice","prompt":"Co se změnilo při anexi Bosny a Hercegoviny oproti okupaci?","options":["Srbsko se stalo francouzskou kolonií","Rakousko-Uhersko prohlásilo již spravované území za připojené ke své říši","Bosna se přesunula do střední Evropy","Osmanská říše získala celou Francii"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Od roku 1878 území vojensky obsazovalo a spravovalo Rakousko-Uhersko. Anexe roku 1908 změnila jeho formální postavení."},{"id":"m19","difficulty":"medium","type":"choice","prompt":"Jak nejpřesněji vysvětlíme vztah Mladé Bosny a Černé ruky?","options":["Byly to dva názvy stejné srbské vlády","Mladá Bosna byla britská armáda","Obě organizace vedl Masaryk","Šlo o odlišné skupiny s vazbami; lidé z Černé ruky pomáhali atentátníkům"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Princip patřil k Mladé Bosně. Podpora od lidí spojených s Černou rukou neznamená totožnost organizací."},{"id":"m20","difficulty":"medium","type":"choice","prompt":"Co znamená, že Srbsko přijalo většinu ultimáta, ale odmítlo některé zásahy do své svrchovanosti?","options":["Přijalo úplně všechny požadavky","Odmítlo některé zásahy cizích orgánů do vlastního rozhodování","Vyhlásilo se součástí Rakouska-Uherska","Přestalo existovat už roku 1914"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Svrchovaný stát rozhoduje o svých záležitostech. Srbsko se bránilo některým požadavkům zasahujícím do této pravomoci, ale většinu přijalo."},{"id":"m21","difficulty":"medium","type":"choice","prompt":"Proč pomoc lidí spojených s Černou rukou není totéž jako doložený rozkaz celé srbské vlády?","options":["Protože organizace a stát nejsou automaticky stejným rozhodujícím orgánem","Protože atentát proběhl až roku 2003","Protože Černá ruka byla československý parlament","Protože ve válce neexistovaly žádné vlády"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Jednotlivci, tajná organizace a vláda mají odlišné role. Historické tvrzení o odpovědnosti potřebuje důkazy, ne záměnu názvů."},{"id":"m22","difficulty":"medium","type":"choice","prompt":"Proč Princip dostal dvacet let vězení místo trestu smrti?","options":["Protože se stal prezidentem","Protože jej osvobodila srbská vláda","Protože byl podle tehdejších pravidel mladší než 20 let","Protože v roce 1914 ještě neexistovala vězení"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Principovi bylo při atentátu 19 let. Tehdejší zákon nedovoloval uložit trest smrti člověku mladšímu než 20 let."},{"id":"m23","difficulty":"medium","type":"choice","prompt":"Jaké státní uspořádání měly oba nové státy při vzniku roku 1918?","options":["Oba byly království","Oba byly republiky","Československo bylo království a jihoslovanský stát republika","Československo bylo republika a Království SHS monarchie"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Společný stát jižních Slovanů vznikl jako království; označení Jugoslávie získal později. Československo mělo voleného prezidenta."},{"id":"m24","difficulty":"medium","type":"choice","prompt":"Která dvojice států existuje samostatně od 1. ledna 1993 místo československé federace?","options":["Srbsko a Černá Hora","Česká republika a Slovenská republika","Francie a Belgie","Chorvatsko a Slovinsko"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Československá federace zanikla koncem roku 1992. Česká a Slovenská republika jsou od začátku roku 1993 samostatné státy."},{"id":"m25","difficulty":"medium","type":"choice","prompt":"Který společný stát se roku 2006 rozdělil na dvě samostatné země?","options":["Menší společný stát Srbska a Černé Hory","Společný stát Čechů a Slováků","Původní nezměněná federace všech šesti republik","Samotné Slovinsko"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Poslední společný stát Srbska a Černé Hory se rozdělil roku 2006. Od té doby jsou Srbsko a Černá Hora samostatné státy."},{"id":"h10","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce Rakousko-Uhersko anektovalo Bosnu a Hercegovinu? Napiš rok anexe, nikoli začátku okupace.","acceptedAnswers":["1908"],"assessment":{"input":"number","exact":{"type":"number","value":"1908"}},"explanation":"Anexe nastala roku 1908. Vojenské obsazení a správa začaly už roku 1878."},{"id":"h11","difficulty":"hard","type":"text","year":true,"prompt":"Ze kterého roku pochází bitva na Kosově poli připomínaná o Vidovdanu? Napiš přesný rok.","acceptedAnswers":["1389"],"assessment":{"input":"number","exact":{"type":"number","value":"1389"}},"explanation":"Vidovdan připomíná bitvu z roku 1389. V srbské historické paměti má velký symbolický význam."},{"id":"h12","difficulty":"hard","type":"text","year":false,"prompt":"Království které země vydalo prostřednictvím svých zastupitelství Masarykovi cestovní pasy za války? Napiš název země nebo království.","acceptedAnswers":["Srbsko","Srbska","Království Srbska","Království Srbsko","Srbské království","srbského království"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Srbsko","normalization":"czech"},{"type":"string","value":"Srbska","normalization":"czech"},{"type":"string","value":"Království Srbska","normalization":"czech"},{"type":"string","value":"Království Srbsko","normalization":"czech"},{"type":"string","value":"Srbské království","normalization":"czech"},{"type":"string","value":"srbského království","normalization":"czech"}]}},"explanation":"Masaryk získal pasy od zastupitelství Království Srbska. Byla to pomoc zahraničnímu odboji, ne doklad jeho srbského původu."},{"id":"h13","difficulty":"hard","type":"text","year":false,"prompt":"Ve kterém městě v dnešní České republice byl Princip vězněn a roku 1918 zemřel? Napiš název města.","acceptedAnswers":["Terezín","Terezíně","v Terezíně"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Terezín","normalization":"czech"},{"type":"string","value":"Terezíně","normalization":"czech"},{"type":"string","value":"v Terezíně","normalization":"czech"}]}},"explanation":"Princip byl vězněn v terezínské Malé pevnosti a zemřel v místní vojenské nemocnici 28. dubna 1918. Město tehdy patřilo Rakousku-Uhersku."},{"id":"h14","difficulty":"hard","type":"text","year":true,"prompt":"Na konci kterého roku definitivně zanikla československá federace? Napiš rok zániku, nikoli následující rok samostatných republik.","acceptedAnswers":["1992"],"assessment":{"input":"number","exact":{"type":"number","value":"1992"}},"explanation":"Federace zanikla uplynutím 31. prosince 1992. Samostatné Česko a Slovensko existují od 1. ledna 1993."},{"id":"h15","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce bylo Království Srbů, Chorvatů a Slovinců přejmenováno na Království Jugoslávie? Napiš přesný rok.","acceptedAnswers":["1929"],"assessment":{"input":"number","exact":{"type":"number","value":"1929"}},"explanation":"Stát vznikl už roku 1918, ale oficiální název Jugoslávie získal roku 1929. Vznik státu a změna názvu nejsou stejná událost."}]}</script>
+    <script id="lesson-data" type="application/json">{"version":5,"subject":"english","language":"cs-CZ","id":"birthdays-months-and-possessives","topic":"Narozeniny, měsíce a přivlastňování","subtitle":"Objevuj data narozenin a zkus říct, komu co patří.","audience":"Začátečníci A1 kolem deseti let, s českou podporou.","original":[{"heading":"Strana 14 — úvod","text":"1C Birthdays\n\nYOU FIRST!\nWhat months do you know in English?\n\n1 a  1.24  Read and listen to the story. Where are the cake decorations?","language":"en-GB"},{"heading":"Komiks — obrázek 1","panelDescription":"Finn radostně zvedá ruce. Lily mu připomíná, že narozeniny mají oba. V místnosti je nábytek a na stole leží věci připravené na oslavu.","text":"Hurray! The 3rd of October at last! It's my birthday!\nYour birthday? It's our birthday!\nOK. Hurray! It's our birthday!","language":"en-GB"},{"heading":"Komiks — obrázek 2","panelDescription":"Sid a Chris jsou u velkého narozeninového dortu. Dort je ozdobený barevnými kousky a obrázky dětských tváří.","text":"Later ...\nTheir cake is finished!\nIt's great!","language":"en-GB"},{"heading":"Komiks — obrázek 3","panelDescription":"Sid upozorňuje na příchod kamarádů. Chris zůstává u dortu a zajímá se o zelené ozdoby.","text":"Listen. Their friends are here! Come on!\nI think green is my favourite colour.","language":"en-GB"},{"heading":"Komiks — obrázek 4","panelDescription":"Sid varuje Chrise, aby se dortu nedotýkal. Chris natahuje jazyk k dortu a přemýšlí o žluté barvě.","text":"Chris! Don't touch the cake!\nHmm. Perhaps yellow is my favourite colour ...","language":"en-GB"},{"heading":"Komiks — obrázek 5","panelDescription":"Kamarádi přinášejí zabalené dárky pro Finna a Lily. Děti jim děkují. Sid je u jejich nohou.","text":"This is Finn's present.\nAnd this is Lily's present.\nThanks!","language":"en-GB"},{"heading":"Komiks — obrázek 6","panelDescription":"Děti jsou venku a mají hlad. Jedno z nich drží míč. Připomínají si dárek od Chrise a Sida: narozeninový dort.","text":"Later ...\nI'm hungry.\nWe need Chris and Sid's present. It's our birthday cake.","language":"en-GB"},{"heading":"Komiks — obrázek 7","panelDescription":"Sid vede děti otevřenými dveřmi dovnitř. Děti jdou za ním za dortem.","text":"Look! Follow Sid. The cake is in the kitchen!","language":"en-GB"},{"heading":"Komiks — obrázek 8","panelDescription":"Děti a Sid jsou u dortu. Dort už nemá původní barevné ozdoby a Chris má na bříšku barevné puntíky. Děti si toho všimnou.","text":"Look at Chris. Her tummy is spotty!\nHmm... I like all the colours!","language":"en-GB"},{"heading":"Strana 14 — cvičení 1 b","text":"b  Read the story again. Are the sentences true (T) or false (F)? Correct the false sentences.\n\n1  Finn is happy.\n2  Pictures of Lily and Finn are on the birthday cake.\n3  Chris's favourite colour is green.\n4  Some friends are at the door.\n5  The children are hungry.\n6  The children follow Mum.\n7  Sid is angry with Chris.\n\nUnit 1 • Me!\n14","language":"en-GB"},{"heading":"Strana 15 — Vocabulary, cvičení 2","text":"1C\nVocabulary\n\n2 a  Put the dates in the correct order.\n\n31st December\n3rd March\n23rd September\n5th May\n4th April\n21st July\n2nd February\n1st January\n26th October\n27th November\n22nd August\n20th June\n\nb  1.25  Listen and check.\nc  Now say the dates in the correct order.\n\n1st, 2nd, 3rd, etc. are called ordinal numbers.","language":"en-GB"},{"heading":"Strana 15 — cvičení 3","text":"3  Over to you! Ask your friends about their birthdays. How many people have the same birthday month as you?\n\nWhen's your birthday?\nIt's the 23rd of September.\n\nWorkbook page 6, exercise 1","language":"en-GB"},{"heading":"Strana 15 — Grammar: Possessives, cvičení 4 a","text":"Grammar  Possessives\n\n4 a  Look at the story again. Complete the sentences.\n\n1  It's my birthday!\n2  ____ birthday? It's ____ birthday!\n3  ____ cake is finished!\n4  Green is ____ favourite colour.\n5  ____ tummy is spotty.\n\nThe missing words are possessives.\n\nI'm three.\nMy birthday is on the 1st of April.\n\nHe's four.\nHis birthday is on the 2nd of May.","language":"en-GB"},{"heading":"Strana 15 — cvičení 4 b","text":"b  Match the subject pronouns (1–8) to the possessives (a–h).\n\n1 you    2 I    3 they    4 she    5 it    6 he    7 we    8 you\n\na his    b your    c her    d our    e its    f their    g my    h your","language":"en-GB"},{"heading":"Strana 15 — přivlastňování jménem a cvičení 5","text":"You can substitute his, her or their with a name + 's.\nIt's their birthday. = It's Lily and Finn's birthday.\n\n5  Complete the sentences with his, her or their.\n\n1  This is Finn's present. = This is his present.\n2  This is Lily's present. = This is ____ present.\n3  This is Chris and Sid's present. = This is ____ present.\n\nWorkbook pages 6–7, exercises 2–5","language":"en-GB"},{"heading":"Strana 15 — Pronunciation, cvičení 6","text":"Pronunciation\n\n6 a  1.26  Listen and clap the rhythm.\n\n○    ○    ○    ○\n\nWhen's his birthday?          When's her birthday?\nThe 2nd of June.              The 3rd of May.\nThe 2nd of June.              The 3rd of May.\nThat's very soon.             Oh, that's today!\n\nb  1.27  Mark the rhythm with circles. Listen and check, then repeat.\n\nWorkbook page 7, exercise 6","language":"en-GB"},{"heading":"Strana 15 — Listening and Speaking, cvičení 7","text":"Listening and Speaking\n\n7  1.28  Listen to Tom and Eva. Then complete the sentences with Tom's, Eva's or Tom and Eva's.\n\nYOUR FAVOURITES!\n\n1  ____ birthday is in March.\n2  ____ birthday is in July.\n3  ____ favourite colour is blue.\n4  ____ favourite game is Karts!\n5  ____ favourite number is ten.\n6  ____ favourite food is pizza.\n7  ____ lucky number is 29.","language":"en-GB"},{"heading":"Strana 15 — poznámka k chybějícímu poslechu (autorská)","text":"Toto cvičení vyžaduje nahrávku 1.28, která nebyla dodána. Mezery zůstávají prázdné; odpovědi nebudou domýšleny. Kartička „YOUR FAVOURITES!“ obsahuje ilustrační tabulku čísel 1–31. Poslechy v Učit se a Hrát si jsou samostatné nové autorské příklady, nikoli nahrávky učebnice.","language":"cs-CZ"},{"heading":"Strana 15 — cvičení 8","text":"8  Get ready to speak  Choose two of your classmates and think of three or four sentences about them.","language":"en-GB"},{"heading":"Strana 15 — cvičení 9","text":"9  Tell your classmates about other students in the class. Can they guess their names?\n\nHer favourite colour is blue. Her birthday is in June. Her sister is in Year 8. What's her name?","language":"en-GB"},{"heading":"Strana 15 — EXTRA","text":"EXTRA\n\nWrite two true sentences and two false sentences about you. Swap sentences with a partner. Can they guess the false sentences?\n\nUnit 1 • Me!\n15","language":"en-GB"},{"heading":"Původní text a samostatné procvičování","text":"Původní cvičení jsou zde zachována jako přepis k četbě a doplňování mimo automatický kvíz. Čtyři podtržítka ____ označují každé původní místo k doplnění; nejsou to již vyplněné odpovědi. Záložky Učit se a Hrát si obsahují samostatné autorské vysvětlení a 30 procvičovacích úloh, nikoli skryté odpovědi ke všem cvičením učebnice.","language":"cs-CZ"}],"comicGuidance":"Čti obrázky postupně a poslouchej jejich anglický text. Znění i české popisy pocházejí z dodaného JSON; fotografie zde nejsou k dispozici pro nové ověření přepisu. Původní nahrávky učebnice nebyly dodány. Hlas prohlížeče čte přepis, nenahrazuje původní nahrávky.","review":"Lekce vychází z dodaného JSON, nikoli z nově prohlédnutých fotografií. Dřívější potvrzení přepisu uvedené ve zdroji zde nebylo nezávisle ověřeno. Osm českých popisů bylo přesunuto do panelDescription; anglické znění všech panelů a ostatních původních cvičení zůstalo beze změn. Duplicitní autorská úvodní poznámka byla nahrazena společnou čtecí nápovědou. Odstraněna nepodporovaná vlastnost listeningUi. Nahrávky 1.24–1.28 nebyly dodány; odpovědi cvičení 7 nejsou domýšleny. Anna, Tom a Ben v učivu a kvízu patří k samostatným autorským příkladům. Banka má 30 úloh: 6 lehkých, 15 středních a 9 těžkých. Pokyny a zásady hodnocení byly sladěny s aktuálním anglickým kontraktem v5: velká písmena se hodnotí, závěrečná tečka je volitelná a významové písemné úlohy mají výslovná pravidla pro překlepy. Poslech používá místní anglický hlas; dostupnost a výslovnost závisí na zařízení. Bez mikrofonu, časového bonusu a automatického významového hodnocení překladů.","glossary":[{"term":"birthday","definition":"Narozeniny. My birthday znamená moje narozeniny.","forms":["birthdays"]},{"term":"month","definition":"Měsíc v kalendáři.","forms":["months"]},{"term":"January","definition":"Leden, první měsíc roku.","forms":[]},{"term":"February","definition":"Únor, druhý měsíc roku.","forms":[]},{"term":"March","definition":"Březen, třetí měsíc roku.","forms":[]},{"term":"April","definition":"Duben, čtvrtý měsíc roku.","forms":[]},{"term":"May","definition":"Květen, pátý měsíc roku.","forms":[]},{"term":"June","definition":"Červen, šestý měsíc roku. Nezaměň s July.","forms":[]},{"term":"July","definition":"Červenec, sedmý měsíc roku. Nezaměň s June.","forms":[]},{"term":"August","definition":"Srpen, osmý měsíc roku.","forms":[]},{"term":"September","definition":"Září, devátý měsíc roku.","forms":[]},{"term":"October","definition":"Říjen, desátý měsíc roku.","forms":[]},{"term":"November","definition":"Listopad, jedenáctý měsíc roku.","forms":[]},{"term":"December","definition":"Prosinec, poslední měsíc roku.","forms":[]},{"term":"first","definition":"První. V datu píšeme 1st.","forms":["1st"]},{"term":"second","definition":"Druhý. V datu píšeme 2nd.","forms":["2nd"]},{"term":"third","definition":"Třetí. V datu píšeme 3rd.","forms":["3rd"]},{"term":"fourth","definition":"Čtvrtý. V datu píšeme 4th.","forms":["4th"]},{"term":"fifth","definition":"Pátý. V datu píšeme 5th.","forms":["5th"]},{"term":"twenty-first","definition":"Dvacátý první. V datu píšeme 21st.","forms":["21st"]},{"term":"twenty-second","definition":"Dvacátý druhý. V datu píšeme 22nd.","forms":["22nd"]},{"term":"twenty-third","definition":"Dvacátý třetí. V datu píšeme 23rd.","forms":["23rd"]},{"term":"present","definition":"Dárek. V této lekci nejde o význam přítomný.","forms":["presents"]},{"term":"cake","definition":"Dort.","forms":["cakes"]},{"term":"friend","definition":"Kamarád nebo kamarádka.","forms":["friends"]},{"term":"favourite","definition":"Oblíbený nebo oblíbená. Používáme britský zápis.","forms":[]},{"term":"colour","definition":"Barva. Green je zelená, yellow žlutá a blue modrá.","forms":["colours"]},{"term":"hungry","definition":"Hladový nebo hladová.","forms":[]},{"term":"my","definition":"Můj, moje. Odpovídá osobě I, tedy já.","forms":[]},{"term":"your","definition":"Tvůj nebo váš. Odpovídá you, tedy ty nebo vy.","forms":[]},{"term":"his","definition":"Jeho. Používá se pro he, tedy on.","forms":[]},{"term":"her","definition":"Její. Používá se pro she, tedy ona.","forms":[]},{"term":"its","definition":"Jeho nebo její pro it: například věc nebo zvíře, o němž mluvíme jako o it. Bez apostrofu.","forms":[]},{"term":"our","definition":"Náš, naše. Odpovídá we, tedy my.","forms":[]},{"term":"their","definition":"Jejich. Odpovídá they, tedy oni nebo ony.","forms":[]}],"chunks":[{"heading":"Dvanáct měsíců v pořadí","sentences":["January, February, March, April, May, June, July, August, September, October, November, December.","January is the first month. February comes after January. March comes after February. June comes before July. December is the last month.","My birthday is in October. Her birthday is in March. His birthday is in July."],"explanation":"Názvy měsíců začínají v angličtině velkým písmenem. Leden až červen: January, February, March, April, May, June. Červenec až prosinec: July, August, September, October, November, December. Pozor na June = červen a July = červenec. After znamená po, before před a last poslední. Pro samotný měsíc používáme in: in October = v říjnu.","audio":{"text":"January, February, March, April, May, June, July, August, September, October, November, December.","language":"en-GB"}},{"heading":"Řadové číslovky: který den?","sentences":["1st is first. 2nd is second. 3rd is third. 4th is fourth. 5th is fifth.","11th is eleventh. 12th is twelfth. 13th is thirteenth. These three numbers end in th.","21st is twenty-first. 22nd is twenty-second. 23rd is twenty-third. 31st is thirty-first.","The 1st of January comes before the 2nd of February. The 3rd of March comes before the 4th of April."],"explanation":"Řadová číslovka říká pořadí: první, druhý, třetí. V datu nepíšeme jen 3, ale 3rd. První tři tvary se uč zvlášť: 1st, 2nd, 3rd. Většina dalších čísel má th. Výjimky 11th, 12th a 13th nemají st, nd ani rd. U 21, 22 a 23 se vrátí 21st, 22nd a 23rd. Při poslechu uslyšíš například third, ale v úloze můžeš podle zadání napsat 3rd.","audio":{"text":"First, second, third, fourth, fifth. Twenty-first, twenty-second, twenty-third.","language":"en-GB"}},{"heading":"Kdy máš narozeniny?","sentences":["When's your birthday? It's the 23rd of September.","When is your birthday? It is the 23rd of September.","My birthday is on the 3rd of October. Her birthday is on the 2nd of June. His birthday is in July.","The 21st of July comes before the 22nd of August. The 23rd of September comes before the 31st of December."],"explanation":"When's je zkráceně When is: kdy je? It's znamená It is. Otázka When's your birthday? se ptá na tvoje narozeniny. Odpověď It's the 23rd of September. znamená Je to 23. září. Pro datum s dnem používáme on: My birthday is on the 3rd of October. Pro samotný měsíc používáme in. Zápis s číslicí a koncovkou čteme jako řadovou číslovku.","audio":{"text":"When's your birthday? It's the twenty-third of September. My birthday is on the third of October.","language":"en-GB"}},{"heading":"My, your, his a her","sentences":["I am Anna. This is my present. My birthday is in March.","You are Tom. This is your present. When's your birthday?","He is Tom. This is his present. His birthday is in July.","She is Anna. This is her cake. Her birthday is in March."],"explanation":"Přivlastňovací výraz stojí před věcí a říká, komu patří. I → my: já → můj. You → your: ty → tvůj, nebo vy → váš. He → his: on → jeho. She → her: ona → její. Výraz vybíráme podle majitele, ne podle slova present nebo cake. Mluvím-li o Anně, používám her; když Anna mluví o sobě, říká my. Present je dárek a cake dort."},{"heading":"Its, our a their","sentences":["It is a toy snake. Its colour is green.","We are Anna and Tom. This is our cake. It is our birthday cake.","They are Anna and Tom. This is their cake. Their cake is yellow.","It's a cake. Its colour is yellow."],"explanation":"It → its, we → our, they → their. Its používáme například u věci nebo zvířete, které označujeme it. Toy snake je hračka hada. We znamená my, ale anglické my znamená můj: nezaměň české a anglické slovo. Our používáme, když patříme do skupiny majitelů. Their znamená jejich, když o skupině mluvíme. Its bez apostrofu přivlastňuje, it's s apostrofem znamená it is. Green = zelená a yellow = žlutá."},{"heading":"Jméno s apostrofem a s","sentences":["This is Finn's present. This is his present.","This is Lily's present. This is her present.","This is Lily and Finn's cake. This is their cake.","This is Tom's cake. This is Anna's present."],"explanation":"Finn's present je Finnův dárek, Lily's present je Lilyin dárek. Za jméno přidáme apostrof a s. U jednoho společného dortu napíšeme Lily and Finn's cake: apostrof a s jsou až za druhým jménem. Jejich společný dort je their cake. Tom's cake je Tomův dort. V odpovědích používej rovný apostrof ' jako v těchto příkladech. Apostrof není množné číslo a při hodnocení se nevynechává."},{"heading":"Příběh z obrázku: stručné převyprávění","sentences":["Lily and Finn share a birthday. Their birthday is on the 3rd of October. Friends bring presents.","Chris eats the cake decorations. The children are hungry. They follow Sid to the cake."],"explanation":"Toto je nové stručné převyprávění obrázkového příběhu, ne doslovný přepis. Lily a Finn mají společné narozeniny 3. října, takže používáme their birthday. Share a birthday znamená mít narozeniny ve stejný den. Bring presents je přinášet dárky, eat jíst, decorations ozdoby, children děti, hungry hladový a follow jít za někým. Poslechy učebnice nejsou k dispozici."},{"heading":"Nový příběh: komu patří který dort?","sentences":["Anna and Tom share a birthday. Their birthday is on the 2nd of June. Their cake is green.","Ben is their friend. His birthday is on the 3rd of June. His cake is yellow.","Anna says, 'This is our cake.' Tom says, 'Our favourite colour is green.' Ben says, 'My favourite colour is yellow.'"],"explanation":"Nový autorský příběh: Anna a Tom mají narozeniny 2. června a společný zelený dort. Ben je jejich kamarád, má narozeniny 3. června a žlutý dort. Favourite colour znamená oblíbená barva. Their v první větě ukazuje na Annu a Toma; his ukazuje na Bena. Anna uvnitř skupiny říká our cake. Nejde o chybějící poslech učebnice. Při čtení hledej osobu i související datum nebo barvu.","audio":{"text":"Anna and Tom share a birthday. Their birthday is on the second of June. Their cake is green. Ben is their friend. His birthday is on the third of June. His cake is yellow.","language":"en-GB"}},{"heading":"Jak psát odpovědi a pracovat s poslechem","sentences":["Her birthday is in March. This is their cake.","This is Tom's cake. It's the 3rd of October.","It is the 3rd of October. It's and It is have the same meaning.","When is her birthday? It's the 2nd of June."],"explanation":"Her birthday is in March. = Její narozeniny jsou v březnu. This is their cake. = Toto je jejich dort. nebo To je jejich dort. This is Tom's cake. = Toto je Tomův dort. It's the 3rd of October. a It is the 3rd of October. znamenají Je to 3. října. Piš jen to, co zadání žádá: jedno slovo, řadovou číslici, nebo celou větu. U překladů procvičujeme zde uvedenou stavbu, ne všechny možné formulace. Závěrečná tečka je volitelná; požadovaný otazník nebo vykřičník nevynechávej. Mezery navíc nevadí. Rozdíly ve velkých písmenech jsou dohromady jedna drobná chyba; každý chybějící apostrof a požadovaný otazník nebo vykřičník jsou další chyby. Jinak správná odpověď získá 100 % bez chyb, 67 % za jednu, 33 % za dvě a 0 % za tři nebo více. Významové úlohy připouštějí překlepy, ne jiná slova ani změnu množného čísla. Má-li odpověď méně než deset písmen, každý překlep je jedna chyba; od deseti písmen se první překlep nepočítá. Diakritika zůstává důležitá. Pravopisné a gramatické úlohy tuto toleranci nemají. U skládání použij každé slovo právě jednou. Poslech můžeš opakovat bez ztráty bodů. Není potřeba mikrofon a není časový bonus."}],"exercises":[{"id":"meaning-birthday","difficulty":"easy","type":"trueFalse","skill":"meaning","prompt":"Znamená birthday narozeniny?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Ano. Birthday znamená narozeniny, nikoli dárek."},{"id":"meaning-czech-june","difficulty":"easy","type":"trueFalse","skill":"meaning","prompt":"Přeložíme české červenec jako June?","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Ne. Červenec je July. June znamená červen."},{"id":"meaning-october","difficulty":"easy","type":"trueFalse","skill":"meaning","prompt":"Znamená October říjen?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Ano. October je říjen, desátý měsíc roku."},{"id":"meaning-our","difficulty":"easy","type":"trueFalse","skill":"meaning","prompt":"Znamená our cake jejich dort?","text":"our cake","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Ne. Our cake je náš dort. Jejich dort je their cake."},{"id":"meaning-cake","difficulty":"easy","type":"trueFalse","skill":"meaning","prompt":"Přeložíme české dort jako cake?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Ano. Cake je dort; present je dárek."},{"id":"meaning-third","difficulty":"easy","type":"trueFalse","skill":"meaning","prompt":"Znamená third druhý?","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Ne. Third je třetí, tedy 3rd. Druhý je second, tedy 2nd."},{"id":"month-after-february","difficulty":"medium","type":"choice","skill":"meaning","prompt":"Který měsíc následuje hned po únoru?","options":["January","March","April","December"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Po February následuje March, tedy březen. April je až duben."},{"id":"ordinal-twenty-first","difficulty":"medium","type":"choice","skill":"spelling","prompt":"Vyber správný řadový zápis pro dvacátý první den.","options":["21th","21nd","21st","21rd"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Twenty-first zapisujeme 21st. Výjimka 11th se na 21 nevztahuje."},{"id":"choose-his","difficulty":"medium","type":"choice","skill":"grammar","prompt":"Doplň přivlastňovací výraz pro Toma, o kterém mluvíme jako o he.","text":"He is Tom. This is ____ present.","options":["her","his","their","our"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"He odpovídá his. Tomův dárek je his present."},{"id":"gap-my","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Anna mluví o svých narozeninách. Doplň pouze přivlastňovací výraz.","text":"I am Anna. ____ birthday is in March.","answerLanguage":"en-GB","acceptedAnswers":["my"],"assessment":{"input":"text","exact":{"type":"string","value":"my","normalization":"language"}},"explanation":"Anna mluví o sobě: I → my. Her bychom použili, kdyby o Anně mluvil někdo jiný."},{"id":"gap-your","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Ptáš se kamaráda na jeho narozeniny. Doplň anglicky tvé, pouze jedno slovo.","text":"When's ____ birthday?","answerLanguage":"en-GB","acceptedAnswers":["your"],"assessment":{"input":"text","exact":{"type":"string","value":"your","normalization":"language"}},"explanation":"Když se obracíme přímo na you, použijeme your: When's your birthday?"},{"id":"gap-her","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Mluvíme o Anně jako o she. Doplň přivlastňovací výraz, pouze jedno slovo.","text":"She is Anna. This is ____ cake.","answerLanguage":"en-GB","acceptedAnswers":["her"],"assessment":{"input":"text","exact":{"type":"string","value":"her","normalization":"language"}},"explanation":"She → her. Její dort je her cake."},{"id":"gap-its","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Doplň přivlastňovací výraz pro hračku označenou it. Napiš jedno slovo bez apostrofu.","text":"It is a toy snake. ____ colour is green.","answerLanguage":"en-GB","acceptedAnswers":["its"],"assessment":{"input":"text","exact":{"type":"string","value":"its","normalization":"language"}},"explanation":"Its colour je její barva. It's by znamenalo it is, což sem nepatří."},{"id":"gap-our","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Anna a Tom společně mluví o svém dortu. Doplň pouze přivlastňovací výraz.","text":"We are Anna and Tom. This is ____ cake.","answerLanguage":"en-GB","acceptedAnswers":["our"],"assessment":{"input":"text","exact":{"type":"string","value":"our","normalization":"language"}},"explanation":"We → our. Skupina majitelů mluví o sobě: náš dort."},{"id":"gap-their","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Mluvíme o společném dortu Anny a Toma. Doplň pouze přivlastňovací výraz.","text":"They are Anna and Tom. This is ____ cake.","answerLanguage":"en-GB","acceptedAnswers":["their"],"assessment":{"input":"text","exact":{"type":"string","value":"their","normalization":"language"}},"explanation":"They → their. Jejich společný dort je their cake, ne his nebo her cake."},{"id":"translate-birthday","difficulty":"medium","type":"translation","skill":"meaning","prompt":"Přelož anglické slovo do češtiny, bez tečky.","text":"birthday","direction":"en-cs","answerLanguage":"cs-CZ","acceptedAnswers":["narozeniny"],"assessment":{"input":"text","exact":{"type":"string","value":"narozeniny","normalization":"language"},"partial":{"match":{"type":"typo","values":["narozeniny"],"excludedWords":["narozenin","narozenina","narození","narozený"]}}},"explanation":"Birthday znamená narozeniny. Present znamená dárek."},{"id":"translate-present","difficulty":"medium","type":"translation","skill":"meaning","prompt":"Přelož do angličtiny jedním slovem, bez tečky.","text":"dárek","direction":"cs-en","answerLanguage":"en-GB","acceptedAnswers":["present"],"assessment":{"input":"text","exact":{"type":"string","value":"present","normalization":"language"},"partial":{"match":{"type":"typo","values":["present"],"excludedWords":["presents","president","parent","parents","prevent","resent","preset"]}}},"explanation":"V této lekci překládáme dárek jako present. Presents znamená dárky, tedy změněné množné číslo, ne překlep. Present má sedm písmen: jeden překlep v jinak správné odpovědi znamená 67 %, dva 33 % a tři nebo více 0 %. Jiné slovo nedostane body za překlep."},{"id":"write-third","difficulty":"medium","type":"text","skill":"spelling","prompt":"Zapiš třetí den číslicí a správnou anglickou koncovkou. Nepiš měsíc ani tečku.","answerLanguage":"en-GB","acceptedAnswers":["3rd"],"assessment":{"input":"text","exact":{"type":"string","value":"3rd","normalization":"language"}},"explanation":"Třetí je third, zapisujeme 3rd. Pouhá číslice 3 není řadový zápis."},{"id":"order-short-birthday","difficulty":"medium","type":"wordOrder","skill":"grammar","prompt":"Slož větu Moje narozeniny jsou v červenci. Použij každé slovo jednou a na konci tečku.","words":["July","is","My","in","birthday"],"answerLanguage":"en-GB","acceptedAnswers":["My birthday is in July."],"assessment":{"input":"text","exact":{"type":"string","value":"My birthday is in July.","normalization":"language"}},"explanation":"Nejprve My birthday, potom is in July. Pro měsíc bez dne používáme in."},{"id":"listen-month","difficulty":"medium","type":"listening","skill":"meaning","prompt":"Nový autorský poslech: ve kterém měsíci má Tom narozeniny? Napiš anglicky název měsíce, bez tečky.","audio":{"text":"Tom is my friend. His birthday is in July.","language":"en-GB"},"answerLanguage":"en-GB","acceptedAnswers":["July"],"assessment":{"input":"text","exact":{"type":"string","value":"July","normalization":"language"},"partial":{"match":{"type":"typo","values":["July"],"excludedWords":["June","Julie","Jul","Jules","jury"]}}},"explanation":"Uslyšíš His birthday is in July. Tom má narozeniny v červenci, ne v červnu."},{"id":"gap-month-preposition","difficulty":"medium","type":"gapFill","skill":"grammar","prompt":"Doplň předložku před samotným měsícem, pouze jedno slovo.","text":"Her birthday is ____ March.","answerLanguage":"en-GB","acceptedAnswers":["in"],"assessment":{"input":"text","exact":{"type":"string","value":"in","normalization":"language"}},"explanation":"In March znamená v březnu. On použijeme před datem s konkrétním dnem."},{"id":"order-birthday-question","difficulty":"hard","type":"wordOrder","skill":"grammar","prompt":"Slož otázku Kdy má ona narozeniny? Použij každé slovo jednou a doplň otazník.","words":["birthday","her","When","is"],"answerLanguage":"en-GB","acceptedAnswers":["When is her birthday?"],"assessment":{"input":"text","exact":{"type":"string","value":"When is her birthday?","normalization":"language"}},"explanation":"Otázka začíná When is, potom her birthday. Her ukazuje na dívku, o které mluvíme."},{"id":"order-full-date","difficulty":"hard","type":"wordOrder","skill":"grammar","prompt":"Slož větu Moje narozeniny jsou 3. října. Použij každé slovo jednou a doplň tečku.","words":["October","the","My","of","on","third","is","birthday"],"answerLanguage":"en-GB","acceptedAnswers":["My birthday is on the third of October."],"assessment":{"input":"text","exact":{"type":"string","value":"My birthday is on the third of October.","normalization":"language"}},"explanation":"Konkrétní datum má on the third of October. Third je slovní zápis 3rd. Nevynech on, the ani of."},{"id":"translate-her-birthday","difficulty":"hard","type":"translation","skill":"grammar","prompt":"Přelož celou větu do angličtiny podle vzoru Her birthday is in... Zachovej tečku.","text":"Její narozeniny jsou v březnu.","direction":"cs-en","answerLanguage":"en-GB","acceptedAnswers":["Her birthday is in March."],"assessment":{"input":"text","exact":{"type":"string","value":"Her birthday is in March.","normalization":"language"}},"explanation":"Její = her, narozeniny = birthday, v březnu = in March. V angličtině je birthday jednotné číslo, proto is."},{"id":"translate-their-cake","difficulty":"hard","type":"translation","skill":"grammar","prompt":"Přelož do češtiny podle vzoru Toto je... nebo To je... Zachovej tečku.","text":"This is their cake.","direction":"en-cs","answerLanguage":"cs-CZ","acceptedAnswers":["Toto je jejich dort.","To je jejich dort."],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Toto je jejich dort.","normalization":"language"},{"type":"string","value":"To je jejich dort.","normalization":"language"}]}},"explanation":"This is je Toto je nebo To je. Their cake je jejich dort, ne náš dort."},{"id":"translate-name-possessive","difficulty":"hard","type":"translation","skill":"grammar","prompt":"Přelož do angličtiny. Začni This is, vyjádři majitele jménem Tom s rovným apostrofem ' a zakonči tečkou.","text":"Toto je Tomův dort.","direction":"cs-en","answerLanguage":"en-GB","acceptedAnswers":["This is Tom's cake."],"assessment":{"input":"text","exact":{"type":"string","value":"This is Tom's cake.","normalization":"language"}},"explanation":"Tomův dort je Tom's cake. Jméno potřebuje apostrof a s; samotné Toms by přivlastňování nevyjádřilo."},{"id":"read-shared-birthday","difficulty":"hard","type":"text","skill":"meaning","prompt":"Přečti nové převyprávění. Které dvě děti mají společné narozeniny? Napiš jen jména spojená anglickým and, bez tečky.","text":"Lily and Finn share a birthday. Their birthday is on the 3rd of October. Chris eats the cake decorations.","answerLanguage":"en-GB","acceptedAnswers":["Lily and Finn","Finn and Lily"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Lily and Finn","normalization":"language"},{"type":"string","value":"Finn and Lily","normalization":"language"}]},"partial":{"match":{"type":"typo","values":["Lily and Finn","Finn and Lily"],"excludedWords":["Billy","Lilly","Lila","Fin","fine","any","an","end"]}}},"explanation":"Společné narozeniny mají Lily a Finn. Their v druhé větě odkazuje na tuto dvojici, ne na Chrise."},{"id":"read-cake-owners","difficulty":"hard","type":"text","skill":"meaning","prompt":"Přečti autorský příběh. Komu patří zelený dort? Napiš jen dvě jména spojená and, bez tečky.","text":"Anna and Tom share a birthday. Their cake is green. Ben is their friend. His cake is yellow.","answerLanguage":"en-GB","acceptedAnswers":["Anna and Tom","Tom and Anna"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Anna and Tom","normalization":"language"},{"type":"string","value":"Tom and Anna","normalization":"language"}]},"partial":{"match":{"type":"typo","values":["Anna and Tom","Tom and Anna"],"excludedWords":["Anne","Ann","Ana","Tim","Tam","Tome","top","ton","any","an","end"]}}},"explanation":"Their cake je společný dort Anny a Toma a je zelený. His cake patří Benovi a je žlutý."},{"id":"listen-ben-day","difficulty":"hard","type":"listening","skill":"spelling","prompt":"Nový autorský poslech: který den v červnu má Ben narozeniny? Zapiš slyšenou řadovou číslovku číslicí se správnou koncovkou, například 1st, bez tečky.","audio":{"text":"Anna and Tom share a birthday. Their birthday is on the second of June. Ben is their friend. His birthday is on the third of June.","language":"en-GB"},"answerLanguage":"en-GB","acceptedAnswers":["3rd"],"assessment":{"input":"text","exact":{"type":"string","value":"3rd","normalization":"language"}},"explanation":"Ben má narozeniny třetího června: third → 3rd. Second patří k Anně a Tomovi."},{"id":"write-birthday-answer","difficulty":"hard","type":"text","skill":"grammar","prompt":"Odpověz celou anglickou větou: narozeniny jsou 3. října. Začni It's nebo It is, použij 3rd a rovný apostrof '. Zakonči tečkou.","text":"When's your birthday?","answerLanguage":"en-GB","acceptedAnswers":["It's the 3rd of October.","It is the 3rd of October."],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"It's the 3rd of October.","normalization":"language"},{"type":"string","value":"It is the 3rd of October.","normalization":"language"}]}},"explanation":"It's je zkráceně It is. Obě odpovědi obsahují the 3rd of October a končí tečkou. Its bez apostrofu přivlastňuje a sem nepatří."}]}</script>
     <script>'use strict';
 
 const tutorAssessment = (() => {
@@ -1012,13 +961,12 @@ function initializeLearning(lesson, document) {
     let activeCardId;
     let selectedTimelineRow;
     let mousePosition;
-    const cardHeading = card => card.querySelector('h2, h3').textContent;
     const sync = () => {
         cards.forEach((card, index) => {
             const complete = explored.has(card.id);
             card.dataset.explored = String(complete);
             segments[index].dataset.explored = String(complete);
-            segments[index].setAttribute('aria-label', `${cardHeading(card)}: ${complete ? 'prozkoumáno' : 'neprozkoumáno'}`);
+            segments[index].setAttribute('aria-label', `${card.querySelector('h2').textContent}: ${complete ? 'prozkoumáno' : 'neprozkoumáno'}`);
             controls[index].checked = complete;
         });
         $('learning-counter').textContent = `${explored.size}/${cards.length} Prozkoumáno`;
@@ -1031,10 +979,6 @@ function initializeLearning(lesson, document) {
     cards.forEach(card => {
         card.tabIndex = -1;
         const footer = node('div', undefined, 'learning-card-footer');
-        if (lesson.subject === 'english') {
-            const listening = card.querySelector('.listening-controls');
-            if (listening) footer.append(listening);
-        }
         const hints = [...card.children].filter(child => child.classList.contains('hint'));
         if (hints.length === 1) {
             const prompt = hints[0].querySelector('.hint-prompt');
@@ -1044,14 +988,13 @@ function initializeLearning(lesson, document) {
         }
         const control = node('input');
         control.type = 'checkbox';
-        control.setAttribute('aria-label', `Prozkoumáno: ${cardHeading(card)}`);
+        control.setAttribute('aria-label', `Prozkoumáno: ${card.querySelector('h2').textContent}`);
         control.addEventListener('change', () => {
             if (control.checked) explored.add(card.id);
             else explored.delete(card.id);
             sync();
         });
         const label = node('label', undefined, 'explored-control');
-        if (lesson.subject === 'english') label.title = control.getAttribute('aria-label');
         label.append(control, node('span', 'Prozkoumáno'));
         footer.append(label);
         card.append(footer);
@@ -1059,7 +1002,7 @@ function initializeLearning(lesson, document) {
         const segment = node('button', undefined, 'learning-segment');
         segment.type = 'button';
         segment.setAttribute('aria-controls', card.id);
-        segment.setAttribute('title', cardHeading(card));
+        segment.setAttribute('title', card.querySelector('h2').textContent);
         segment.addEventListener('click', () => focusCard(card));
         $('learning-segments').append(segment);
         segments.push(segment);
@@ -1221,6 +1164,213 @@ function initializeLearning(lesson, document) {
 
 'use strict';
 
+function voiceGender(voice) {
+    if (!voice?.localService || !/^en(?:[-_]|$)/i.test(voice.lang)) return null;
+    // Web Speech exposes no gender. Only recognize documented Microsoft voices.
+    const name = /^Microsoft ([a-z]+)(?: Desktop)?(?: - .+)?$/i.exec(voice.name || '')?.[1].toLowerCase();
+    const genders = {
+        david: 'male', mark: 'male', george: 'male', james: 'male', richard: 'male',
+        ravi: 'male', sean: 'male', guy: 'male', ryan: 'male', prabhat: 'male',
+        zira: 'female', hazel: 'female', susan: 'female', catherine: 'female',
+        linda: 'female', heera: 'female', jenny: 'female', aria: 'female',
+        sonia: 'female', neerja: 'female'
+    };
+    return Object.hasOwn(genders, name) ? genders[name] : null;
+}
+
+function initializeTutorSpeech({ node, button, warning, voiceSwitch }, host = window) {
+    const synthesis = host.speechSynthesis;
+    const available = synthesis && typeof host.SpeechSynthesisUtterance === 'function';
+    let selectedGender = null;
+    let voices = [];
+    let pair = {};
+    let current = null;
+    let deadline = null;
+    const showWarning = message => {
+        warning.textContent = message ? `🎧 ${message}` : '';
+        warning.hidden = !message;
+    };
+    const reset = control => {
+        control.icon.textContent = '🎧';
+        control.label.textContent = 'Poslouchej';
+        control.toggle.setAttribute('aria-label', 'Přehrát anglický poslech');
+        control.toggle.setAttribute('aria-pressed', 'false');
+    };
+    const updateButton = playback => {
+        const paused = playback.phase === 'paused';
+        playback.control.icon.textContent = paused ? '▶️' : '⏸️';
+        playback.control.label.textContent = paused ? 'Pokračuj' : 'Pauza';
+        playback.control.toggle.setAttribute('aria-label', paused ? 'Pokračovat v anglickém poslechu' : 'Pozastavit anglický poslech');
+        playback.control.toggle.setAttribute('aria-pressed', String(!paused));
+    };
+    const showError = (control, message, error) => {
+        console.error('Tutor: English listening failed.', error || message);
+        control.status.textContent = message;
+        control.status.hidden = false;
+    };
+    function stop() {
+        if (!current) return;
+        const playing = current;
+        current = null;
+        clearTimeout(deadline);
+        reset(playing.control);
+        try {
+            synthesis.cancel();
+            if (synthesis.paused) synthesis.resume();
+        } catch (error) {
+            showError(playing.control, 'Poslech se nepodařilo zastavit. Zkus to znovu.', error);
+        }
+    }
+    function fail(control, message, error) {
+        if (current?.control === control) stop();
+        showError(control, message, error);
+    }
+    function refreshVoices() {
+        if (!available) {
+            showWarning('Tento prohlížeč nepodporuje poslech. Otevři lekci v prohlížeči s podporou hlasového čtení.');
+            voiceSwitch.hidden = true;
+            return false;
+        }
+        try {
+            voices = synthesis.getVoices().filter(voice => /^en(?:[-_]|$)/i.test(voice.lang) && voice.localService);
+        } catch (error) {
+            console.error('Tutor: cannot load English voices.', error);
+            showWarning('Seznam hlasů se nepodařilo načíst. Zkus poslech znovu.');
+            voiceSwitch.hidden = true;
+            return false;
+        }
+        pair = {
+            male: voices.find(voice => voiceGender(voice) === 'male'),
+            female: voices.find(voice => voiceGender(voice) === 'female')
+        };
+        const hasPair = Boolean(pair.male && pair.female);
+        voiceSwitch.hidden = !hasPair;
+        voiceSwitch.disabled = !hasPair;
+        if (hasPair) {
+            selectedGender ||= voiceGender(voices.find(voice => voice.default)) || voiceGender(voices.find(voice => voiceGender(voice)));
+            voiceSwitch.setAttribute('aria-checked', String(selectedGender === 'female'));
+            voiceSwitch.title = selectedGender === 'female' ? 'Přepnout na mužský hlas' : 'Přepnout na ženský hlas';
+        } else selectedGender = null;
+        showWarning(voices.length ? '' : 'Místní anglický hlas není dostupný. Nainstaluj anglický hlas v nastavení zařízení a zkus poslech znovu.');
+        if (!voices.length) stop();
+        return voices.length > 0;
+    }
+    function schedule(playback, remaining, message) {
+        clearTimeout(deadline);
+        playback.remaining = remaining;
+        playback.deadlineAt = Date.now() + remaining;
+        playback.timeoutMessage = message;
+        deadline = setTimeout(() => {
+            if (current === playback) fail(playback.control, message);
+        }, remaining);
+    }
+    function togglePause(playback) {
+        const paused = playback.phase === 'paused';
+        try {
+            if (paused) {
+                playback.phase = playback.beforePause;
+                schedule(playback, playback.remaining, playback.timeoutMessage);
+                synthesis.resume();
+            } else {
+                playback.remaining = Math.max(0, playback.deadlineAt - Date.now());
+                playback.beforePause = playback.phase;
+                playback.phase = 'paused';
+                clearTimeout(deadline);
+                synthesis.pause();
+            }
+            if (current === playback) updateButton(playback);
+        } catch (error) {
+            fail(playback.control, paused ? 'Poslech se nepodařilo obnovit. Zkus to znovu.' : 'Poslech se nepodařilo pozastavit. Zkus to znovu.', error);
+        }
+    }
+    function createControls(audio) {
+        const panel = node('div', undefined, 'listening-controls');
+        const status = node('p');
+        status.hidden = true;
+        status.setAttribute('role', 'status');
+        const icon = node('span', undefined, 'listening-icon');
+        icon.setAttribute('aria-hidden', 'true');
+        const label = node('span');
+        const control = { status, icon, label };
+        const toggle = button('', () => {
+            if (current?.control === control) {
+                togglePause(current);
+                return;
+            }
+            stop();
+            status.textContent = '';
+            status.hidden = true;
+            if (!refreshVoices()) return;
+            const voice = selectedGender ? pair[selectedGender] : voices.find(voice => voice.default) || voices[0];
+            let utterance;
+            try {
+                utterance = new host.SpeechSynthesisUtterance(audio.text);
+            } catch (error) {
+                fail(control, 'Poslech se nepodařilo připravit. Zkus to znovu.', error);
+                return;
+            }
+            utterance.lang = audio.language;
+            utterance.voice = voice;
+            utterance.rate = 0.85;
+            const playback = { control, utterance, phase: 'starting' };
+            current = playback;
+            utterance.onstart = () => {
+                if (current !== playback) return;
+                if (playback.phase === 'paused') {
+                    playback.beforePause = 'playing';
+                    playback.remaining = 300000;
+                    playback.timeoutMessage = 'Poslech nedokončil přehrávání. Zkus to znovu.';
+                } else {
+                    playback.phase = 'playing';
+                    schedule(playback, 300000, 'Poslech nedokončil přehrávání. Zkus to znovu.');
+                }
+            };
+            utterance.onend = () => {
+                if (current !== playback) return;
+                current = null;
+                clearTimeout(deadline);
+                reset(control);
+            };
+            utterance.onerror = event => {
+                if (current === playback) fail(control, 'Poslech se nepodařilo přehrát. Zkus to znovu.', event.error);
+            };
+            schedule(playback, 10000, 'Poslech se nespustil. Zkus to znovu.');
+            updateButton(playback);
+            try {
+                if (synthesis.paused) synthesis.resume();
+                synthesis.speak(utterance);
+            } catch (error) {
+                fail(control, 'Poslech se nepodařilo spustit. Zkus to znovu.', error);
+            }
+        }, 'listening-toggle');
+        control.toggle = toggle;
+        toggle.append(icon, label);
+        toggle.disabled = !available;
+        reset(control);
+        panel.append(toggle, status);
+        return panel;
+    }
+    const maleIcon = node('span', '👨', 'voice-male');
+    const femaleIcon = node('span', '👩', 'voice-female');
+    maleIcon.setAttribute('aria-hidden', 'true');
+    femaleIcon.setAttribute('aria-hidden', 'true');
+    voiceSwitch.append(maleIcon, femaleIcon);
+    voiceSwitch.addEventListener('click', () => {
+        if (!refreshVoices() || voiceSwitch.hidden) return;
+        stop();
+        selectedGender = selectedGender === 'female' ? 'male' : 'female';
+        refreshVoices();
+    });
+    if (available) synthesis.addEventListener('voiceschanged', refreshVoices);
+    refreshVoices();
+    host.addEventListener('pagehide', stop);
+    return { controls: createControls, stop };
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { initializeTutorSpeech, voiceGender };
+
+'use strict';
+
 const tutorQuiz = {
     MODES: { easy: [1, 1, 1], medium: [1, 2, 2], hard: [2, 5, 3] },
     POINTS: { easy: 10, medium: 20, hard: 30 },
@@ -1337,8 +1487,8 @@ function initializeTutorLearning(lesson, subject) {
         hints.push({ content, setOpen, get open() { return trigger.getAttribute('aria-expanded') === 'true'; } });
         return block;
     };
-    const heading = (text, icon, fallback, tag = 'h2') => {
-        const element = node(tag);
+    const heading = (text, icon, fallback) => {
+        const element = node('h2');
         element.append(iconNode(icon || fallback), node('span', text, 'heading-text'));
         return element;
     };
@@ -1481,12 +1631,12 @@ function initializeTutorLearning(lesson, subject) {
         container.append(document.createTextNode(text.slice(offset)));
         if (highlight.target) {
             element.append(container);
-            highlighting.register(container, highlight.target, highlight.offset || 0);
+            highlighting.register(container, highlight.target);
         }
         return element;
     };
     const styles = { note: 'Poznámka', example: 'Příklad', tip: 'Tip', warning: 'Pozor',
-        comment: 'Komentář', fun: 'Zajímavost', extra: 'Zajímavost navíc', quote: 'Citace', important: 'Důležité' };
+        comment: 'Komentář', fun: 'Zajímavost', quote: 'Citace', important: 'Důležité' };
     const styleParagraph = (element, style = 'plain', labelled = true) => {
         if (style !== 'plain') {
             element.className = `${element.className || ''} callout callout-${style}`.trim();
@@ -1510,18 +1660,9 @@ function initializeTutorLearning(lesson, subject) {
     $('topic').textContent = lesson.topic;
     $('subtitle').textContent = lesson.subtitle || 'Každým krokem objevíš něco nového. Zkus to!';
     subject.renderOriginalIntroduction?.(context, lesson);
-    let originalGroup;
     lesson.original.forEach((section, index) => {
-        if (lesson.subject === 'english' && section.group) {
-            originalGroup = node('section', undefined, 'lesson-section source-group');
-            const title = node('h2', section.group, 'lesson-section-heading');
-            title.id = `original-group-${index}`;
-            originalGroup.setAttribute('aria-labelledby', title.id);
-            originalGroup.append(title);
-            $('original-content').append(originalGroup);
-        }
         const article = node('article', undefined, 'card');
-        article.append(heading(section.heading, section.icon, '📄', originalGroup ? 'h3' : 'h2'));
+        article.append(heading(section.heading, section.icon, '📄'));
         if (section.panelDescription) {
             const description = node('aside', undefined, 'comic-panel-description');
             description.lang = 'cs-CZ';
@@ -1555,9 +1696,9 @@ function initializeTutorLearning(lesson, subject) {
         });
         styleParagraph(article, section.style);
         article.append(text);
-        subject.renderOriginalNotes?.(context, article, section, index);
         subject.renderOriginalControls?.(context, article, section, index);
-        (originalGroup || $('original-content')).append(article);
+        subject.renderOriginalNotes?.(context, article, section, index);
+        $('original-content').append(article);
     });
     subject.renderLearning(context, lesson);
     const learning = initializeLearning(lesson, document);
@@ -1624,6 +1765,7 @@ function initializeTutorNavigation(context, quiz) {
             $('learning-controls').hidden = tab.dataset.tab !== 'learning';
             $('quiz-tools').hidden = tab.dataset.tab !== 'quiz';
             highlighting.setTab(tab.dataset.tab);
+            learning.setTab(tab.dataset.tab);
             if ($('quiz-tools').hidden) $('quiz-tools').open = false;
             pauseAnswerClock();
             tabs.forEach(other => {
@@ -1632,8 +1774,6 @@ function initializeTutorNavigation(context, quiz) {
                 other.tabIndex = active ? 0 : -1;
                 $(other.dataset.tab).hidden = !active;
             });
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            learning.setTab(tab.dataset.tab);
             resumeAnswerClock();
         };
         if (typeof document.startViewTransition === 'function' && !reducedMotion.matches) {
@@ -1705,7 +1845,6 @@ function initializeTutorResults(lesson, subject, context) {
     const storageKey = `${subject.storagePrefix}:${lesson.id}`;
     let records = [];
     let storageReadable = true;
-    let hasPreviousResults = false;
     let currentRunId = null;
     const warnStorage = message => {
         $('storage-warning').hidden = false;
@@ -1721,10 +1860,6 @@ function initializeTutorResults(lesson, subject, context) {
             throw new Error('Invalid tutor session results');
         }
         records = stored;
-        if (subject.previousStoragePrefix) {
-            const previous = sessionStorage.getItem(`${subject.previousStoragePrefix}:${lesson.id}`);
-            hasPreviousResults = previous !== null && previous !== '[]';
-        }
     } catch (error) {
         storageReadable = false;
         console.warn('Tutor: cannot read session results.', error);
@@ -1733,7 +1868,6 @@ function initializeTutorResults(lesson, subject, context) {
     function renderLeaderboard() {
         const container = $('leaderboard-content');
         container.replaceChildren();
-        if (hasPreviousResults) container.append(node('p', subject.previousResultsNotice));
         if (!records.length) {
             container.append(node('p', 'Zatím žádné výsledky.'));
             return;
@@ -1823,28 +1957,6 @@ function initializeTutorQuiz(lesson, subject, context) {
         }
     });
     const results = initializeTutorResults(lesson, subject, context);
-    function feedbackDetails(container, answer, number) {
-        const full = answer.score.total === subject.maximum([answer.question]) ||
-            answer.score.fraction === 1;
-        const state = full ? 'success' : answer.score.total > 0 ? 'partial' : 'incorrect';
-        const labels = {
-            success: ['✓', 'Správně!'],
-            partial: ['!', 'Částečně správně'],
-            incorrect: ['×', 'Tentokrát ne']
-        };
-        const heading = node('div', undefined, `feedback-heading feedback-heading-${state}`);
-        const icon = node('span', labels[state][0], 'feedback-icon');
-        icon.setAttribute('aria-hidden', 'true');
-        const title = node('strong', labels[state][1], 'feedback-title');
-        const pointsLabel = answer.score.total > 0 ? `+${points(answer.score.total)} b` : '0 b';
-        const earned = node('span', pointsLabel, 'feedback-points');
-        heading.append(icon, title, earned);
-        container.append(heading);
-        subject.feedback(context, container, answer, number);
-        if (container === $('feedback')) {
-            container.className = full ? 'success' : answer.score.total > 0 ? 'encouragement' : 'try-again';
-        }
-    }
     let quiz = null;
     let timer = null;
     const warnBeforeUnload = event => {
@@ -1903,7 +2015,7 @@ function initializeTutorQuiz(lesson, subject, context) {
         quiz.answers.forEach((answer, index) => {
             const item = node('li');
             item.append(node('strong', answer.question.prompt));
-            feedbackDetails(item, answer, index + 1);
+            subject.feedback(context, item, answer, index + 1);
             $('summary').append(item);
         });
         results.save(quiz.name, quiz.mode, result, answerDurationMs);
@@ -1929,22 +2041,11 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('score').textContent = `Skóre: ${points(quiz.answers.reduce((sum, item) => sum + item.score.total, 0))} b`;
         $('quiz-progress').value = quiz.answers.length;
         $('answers').querySelectorAll('input, button').forEach(control => { control.disabled = true; });
-        if (question.options && subject.correctOption) {
-            const correct = subject.correctOption(question);
-            [...$('answers').querySelectorAll('button')].forEach((control, index) => {
-                const selected = index === values[0];
-                const isCorrect = index === correct;
-                if (!selected && !isCorrect) return;
-                const state = isCorrect ? 'correct' : 'incorrect';
-                const label = isCorrect ? (selected ? 'Správně' : 'Správná odpověď') : 'Tvoje odpověď';
-                control.className = `${control.className || ''} answer-${state}${selected ? ' answer-selected' : ''}`.trim();
-                control.dataset.answerState = state;
-                const mark = node('span', `${isCorrect ? '✓' : '×'} ${label}`, 'answer-state-label');
-                control.append(mark);
-            });
-        }
         $('feedback').replaceChildren();
-        feedbackDetails($('feedback'), answer, quiz.index + 1);
+        subject.feedback(context, $('feedback'), answer, quiz.index + 1);
+        const full = answer.score.total === subject.maximum([question]) ||
+            answer.score.fraction === 1;
+        $('feedback').className = full ? 'success' : answer.score.total > 0 ? 'encouragement' : 'try-again';
         $('feedback').hidden = false;
         $('next').textContent = quiz.index === quiz.questions.length - 1 ? 'Zobrazit výsledek' : 'Další úloha';
         $('next').hidden = false;
@@ -2066,101 +2167,304 @@ function initializeTutorQuiz(lesson, subject, context) {
 
 const { MODES, POINTS, shuffle, grade } = typeof module !== 'undefined' && module.exports
     ? require('./runtime.js') : tutorQuiz;
-
-const { evaluate, normalizeAnswer, legacyHistoryPolicy } = typeof module !== 'undefined' && module.exports
+const { evaluate, parseInput, normalizeLanguage, knownWords } = typeof module !== 'undefined' && module.exports
     ? require('./assessment.js') : tutorAssessment;
 
-function selectQuestions(questions, mode, random = Math.random) {
-    if (!Object.hasOwn(MODES, mode)) throw new Error(`Unknown quiz mode: ${mode}`);
-    const selected = [];
-    ['easy', 'medium', 'hard'].forEach((level, index) => {
-        const pool = questions.filter(q => q.difficulty === level);
-        const count = MODES[mode][index];
-        if (pool.length < count) throw new Error(`Not enough ${level} questions`);
-        if (mode === 'hard' && level === 'hard') {
-            const years = pool.filter(q => q.year);
-            if (!years.length) throw new Error('Hard mode needs a year question');
-            const year = shuffle(years, random)[0];
-            const hard = [year, ...shuffle(pool.filter(q => q.id !== year.id), random).slice(0, count - 1)];
-            selected.push(...shuffle(hard, random));
-        } else {
-            selected.push(...shuffle(pool, random).slice(0, count));
-        }
+function selectExercises(exercises, mode, random = Math.random) {
+    if (!Object.hasOwn(MODES, mode)) throw new Error(`Unknown English quiz mode: ${mode}`);
+    if (new Set(exercises.map(exercise => exercise.id)).size !== exercises.length) throw new Error('Duplicate English task ids');
+    return ['easy', 'medium', 'hard'].flatMap((level, index) => {
+        const pool = exercises.filter(exercise => exercise.difficulty === level);
+        if (pool.length < MODES[mode][index]) throw new Error(`Not enough ${level} English tasks`);
+        return shuffle(pool, random).slice(0, MODES[mode][index]);
     });
-    return selected;
 }
 
-function scoreAnswer(question, answer, elapsedMs) {
-    const result = evaluate(question.assessment || legacyHistoryPolicy(question), typeof answer === 'number' ? String(answer) : answer);
-    const { fraction } = result;
-    const base = POINTS[question.difficulty] * fraction;
-    const bonus = fraction === 1 && elapsedMs >= 0 && elapsedMs < 15000 ? base : 0;
-    return { fraction, base, bonus, total: base + bonus, assessment: result };
-}
-
-function compareResults(a, b) {
-    return b.total - a.total || (a.answerDurationMs ?? a.duration * 1000) - (b.answerDurationMs ?? b.duration * 1000);
-}
-
-const historySubject = {
-    storagePrefix: 'history-tutor:v1',
-    speedBonus: true,
-    rules: [
-        'Lehká otázka: 10 bodů. Střední: 20 bodů. Těžká: 30 bodů.',
-        'Za zcela správnou odpověď za méně než 15 sekund získáš 2× body. Tenký proužek postupně bledne a po 12 sekundách zmizí. Bonus platí ještě další 3 sekundy. Po 15 sekundách můžeš dál odpovídat za základní body. Nemusíš spěchat.',
-        'Známka nezávisí na rychlosti: 1 od 80 %, 2 od 60 %, 3 od 40 %, 4 od 20 %, jinak 5.',
-        'Pokusy řadíme podle bodů. Při stejných bodech rozhoduje kratší doba odpovídání. Čtení vysvětlení ani pobyt mimo kvíz se do ní nepočítají. U starších pokusů zůstává původní celková doba.'
-    ],
-    select: (lesson, mode) => selectQuestions(lesson.questions, mode),
-    maximum: questions => questions.reduce((sum, question) => sum + POINTS[question.difficulty], 0),
-    score: (question, values, elapsed) => scoreAnswer(question, values[0], elapsed),
-    correctOption: question => question.options ? question.answer : undefined,
-    acceptSubmission: values => typeof values[0] !== 'string' || Boolean(values[0].trim()),
-    fields: question => [{ id: 'answer-input', label: 'Tvoje odpověď', inputMode: question.year ? 'numeric' : undefined }],
-    compareResults,
-    validRecord: row => Object.hasOwn(MODES, row.mode) && Number.isFinite(row.total) && row.total >= 0 &&
-        Number.isFinite(row.duration) && row.duration >= 0 && Number.isInteger(row.grade) && row.grade >= 1 && row.grade <= 5,
-    renderLearning({ $, node, paragraphs, hint, heading }, lesson) {
-        const chunks = node('div');
-        chunks.id = 'chunks';
-        lesson.chunks.forEach((chunk, index) => {
-            const article = node('article', undefined, 'card');
-            article.id = `learning-chunk-${index}`;
-            article.dataset.learningCard = 'true';
-            article.tabIndex = -1;
-            article.append(heading(chunk.heading, chunk.icon, '🏰'),
-                hint(chunk.sentences.join(' '), chunk.explanation, 'p', {
-                    prompt: `chunks.${index}.sentences`, explanation: `chunks.${index}.explanation`
-                }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`));
-            chunks.append(article);
-        });
-        $('learning-content').append(chunks);
-    },
-    feedback({ node }, container, { question, values, score }) {
-        const correct = question.type === 'text' ? question.acceptedAnswers[0] : question.options[question.answer];
-        const display = question.type === 'text' ? values[0] : question.options[values[0]];
-        const correction = score.fraction === 1 ? '' : ` Správná odpověď: ${correct}.`;
-        const response = score.fraction === 1 ? '' : ` Tvoje odpověď: ${display}.${correction}`;
-        const message = score.fraction === 1 ? '' :
-            score.fraction > 0 || !score.assessment.valid ? `${score.assessment.message} ` : '';
-        container.append(node('p', `${message}${response} ${question.explanation} Body: ${score.total}${score.bonus ? ` (bonus +${score.bonus})` : ''}.`.trim(),
-            score.fraction > 0 ? 'correct' : 'incorrect'));
-    },
-    result(answers, questions) {
-        const base = answers.reduce((sum, answer) => sum + answer.score.base, 0);
-        const bonus = answers.reduce((sum, answer) => sum + answer.score.bonus, 0);
-        const maximum = historySubject.maximum(questions);
-        const mark = grade(base, maximum);
-        return { total: base + bonus, maximum, grade: mark,
-            text: `Body: ${base + bonus} (základ ${base}/${maximum}, bonus ${bonus}). Známka: ${mark}` };
+function editDistance(left, right) {
+    const a = [...left], b = [...right];
+    const distance = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+    for (let index = 0; index <= a.length; index++) distance[index][0] = index;
+    for (let index = 0; index <= b.length; index++) distance[0][index] = index;
+    for (let row = 1; row <= a.length; row++) {
+        for (let column = 1; column <= b.length; column++) {
+            distance[row][column] = Math.min(
+                distance[row - 1][column] + 1,
+                distance[row][column - 1] + 1,
+                distance[row - 1][column - 1] + (a[row - 1] === b[column - 1] ? 0 : 1)
+            );
+            if (row > 1 && column > 1 && a[row - 1] === b[column - 2] && a[row - 2] === b[column - 1]) {
+                distance[row][column] = Math.min(distance[row][column], distance[row - 2][column - 2] + 1);
+            }
+        }
     }
-};
-
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { normalizeAnswer, shuffle, selectQuestions, scoreAnswer, grade, compareResults };
+    return distance[a.length][b.length];
 }
+
+function answerTokens(value) {
+    return value.match(/[\p{L}]+(?:['’][\p{L}]+)*|[^\p{L}]+/gu) || [];
+}
+
+function terminalPunctuation(value) {
+    const mark = value.match(/[.!?]$/)?.[0] || '';
+    return { body: mark ? value.slice(0, -1) : value, mark };
+}
+
+const normalizeWhitespace = value => value.normalize('NFC').trim().replace(/\s+/g, ' ');
+
+function apostrophePositions(word) {
+    const positions = [];
+    let letters = 0;
+    for (const character of word) {
+        if (/[’']/u.test(character)) positions.push(letters);
+        else letters++;
+    }
+    return positions;
+}
+
+function answerDifferences(raw, expected, exercise, vocabulary) {
+    const actualText = normalizeWhitespace(raw);
+    const expectedText = normalizeWhitespace(expected);
+    const actual = terminalPunctuation(actualText);
+    const target = terminalPunctuation(expectedText);
+    const punctuationMistakes = target.mark === '?' || target.mark === '!'
+        ? Number(actual.mark !== target.mark)
+        : Number(actual.mark === '?' || actual.mark === '!');
+    const actualTokens = answerTokens(actual.body);
+    const expectedTokens = answerTokens(target.body);
+    if (actualTokens.length !== expectedTokens.length) return null;
+
+    let capitalizationMistakes = 0;
+    let apostropheMistakes = 0;
+    let typoOperations = 0;
+    const typo = exercise.assessment.partial?.match;
+    const excluded = new Set((typo?.excludedWords || []).map(normalizeLanguage));
+
+    for (let index = 0; index < actualTokens.length; index++) {
+        const answerToken = actualTokens[index];
+        const expectedToken = expectedTokens[index];
+        const isWord = /^\p{L}/u.test(answerToken) && /^\p{L}/u.test(expectedToken);
+        if (!isWord) {
+            if (answerToken.replace(/[’']/gu, "'") !== expectedToken.replace(/[’']/gu, "'")) return null;
+            continue;
+        }
+
+        const answerLetters = answerToken.replace(/[’']/gu, '').toLocaleLowerCase('cs');
+        const expectedLetters = expectedToken.replace(/[’']/gu, '').toLocaleLowerCase('cs');
+        const answerPositions = apostrophePositions(answerToken);
+        const expectedPositions = apostrophePositions(expectedToken);
+        if (answerPositions.some(position => !expectedPositions.includes(position))) return null;
+        apostropheMistakes += expectedPositions.filter(position => !answerPositions.includes(position)).length;
+
+        const answerCasedLetters = [...answerToken.replace(/[’']/gu, '')];
+        const expectedCasedLetters = [...expectedToken.replace(/[’']/gu, '')];
+        for (let letter = 0; letter < Math.min(answerCasedLetters.length, expectedCasedLetters.length); letter++) {
+            if (answerCasedLetters[letter] !== expectedCasedLetters[letter] &&
+                answerCasedLetters[letter].toLocaleLowerCase('cs') === expectedCasedLetters[letter].toLocaleLowerCase('cs')) {
+                capitalizationMistakes++;
+            }
+        }
+
+        const edits = editDistance(answerLetters, expectedLetters);
+        if (edits) {
+            if (typo?.type !== 'typo' || exercise.skill !== 'meaning' || exercise.type === 'wordOrder') return null;
+            if (!(vocabulary instanceof Set)) throw new Error('Typo assessment requires the lesson vocabulary');
+            if (vocabulary.has(answerLetters) || excluded.has(answerLetters)) return null;
+            typoOperations += edits;
+        }
+    }
+
+    const letterCount = (expectedText.match(/\p{L}/gu) || []).length;
+    const typoMistakes = letterCount >= 10 ? Math.max(0, typoOperations - 1) : typoOperations;
+    const mistakes = [
+        ...(capitalizationMistakes ? [{ count: 1, label: 'velká a malá písmena' }] : []),
+        ...(apostropheMistakes ? [{ count: apostropheMistakes, label: 'chybějící apostrofy' }] : []),
+        ...(punctuationMistakes ? [{ count: punctuationMistakes, label: 'koncové znaménko' }] : []),
+        ...(typoMistakes ? [{ count: typoMistakes, label: 'překlepy' }] : [])
+    ];
+    return { mistakes, count: mistakes.reduce((sum, mistake) => sum + mistake.count, 0) };
+}
+
+function evaluateEnglishAnswer(exercise, raw, vocabulary) {
+    const parsed = parseInput(exercise.assessment, raw);
+    if (parsed.error) return { fraction: 0, correct: false, valid: false, status: 'invalid', message: parsed.error };
+
+    const candidates = exercise.acceptedAnswers.map(answer =>
+        answerDifferences(parsed.text, answer, exercise, vocabulary)).filter(Boolean);
+    if (!candidates.length) {
+        return {
+            fraction: 0, correct: false, valid: true, status: 'incorrect',
+            message: 'Tentokrát to nevyšlo. Porovnej svůj postup s řešením.'
+        };
+    }
+    const result = candidates.reduce((best, candidate) => candidate.count < best.count ? candidate : best);
+    const fraction = result.count === 0 ? 1 : result.count === 1 ? 0.67 : result.count === 2 ? 0.33 : 0;
+    const details = result.mistakes.map(mistake =>
+        `${mistake.label}${mistake.count > 1 ? ` (${mistake.count})` : ''}`).join(', ');
+    const message = result.count === 0 ? 'Správně.' : result.count >= 3
+        ? `Tentokrát ${result.count} drobné chyby (${details}). Body nezískáváš.`
+        : `Částečně správně: ${details}. Získáváš ${Math.round(fraction * 100)} % bodů.`;
+    return {
+        fraction, correct: fraction === 1, valid: true,
+        status: fraction === 1 ? 'correct' : fraction > 0 ? 'partial' : 'incorrect',
+        message, mistakes: result.mistakes
+    };
+}
+
+function scoreExercise(exercise, answers, vocabulary) {
+    const raw = exercise.options ? String(answers[0]) : answers[0];
+    const validChoice = !exercise.options || (Number.isInteger(answers[0]) && answers[0] >= 0 && answers[0] < exercise.options.length);
+    const assessment = !validChoice ? { fraction: 0, correct: false, valid: false, message: 'Vyber jednu z nabízených odpovědí.' } :
+        exercise.options ? evaluate(exercise.assessment, raw, { knownWords: vocabulary }) :
+            evaluateEnglishAnswer(exercise, raw, vocabulary);
+    const base = Math.round((POINTS[exercise.difficulty] * assessment.fraction + Number.EPSILON) * 10) / 10;
+    return { fraction: assessment.fraction, base, bonus: 0, total: base, assessment };
+}
+
+const maximumPoints = exercises => exercises.reduce((sum, exercise) => sum + POINTS[exercise.difficulty], 0);
+const formatPoints = value => String(value).replace('.', ',');
+
+function originalNotes(lesson) {
+    const notes = lesson.originalNotes || [];
+    const variants = notes.filter(note => note.kind === 'spellingVariant').length;
+    return notes.filter(note => note.kind !== 'spellingVariant' || variants >= 3).map(note => ({
+        ...note,
+        title: note.kind === 'spelling' ? 'Pravopisná chyba' : 'Pravopisná varianta (UK/US)'
+    }));
+}
+
+function contentSize(lesson) {
+    const passages = [
+        ...lesson.original.filter(section => section.language === 'en-GB').map(section => section.text),
+        ...lesson.chunks.flatMap(chunk => chunk.sentences),
+        ...lesson.glossary.map(entry => entry.term),
+        ...lesson.exercises.flatMap(exercise => [
+            ...(exercise.text && exercise.direction !== 'cs-en' ? [exercise.text] : []),
+            ...(exercise.audio ? [exercise.audio.text] : []),
+            ...(exercise.words || []),
+            ...(exercise.type === 'choice' ? exercise.options : [])
+        ])
+    ];
+    return {
+        englishWords: passages.reduce((sum, text) => sum + (text.match(/\p{L}+(?:['’]\p{L}+)*/gu) || []).length, 0),
+        englishSentences: passages.reduce((sum, text) => sum + (text.match(/[.!?]+(?=\s|$)/g) || []).length, 0)
+    };
+}
+
+function subjectForLesson(lesson) {
+    const vocabulary = knownWords(lesson);
+    const notes = originalNotes(lesson);
+    return {
+        storagePrefix: 'english-tutor:v5',
+        speedBonus: false,
+        listening: true,
+        icon: '📚',
+        originalCorrections: notes,
+        renderOriginalIntroduction({ $, node }, source) {
+            if (!source.original.some(section => section.panelDescription)) return;
+            const introduction = node('div', undefined, 'comic-context');
+            introduction.lang = 'cs-CZ';
+            introduction.append(node('h2', 'Jak číst přepis'), node('p', [
+                source.comicIntroduction,
+                'Menší český text popisuje obrázky. Text z komiksu je přepsaný beze změn.',
+                source.comicGuidance || 'Čti obrázky postupně. Anglický text každého obrázku si můžeš také poslechnout.'
+            ].filter(Boolean).join(' '), 'comic-description-note'));
+            $('original-content').append(introduction);
+        },
+        renderOriginalControls({ speech }, article, section) {
+            if (section.language === 'en-GB' && section.text.trim()) {
+                article.append(speech.controls({ text: section.text, language: section.language }));
+            }
+        },
+        renderOriginalNotes({ node }, article, section, index) {
+            notes.filter(note => note.section === index).forEach(note => {
+                const block = node('aside', undefined,
+                    `original-note callout callout-${note.kind === 'spelling' ? 'warning' : 'note'}`);
+                block.append(node('strong', `${note.title}: `, 'callout-label'));
+                const quote = node('q', note.quote);
+                quote.lang = section.language;
+                block.append(quote, node('p', note.explanation));
+                article.append(block);
+            });
+        },
+        rules: [
+            'Lehká úloha: 10 bodů. Střední: 20 bodů. Těžká: 30 bodů.',
+            'Nespěchej. Poslech můžeš opakovat bez omezení a bez ztráty bodů. Nepoužíváme mikrofon.',
+            'Závěrečná tečka nevadí. Velká písmena a apostrofy hlídej; u otázek a zvolání nezapomeň na ? nebo !.',
+            'Za jednu drobnou chybu získáš 67 % bodů, za dvě 33 % a za tři nebo více 0 bodů. Chyby ve velkých písmenech v celé odpovědi počítáme jako jednu; každý chybějící apostrof a povinné ? nebo ! jako další.',
+            'V úlohách na význam: u odpovědí kratších než 10 písmen se jeden překlep počítá jako drobná chyba. U odpovědí s 10 a více písmeny první překlep nevadí, další se počítají.',
+            'Známka: 1 od 80 %, 2 od 60 %, 3 od 40 %, 4 od 20 %, jinak 5. Rychlost ani opakování poslechu nemění body nebo pořadí.'
+        ],
+        answerHelp: 'Piš podle zadání anglicky nebo česky. U překladu může být více správných variant. U řazení použij všechna nabízená slova. Po odeslání už odpověď nezměníš.',
+        select: (source, mode) => selectExercises(source.exercises, mode),
+        maximum: maximumPoints,
+        score: (exercise, answers) => scoreExercise(exercise, answers, vocabulary),
+        acceptSubmission: values => typeof values[0] === 'number' || Boolean(values[0]?.trim()),
+        optionLanguage: exercise => exercise.type === 'trueFalse' ? 'cs-CZ' : 'en-GB',
+        fields: exercise => [{ id: 'answer-input', label: exercise.answerLanguage === 'cs-CZ' ? 'Tvoje odpověď česky' : 'Tvoje odpověď anglicky', language: exercise.answerLanguage }],
+        compareResults: (a, b) => b.total - a.total,
+        validRecord: row => Object.hasOwn(MODES, row.mode) &&
+            row.maximum === MODES[row.mode].reduce((sum, count, index) => sum + count * [10, 20, 30][index], 0) &&
+            Number.isFinite(row.total) && row.total >= 0 && row.total <= row.maximum &&
+            Math.abs(row.total * 10 - Math.round(row.total * 10)) < 1e-8 && row.grade === grade(row.total, row.maximum),
+        renderLearning({ $, node, paragraph, heading, hint, paragraphs, speech }, source) {
+            source.chunks.forEach((chunk, index) => {
+                const article = node('article', undefined, 'card');
+                article.id = `learning-chunk-${index}`;
+                article.dataset.learningCard = 'true';
+                article.tabIndex = -1;
+                const english = paragraph(chunk.sentences.join(' '), 'p', { target: `chunks.${index}.sentences` });
+                english.lang = 'en-GB';
+                article.append(heading(chunk.heading, chunk.icon, '📚'), english,
+                    hint('Jak tomu rozumět?', chunk.explanation, 'p', { explanation: `chunks.${index}.explanation` }),
+                    ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`));
+                if (chunk.audio) article.append(speech.controls(chunk.audio));
+                $('learning-content').append(article);
+            });
+        },
+        renderQuestion({ $, node, speech }, exercise) {
+            const material = $('question-material');
+            if (exercise.text) {
+                const text = node('p', exercise.text);
+                text.lang = exercise.direction === 'cs-en' ? 'cs-CZ' : 'en-GB';
+                material.append(text);
+            }
+            if (exercise.words) {
+                const bank = node('p', 'Slova: ');
+                const words = node('span', exercise.words.join(' / '));
+                words.lang = 'en-GB';
+                bank.append(words);
+                material.append(bank);
+            }
+            if (exercise.audio) material.append(speech.controls(exercise.audio));
+            material.hidden = !material.children.length;
+        },
+        feedback({ node }, container, { question, values, score }) {
+            const correct = question.options ? question.options[question.answer] : question.acceptedAnswers[0];
+            const actual = question.options ? question.options[values[0]] : values[0];
+            const points = formatPoints(score.total);
+            container.append(node('p', score.assessment.message),
+                node('p', `Tvoje odpověď: ${actual || '(bez odpovědi)'}`),
+                ...(score.fraction === 1 ? [] : [node('p', `Správná odpověď: ${correct}`)]),
+                node('p', question.explanation), node('p', `Body: ${points}.`));
+            if (question.audio) {
+                const transcript = node('p', `Text poslechu: ${question.audio.text}`);
+                transcript.lang = question.audio.language;
+                container.append(transcript);
+            }
+        },
+        result(answers, questions) {
+            const total = Math.round((answers.reduce((sum, answer) => sum + answer.score.total, 0) + Number.EPSILON) * 10) / 10;
+            const maximum = maximumPoints(questions);
+            const mark = grade(total, maximum);
+            return { total, maximum, grade: mark, text: `Body: ${formatPoints(total)}/${maximum}. Známka: ${mark}` };
+        }
+    };
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { selectExercises, scoreExercise, maximumPoints, subjectForLesson, contentSize, originalNotes };
 if (typeof document !== 'undefined') {
-    initializeTutor(JSON.parse(document.getElementById('lesson-data').textContent), historySubject);
+    const englishLesson = JSON.parse(document.getElementById('lesson-data').textContent);
+    initializeTutor(englishLesson, subjectForLesson(englishLesson));
 }
 </script>
 </body>

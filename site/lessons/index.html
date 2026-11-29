@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Výukové lekce a kvízy z dějepisu, matematiky a angličtiny.">
+    <title>Katalog lekcí</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f1f5f9;
+        --paper: #fff;
+        --text: #172033;
+        --muted: #475569;
+        --link: #174cb5;
+        --border: #cbd5e1;
+        --history: #80551d;
+        --maths: #086e79;
+        --english: #a34400;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101827;
+          --paper: #1c293c;
+          --text: #f1f5f9;
+          --muted: #cbd5e1;
+          --link: #9fc1ff;
+          --border: #52657e;
+          --history: #e2c28f;
+          --maths: #8bd5df;
+          --english: #ffb675;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scrollbar-color: var(--border) var(--bg); }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.65 system-ui, sans-serif; }
+      ::selection { background: var(--link); color: var(--paper); }
+      a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid var(--link); outline-offset: 5px; border-radius: 2px; }
+      .skip { position: absolute; left: 1rem; top: -5rem; padding: .75rem; background: var(--paper); }
+      .skip:focus { top: 1rem; }
+      main { max-width: 72rem; margin: 0 auto; padding: 3rem 2rem 2rem; }
+      header { padding-bottom: 2rem; }
+      h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; text-wrap: balance; }
+      header p { max-width: 65ch; color: var(--muted); margin: 0 0 1rem; }
+      nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+      nav a { display: inline-flex; align-items: center; min-height: 44px; }
+      section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem 2rem; padding: 2rem 0; border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
+      h2 { margin: .3rem 0 0; font-size: 1.5rem; line-height: 1.35; color: var(--accent); }
+      #history { --accent: var(--history); }
+      #maths { --accent: var(--maths); }
+      #english { --accent: var(--english); }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li + li { margin-top: 1rem; }
+      li > a { display: inline-block; min-height: 44px; padding: .3rem 0; font-size: 1.15rem; font-weight: 650; }
+      li p { max-width: 65ch; margin: 0; color: var(--muted); }
+      .archive { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+      h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+      .archive > p { margin: 0 0 .75rem; color: var(--muted); }
+      .archive li > a { font-size: 1rem; font-weight: 500; }
+      footer { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+      footer a { display: inline-flex; align-items: center; min-height: 44px; }
+      @media (max-width: 650px) {
+        main { padding: 2rem 1.25rem 1.25rem; }
+        section { grid-template-columns: 1fr; padding: 1.5rem 0; }
+        h2 { margin: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#subjects">Přejít na předměty</a>
+    <main>
+      <header>
+        <h1>Katalog lekcí</h1>
+        <p>Vyber si předmět a téma. V lekci najdeš učební text, výklad a kvíz pro procvičování.</p>
+        <nav aria-label="Předměty">
+          <a href="#history">Dějepis</a>
+          <a href="#maths">Matematika</a>
+          <a href="#english">Angličtina</a>
+        </nav>
+      </header>
+      <div id="subjects">
+        <section id="history" aria-labelledby="history-title">
+          <h2 id="history-title">Dějepis</h2>
+          <div>
+            <ul>
+              <li>
+                <a href="/history/ceske-dejiny-od-praveku-k-habsburkum.html">České dějiny: od pravěku k Habsburkům</a>
+                <p>Dělení dějin, první obyvatelé, Přemyslovci a středověký český stát.</p>
+              </li>
+              <li>
+                <a href="/history/david-a-golias.html">David a Goliáš</a>
+                <p>Biblický příběh, jeho souvislosti a poselství.</p>
+              </li>
+              <li>
+                <a href="/history/defenestrace.html">Od defenestrace k Bílé hoře</a>
+                <p>Stavovské povstání a události, které vedly k bitvě na Bílé hoře.</p>
+              </li>
+              <li>
+                <a href="/history/osvicenstvi-a-vynalezy.html">Osvícenství a vynálezy</a>
+                <p>Marie Terezie, Josef II., reformy a vynálezci. S časovou osou.</p>
+              </li>
+              <li>
+                <a href="/history/velka-valka-a-masaryk.html">Velká válka a cesta k Československu</a>
+                <p>První světová válka, legie a Masaryk. S ilustracemi a 52 otázkami.</p>
+              </li>
+            </ul>
+            <div class="archive">
+              <h3>Archiv starších verzí</h3>
+              <p>Starší podoby lekcí zůstávají dostupné; pro běžné učení použij odkazy výše.</p>
+              <ul>
+                <li>
+                  <a href="/history/archive/osvicenstvi-a-vynalezy.html">Osvícenství a vynálezy — archiv</a>
+                  <p>Předchozí verze bez časové osy, se stejným původním textem a 30 otázkami.</p>
+                </li>
+                <li>
+                  <a href="/history/archive/velka-valka-a-masaryk.html">Velká válka a cesta k Československu — archiv</a>
+                  <p>Předchozí verze bez ilustrací, s 50 otázkami.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="maths" aria-labelledby="maths-title">
+          <h2 id="maths-title">Matematika</h2>
+          <ul>
+            <li>
+              <a href="/maths/zlomky.html">Zlomky</a>
+              <p>Porovnávání, sčítání, odčítání a výpočet části z celku.</p>
+            </li>
+            <li>
+              <a href="/maths/rovnice-patrani-po-nezname.html">Rovnice: pátrání po neznámé</a>
+              <p>Hledání neznámé a řešení rovnic krok za krokem.</p>
+            </li>
+          </ul>
+        </section>
+        <section id="english" aria-labelledby="english-title">
+          <h2 id="english-title">Angličtina</h2>
+          <ul>
+            <li>
+              <a href="/english/birthdays-months-and-possessives.html">Narozeniny, měsíce a přivlastňování</a>
+              <p>Birthday, months and possessives: slovíčka a anglická gramatika.</p>
+            </li>
+            <li>
+              <a href="/english/birthday-possessives-practice.html">Narozeniny, přivlastňování a Skotsko</a>
+              <p>Další procvičování narozenin a přivlastňování v angličtině.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <footer>
+        <a href="/">Úvodní stránka</a>
+        <a href="/i/index.html">Technický seznam souborů</a>
+      </footer>
+    </main>
+  </body>
+</html>

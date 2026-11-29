@@ -50,7 +50,8 @@ def main():
     required_files = {
         path.relative_to(SITE)
         for path in SITE.rglob("*")
-        if path.is_file() and path != INDEX and not is_lesson_image(path)
+        if path.is_file() and path not in (INDEX, SITE / "staticwebapp.config.json")
+        and not is_lesson_image(path)
     }
     if args.fix:
         INDEX.write_text(index_html(required_files), encoding="utf-8")

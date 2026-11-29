@@ -1,0 +1,27 @@
+{
+  "routes": [
+    { "route": "/test/david-a-golias.html", "redirect": "/history/david-a-golias.html", "statusCode": 301 },
+    { "route": "/test/gemini-code-1790835815439.html", "redirect": "/history/ceske-dejiny-od-praveku-k-habsburkum.html", "statusCode": 301 },
+    { "route": "/test/osvicenstvi-a-vynalezy.html", "redirect": "/history/archive/osvicenstvi-a-vynalezy.html", "statusCode": 301 },
+    { "route": "/test/osvicenstvi-a-vynalezy-v2.html", "redirect": "/history/osvicenstvi-a-vynalezy.html", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk.html", "redirect": "/history/velka-valka-a-masaryk.html", "statusCode": 301 },
+    { "route": "/test/velka-valka-a-masaryk.html", "redirect": "/history/archive/velka-valka-a-masaryk.html", "statusCode": 301 },
+    { "route": "/test/zlomky.html", "redirect": "/maths/zlomky.html", "statusCode": 301 },
+    { "route": "/test/rovnice-patrani-po-nezname.html", "redirect": "/maths/rovnice-patrani-po-nezname.html", "statusCode": 301 },
+    { "route": "/test/birthdays-months-and-possessives.html", "redirect": "/english/birthdays-months-and-possessives.html", "statusCode": 301 },
+    { "route": "/test/birthday-possessives-practice.html", "redirect": "/english/birthday-possessives-practice.html", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/topic.webp", "redirect": "/history/velka-valka-a-masaryk-img/topic.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/sarajevo.webp", "redirect": "/history/velka-valka-a-masaryk-img/sarajevo.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/frantisek-josef.webp", "redirect": "/history/velka-valka-a-masaryk-img/frantisek-josef.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/vidovdan.webp", "redirect": "/history/velka-valka-a-masaryk-img/vidovdan.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/fronty-1916.webp", "redirect": "/history/velka-valka-a-masaryk-img/fronty-1916.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/zakop.webp", "redirect": "/history/velka-valka-a-masaryk-img/zakop.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/tank.webp", "redirect": "/history/velka-valka-a-masaryk-img/tank.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/legionarsky-vlak.webp", "redirect": "/history/velka-valka-a-masaryk-img/legionarsky-vlak.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/masaryk.webp", "redirect": "/history/velka-valka-a-masaryk-img/masaryk.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/masarykuv-stul.webp", "redirect": "/history/velka-valka-a-masaryk-img/masarykuv-stul.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/praha.webp", "redirect": "/history/velka-valka-a-masaryk-img/praha.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/holub.webp", "redirect": "/history/velka-valka-a-masaryk-img/holub.webp", "statusCode": 301 },
+    { "route": "/velka-valka-a-masaryk-img/manifest.json", "redirect": "/history/velka-valka-a-masaryk-img/manifest.json", "statusCode": 301 }
+  ]
+}
