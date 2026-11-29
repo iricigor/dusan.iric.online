@@ -143,7 +143,9 @@ sit in two browser-style tab groups: **Učení** (Text, Studuj) uses the subject
 accent and **Test** (Kvíz, Tisk) uses violet. Each group starts with a colored
 label. Only the active tab's group is open: a tinted folder sheet holding its label and tabs.
 The other group collapses to a solid folder tab with its
-label and a `›` chevron. Clicking a collapsed label opens that group at its
+label and a `›` chevron. Switching groups morphs the two groups in the same
+View Transition as the panel (200ms, snapshot-based) while the new tabs fade and
+slide in; reduced motion makes it instant. Clicking a collapsed label opens that group at its
 first tab (Text or Kvíz) and focuses it; the open group's label does nothing.
 The active tab is a raised card-colored tab; tabs share a 9rem desktop width and
 shrink equally on screens up to 550px, where tab icons are hidden at 400px and

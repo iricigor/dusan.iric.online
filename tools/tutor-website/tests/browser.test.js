@@ -101,6 +101,13 @@ test('many learning segments shrink to fit before scrolling at their minimum wid
         await delay(20);
     }
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    assert.equal(await evaluate(`(() => {
+        document.getElementById('group-test').click();
+        const instant = !document.getElementById('tabs-test').hidden &&
+            document.getElementById('tabs-test').getAnimations().length === 0;
+        document.getElementById('group-learn').click();
+        return instant;
+    })()`), true, 'reduced motion opens tab groups instantly without animation');
     await evaluate('window.switchTutorTab("learning")');
     for (const width of [1600, 1000, 768, 320]) {
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });

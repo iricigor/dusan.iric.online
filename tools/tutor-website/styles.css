@@ -374,6 +374,14 @@ a { color: var(--primary); }
 ::view-transition-group(lesson-panel) { animation-duration: .3s; animation-timing-function: ease-out; }
 ::view-transition-old(lesson-panel) { animation: tab-leave .18s ease-out both; }
 ::view-transition-new(lesson-panel) { animation: tab-enter .3s ease-out both; }
+/* Tab groups morph between open sheet and closed folder tab; snapshots keep their aspect so text never stretches. */
+.tab-group[data-group="learn"] { view-transition-name: tab-group-learn; }
+.tab-group[data-group="test"] { view-transition-name: tab-group-test; }
+::view-transition-group(tab-group-learn), ::view-transition-group(tab-group-test) { animation-duration: .2s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); overflow: clip; }
+::view-transition-old(tab-group-learn), ::view-transition-old(tab-group-test),
+::view-transition-new(tab-group-learn), ::view-transition-new(tab-group-test) { width: auto; height: 100%; object-fit: none; object-position: left bottom; animation-duration: .2s; }
+@keyframes tabs-in { from { opacity: 0; transform: translateX(-6px); } }
+.tab-group-tabs:not([hidden]) { animation: tabs-in .2s cubic-bezier(.2, .8, .2, 1); }
 .success { animation: pop .3s ease; }
 .failure { animation: shake .3s ease; }
 .question-enter, #answers > *, .encouragement, .try-again, #results:not([hidden]), #definition:popover-open { animation: reveal .25s ease-out; }
