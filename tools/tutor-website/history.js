@@ -3,7 +3,7 @@
 const { MODES, POINTS, shuffle, grade } = typeof module !== 'undefined' && module.exports
     ? require('./runtime.js') : tutorQuiz;
 
-const { evaluate, normalizeAnswer, legacyHistoryPolicy } = typeof module !== 'undefined' && module.exports
+const { evaluate, evaluateSelection, normalizeAnswer, legacyHistoryPolicy } = typeof module !== 'undefined' && module.exports
     ? require('./assessment.js') : tutorAssessment;
 
 function selectQuestions(questions, mode, random = Math.random) {
@@ -26,10 +26,12 @@ function selectQuestions(questions, mode, random = Math.random) {
     return selected;
 }
 
+// Multiple-selection questions take the whole selected index array; others take one value.
 function scoreAnswer(question, answer, elapsedMs) {
-    const result = evaluate(question.assessment || legacyHistoryPolicy(question), typeof answer === 'number' ? String(answer) : answer);
+    const result = question.type === 'multiChoice' ? evaluateSelection(question, answer) :
+        evaluate(question.assessment || legacyHistoryPolicy(question), typeof answer === 'number' ? String(answer) : answer);
     const { fraction } = result;
-    const base = POINTS[question.difficulty] * fraction;
+    const base = Math.round(POINTS[question.difficulty] * fraction);
     const bonus = fraction === 1 && elapsedMs >= 0 && elapsedMs < 15000 ? base : 0;
     return { fraction, base, bonus, total: base + bonus, assessment: result };
 }
@@ -49,7 +51,7 @@ const historySubject = {
     ],
     select: (lesson, mode) => selectQuestions(lesson.questions, mode),
     maximum: questions => questions.reduce((sum, question) => sum + POINTS[question.difficulty], 0),
-    score: (question, values, elapsed) => scoreAnswer(question, values[0], elapsed),
+    score: (question, values, elapsed) => scoreAnswer(question, question.type === 'multiChoice' ? values : values[0], elapsed),
     correctOption: question => question.options ? question.answer : undefined,
     acceptSubmission: values => typeof values[0] !== 'string' || Boolean(values[0].trim()),
     fields: question => [{ id: 'answer-input', label: 'Tvoje odpověď', inputMode: question.year ? 'numeric' : undefined }],
@@ -86,9 +88,12 @@ const historySubject = {
         $('learning-content').append(chunks);
     },
     feedback({ node }, container, { question, values, score }) {
-        const correct = question.type === 'text' ? question.acceptedAnswers[0] : question.options[question.answer];
-        const display = question.type === 'text' ? values[0] : question.options[values[0]];
-        const correction = score.fraction === 1 ? '' : ` Správná odpověď: ${correct}.`;
+        const labels = indices => [...indices].sort((a, b) => a - b).map(index => question.options[index]).join('; ');
+        const multiple = question.type === 'multiChoice';
+        const correct = question.type === 'text' ? question.acceptedAnswers[0] :
+            multiple ? labels(question.correctAnswers) : question.options[question.answer];
+        const display = question.type === 'text' ? values[0] : multiple ? labels(values) : question.options[values[0]];
+        const correction = score.fraction === 1 ? '' : ` ${multiple ? 'Správné odpovědi' : 'Správná odpověď'}: ${correct}.`;
         const response = score.fraction === 1 ? '' : ` Tvoje odpověď: ${display}.${correction}`;
         const message = score.fraction === 1 ? '' :
             score.fraction > 0 || !score.assessment.valid ? `${score.assessment.message} ` : '';

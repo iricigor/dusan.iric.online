@@ -22,7 +22,11 @@ class Element {
         this.attributes = {};
         this.classList = {
             contains: name => (this.className || '').split(' ').includes(name),
-            add: name => { this.className = `${this.className || ''} ${name}`; }
+            add: name => { this.className = `${this.className || ''} ${name}`; },
+            toggle: (name, force) => {
+                const names = (this.className || '').split(' ').filter(item => item && item !== name);
+                this.className = (force ? [...names, name] : names).join(' ');
+            }
         };
         this.style.setProperty = (name, value) => { this.style[name] = value; };
     }

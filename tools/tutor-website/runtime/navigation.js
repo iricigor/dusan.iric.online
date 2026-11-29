@@ -1,7 +1,7 @@
 'use strict';
 
 function initializeTutorNavigation(context, quiz) {
-    const { $, closeGlossary, closeSettings, highlighting, learning, finishLearningAnimations } = context;
+    const { $, closeGlossary, closeSettings, highlighting, learning, finishLearningAnimations, stickyHeader } = context;
     const { pauseAnswerClock, resumeAnswerClock, abandonQuiz } = quiz;
     const tabs = [...document.querySelectorAll('[data-tab]')];
     const groups = [...document.querySelectorAll('.tab-group')].map(group => ({
@@ -57,6 +57,7 @@ function initializeTutorNavigation(context, quiz) {
                 $(other.dataset.tab).hidden = !active;
             });
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            stickyHeader.sync();
             learning.setTab(tab.dataset.tab);
             resumeAnswerClock();
             if (focus) tab.focus({ preventScroll: true });

@@ -3,6 +3,9 @@
 function initializeTutorQuiz(lesson, subject, context) {
     const { $, node, button, points, focusContent, closeSettings } = context;
     subject.rules.forEach(rule => $('scoring').append(node('li', rule)));
+    if ((lesson.questions || lesson.exercises || []).some(task => task.type === 'multiChoice')) {
+        $('scoring').append(node('li', 'Otázka s více správnými odpověďmi: zaškrtni všechny správné a stiskni Odpovědět. Body dostaneš za správně označené odpovědi; každá špatně označená jednu správnou odečte. Méně než nula bodů nedostaneš.'));
+    }
     if (subject.modeCounts) document.querySelectorAll('[data-mode]').forEach(control => {
         const count = subject.modeCounts[control.dataset.mode];
         control.querySelector('.mode-count').textContent = `${count} ${count < 5 ? 'úlohy' : 'úloh'}`;
@@ -122,8 +125,9 @@ function initializeTutorQuiz(lesson, subject, context) {
     }
     function submit(values) {
         if (!quiz || quiz.locked || quiz.finished || $('quiz-leave-dialog').open) return;
-        if (!subject.acceptSubmission(values)) {
-            $('feedback').textContent = 'Nejdřív napiš odpověď.';
+        const multiple = quiz.questions[quiz.index].type === 'multiChoice';
+        if (multiple ? !values.length : !subject.acceptSubmission(values)) {
+            $('feedback').textContent = multiple ? 'Vyber alespoň jednu odpověď.' : 'Nejdřív napiš odpověď.';
             $('feedback').hidden = false;
             return;
         }
@@ -138,19 +142,21 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('score').textContent = `Skóre: ${points(quiz.answers.reduce((sum, item) => sum + item.score.total, 0))} b`;
         $('quiz-progress').value = quiz.answers.length;
         $('answers').querySelectorAll('input, button').forEach(control => { control.disabled = true; });
-        if (question.options && subject.correctOption) {
+        const mark = (control, selected, isCorrect) => {
+            if (!selected && !isCorrect) return;
+            const state = isCorrect ? 'correct' : 'incorrect';
+            const label = isCorrect ? (selected ? 'Správně' : 'Správná odpověď') : 'Tvoje odpověď';
+            control.className = `${control.className || ''} answer-${state}${selected ? ' answer-selected' : ''}`.trim();
+            control.dataset.answerState = state;
+            control.append(node('span', `${isCorrect ? '✓' : '×'} ${label}`, 'answer-state-label'));
+        };
+        if (question.type === 'multiChoice') {
+            $('answers').querySelectorAll('.answer-choice').forEach((control, index) =>
+                mark(control, values.includes(index), question.correctAnswers.includes(index)));
+        } else if (question.options && subject.correctOption) {
             const correct = subject.correctOption(question);
-            [...$('answers').querySelectorAll('button')].forEach((control, index) => {
-                const selected = index === values[0];
-                const isCorrect = index === correct;
-                if (!selected && !isCorrect) return;
-                const state = isCorrect ? 'correct' : 'incorrect';
-                const label = isCorrect ? (selected ? 'Správně' : 'Správná odpověď') : 'Tvoje odpověď';
-                control.className = `${control.className || ''} answer-${state}${selected ? ' answer-selected' : ''}`.trim();
-                control.dataset.answerState = state;
-                const mark = node('span', `${isCorrect ? '✓' : '×'} ${label}`, 'answer-state-label');
-                control.append(mark);
-            });
+            [...$('answers').querySelectorAll('button')].forEach((control, index) =>
+                mark(control, index === values[0], index === correct));
         }
         $('feedback').replaceChildren();
         feedbackDetails($('feedback'), answer, quiz.index + 1);
@@ -182,7 +188,26 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('next').hidden = true;
         $('answer-guide').open = false;
         $('answer-guide').hidden = !subject.answerHelp || !!question.options;
-        if (question.options) {
+        if (question.type === 'multiChoice') {
+            const group = node('fieldset', undefined, 'answer-choices');
+            group.append(node('legend', 'Vyber všechny správné odpovědi a potom stiskni Odpovědět.', 'answer-choices-help'));
+            question.options.forEach((option, index) => {
+                const input = node('input');
+                input.type = 'checkbox';
+                input.id = `answer-option-${index}`;
+                input.name = 'answer-option';
+                input.value = String(index);
+                const label = node('label', undefined, 'answer-choice');
+                label.htmlFor = input.id;
+                const text = node('span', option, 'answer-choice-text');
+                if (subject.optionLanguage) text.lang = subject.optionLanguage(question);
+                label.append(input, text);
+                group.append(label);
+            });
+            const send = node('button', 'Odpovědět');
+            send.type = 'submit';
+            $('answers').append(group, send);
+        } else if (question.options) {
             question.options.forEach((option, index) => {
                 const control = button(option, () => submit([index]));
                 if (subject.optionLanguage) control.lang = subject.optionLanguage(question);
@@ -224,7 +249,10 @@ function initializeTutorQuiz(lesson, subject, context) {
     }
     $('answers').addEventListener('submit', event => {
         event.preventDefault();
-        if (quiz && !quiz.questions[quiz.index]?.options) {
+        const question = quiz?.questions[quiz.index];
+        if (question?.type === 'multiChoice') {
+            submit([...$('answers').querySelectorAll('input')].filter(input => input.checked).map(input => Number(input.value)));
+        } else if (quiz && !question?.options) {
             submit([...$('answers').querySelectorAll('input')].map(input => input.value.trim()));
         }
     });

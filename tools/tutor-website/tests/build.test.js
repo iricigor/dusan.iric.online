@@ -45,7 +45,7 @@ test('discovery identifies real subject-version contracts and untimed maths asse
             assert.ok(fs.existsSync(result[key]), result[key]);
         }
         assert.equal(result.timing, subject === 'maths' ? 'none' : 'mandatory-speed-bonus-before-15000ms');
-        assert.equal(result.version, subject === 'maths' ? 4 : 3);
+        assert.equal(result.version, subject === 'maths' ? 4 : 6);
         assert.deepEqual(result.tabs, ['original', 'learning', 'quiz', 'print']);
         assert.deepEqual(result.tabGroups, { learn: ['original', 'learning'], test: ['quiz', 'print'] });
         assert.equal(result.playerNameRequired, true);
@@ -72,6 +72,13 @@ test('capabilities own subject counts and expose runtime mixes without shared mu
                 minimumMediumByType: { choice: 2, number: 2 }, recommendedMediumByType: { choice: 6, number: 6 },
                 learningExamples: { topicOnlyDefault: 6, countPolicy: 'source-coverage-or-user-agreement', quizBankInLearning: false }
             } : {}),
+            ...(progressive ? {} : { multipleSelection: {
+                type: 'multiChoice', answerField: 'correctAnswers', indexBase: 0, options: 4, optional: true, minimumPerLesson: 0,
+                correctByDifficulty: { easy: { min: 4, max: 4 }, medium: { min: 1, max: 3 } }, hard: false,
+                forbiddenFields: ['answer', 'acceptedAnswers', 'assessment', 'year'],
+                scoring: 'max(0, selectedCorrect - selectedIncorrect) / correctCount of the question points, rounded to whole points',
+                emptySelection: 'rejected-without-locking', speedBonus: 'fully-correct-only'
+            } }),
             preferredTaskRange: { min: progressive ? 30 : 50, max: 100 },
             minimumTasksEnforcedByValidator: false
         });

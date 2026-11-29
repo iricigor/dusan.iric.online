@@ -16,7 +16,7 @@ function capabilities(subject) {
     const levels = ['easy', 'medium', 'hard'];
     const modes = subject === 'maths' ? PROGRESSIVE_MODES : MODES;
     return {
-        subject, version: { history: 3, maths: 4, english: 5 }[subject], language: 'cs-CZ', standalone: true,
+        subject, version: { history: 6, maths: 4, english: 6 }[subject], language: 'cs-CZ', standalone: true,
         tabs: ['original', 'learning', 'quiz', 'print'], tabGroups: { learn: ['original', 'learning'], test: ['quiz', 'print'] },
         playerNameRequired: true,
         schemaPath: path.join(__dirname, 'lesson.schema.json'),
@@ -38,9 +38,17 @@ function capabilities(subject) {
             } : {}),
             ...(subject === 'english' ? {
                 topicOnlyEnglishWords: { min: 800, max: 1000, czechExplanationsIncluded: false, enforcedByValidator: false },
-                exerciseTypes: ['trueFalse', 'choice', 'gapFill', 'wordOrder', 'text', 'translation', 'listening'],
+                exerciseTypes: ['trueFalse', 'choice', 'multiChoice', 'gapFill', 'wordOrder', 'text', 'translation', 'listening'],
                 learningLanguage: 'en-GB', explanationLanguage: 'cs-CZ'
             } : {}),
+            ...(subject === 'maths' ? {} : { multipleSelection: {
+                type: 'multiChoice', answerField: 'correctAnswers', indexBase: 0, options: 4, optional: true, minimumPerLesson: 0,
+                correctByDifficulty: { easy: { min: 4, max: 4 }, medium: { min: 1, max: 3 } }, hard: false,
+                forbiddenFields: ['answer', 'acceptedAnswers', 'assessment', ...(subject === 'history' ? ['year'] : ['answerLanguage', 'words', 'direction'])],
+                scoring: 'max(0, selectedCorrect - selectedIncorrect) / correctCount of the question points, rounded to whole points',
+                emptySelection: 'rejected-without-locking',
+                ...(subject === 'history' ? { speedBonus: 'fully-correct-only' } : {})
+            } }),
             preferredTaskRange: { min: subject === 'history' ? 50 : 30, max: 100 },
             minimumTasksEnforcedByValidator: false
         },

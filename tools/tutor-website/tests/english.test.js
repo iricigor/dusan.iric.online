@@ -409,7 +409,9 @@ test('original spelling notes validate source locations, shapes and paragraph bo
 
 test('English discovery, prepared content size, coverage and guarded standalone generation', t => {
     const discovery = capabilities('english');
-    assert.equal(discovery.version, 5);
+    assert.equal(discovery.version, 6);
+    assert.ok(discovery.authoringRequirements.exerciseTypes.includes('multiChoice'));
+    assert.equal(discovery.authoringRequirements.multipleSelection.speedBonus, undefined);
     assert.equal(discovery.timing, 'none');
     assert.equal(discovery.listening.microphone, false);
     assert.equal(discovery.listening.playback, 'single-play-pause-resume-button');
@@ -422,7 +424,8 @@ test('English discovery, prepared content size, coverage and guarded standalone 
     assert.equal(validateLesson('english', lesson), lesson);
     assert.deepEqual(contentSize(lesson), { englishWords: 949, englishSentences: 125 });
     const types = new Set(lesson.exercises.map(exercise => exercise.type));
-    assert.deepEqual([...types].sort(), discovery.authoringRequirements.exerciseTypes.sort());
+    // multiChoice is an optional v6 format that the reviewed prepared example does not use.
+    assert.deepEqual([...types].sort(), discovery.authoringRequirements.exerciseTypes.filter(type => type !== 'multiChoice').sort());
     for (const [level, minimum] of Object.entries(discovery.authoringRequirements.recommendedByDifficulty)) {
         assert.ok(lesson.exercises.filter(exercise => exercise.difficulty === level).length >= minimum);
     }

@@ -74,15 +74,27 @@ subject-specific shapes:
 
 - **Easy:** true/false recognition of a directly taught fact. Use a clear,
   unambiguous statement and avoid trick wording or multiple claims.
+  Optionally, an easy multiple-selection question: four true, directly taught
+  statements, all correct, to build recognition and confidence.
 - **Medium:** four-option questions that distinguish taught people, events,
   causes or consequences. Use one correct option and plausible but clearly
   distinguishable distractors; require understanding rather than guessing
-  from wording.
+  from wording. Optionally, a medium multiple-selection question with four
+  options and one, two or three correct answers; its distractors must be
+  plausible but clearly wrong.
 - **Hard:** short-answer recall or explanation of a taught connection without
   option cues, including year questions. Keep the expected response bounded
   and appropriate for the audience, not obscure unrelated trivia.
 
-Declare each question's `assessment` using the website's shared contract.
+Multiple-selection questions are optional additions, not replacements: keep
+using true/false and single-choice questions, with no required minimum. Use
+`type: "multiChoice"` with zero-based `correctAnswers` (lesson `version: 6`)
+and no `answer`, `acceptedAnswers`, `year` or `assessment`. The prompt must ask
+for all correct answers (for example „Vyber všechny správné odpovědi.“), and
+the learning content must teach the concept behind every option. Follow
+`authoringRequirements.multipleSelection` from capabilities.
+
+Declare each other question's `assessment` using the website's shared contract.
 List legitimate short/full name variants in both string alternatives and
 `acceptedAnswers`; never accept ambiguous first names or arbitrary substrings.
 Choice answers match the selected zero-based option index. Declare year

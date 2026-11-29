@@ -1,4 +1,8 @@
-# English v5
+# English v6
+
+English v6 is English v5 plus the optional
+[multiple-selection format](assessment.md#multiple-selection-questions).
+Existing v5 lessons remain valid and unchanged.
 
 English uses the existing shared schema, guarded builder, page and quiz
 lifecycle. Run `node tools\tutor-website\build.js capabilities english` from
@@ -9,7 +13,7 @@ transcription. Subject agents author JSON only.
 
 ## Sources, language and size
 
-Use `version: 5`, `subject: "english"` and `language: "cs-CZ"`. The page interface,
+Use `version: 6`, `subject: "english"` and `language: "cs-CZ"`. The page interface,
 topic, subtitle, prompts, explanations and glossary definitions are Czech.
 Original sections may set `language` to `en-GB` or `cs-CZ`. Preserve supplied
 text exactly and explain corrections separately in `review`, with matching
@@ -217,7 +221,7 @@ This measures authored teaching/exercise material, not unique vocabulary.
 
 Every `exercises` entry declares `id`, `difficulty` (`easy`, `medium`, `hard`),
 `type`, `skill` (`meaning`, `grammar`, `spelling`), Czech `prompt`,
-`explanation` and explicit `assessment`. Selection uses the shared history-size
+`explanation` and explicit `assessment` (except `multiChoice`). Selection uses the shared history-size
 mode mixes, without history's required year question or speed bonus. Capabilities
 owns minimum/recommended bank counts. Smaller banks remain valid if they can
 serve every mode.
@@ -226,6 +230,7 @@ serve every mode.
 |------|-------------------|
 | `trueFalse` | `options: ["Ano", "Ne"]`, zero-based `answer`; optional English `text` |
 | `choice` | Two to four offered English `options`, zero-based `answer`; optional English `text` |
+| `multiChoice` | Optional (v6). Exactly four English `options`, zero-based `correctAnswers` (easy: all four, medium: 1–3), no `assessment`; see [multiple selection](assessment.md#multiple-selection-questions) |
 | `gapFill` | English `text` containing `____`; accepted written answers |
 | `wordOrder` | Shuffled `words`, `skill: "grammar"`; accepted sentences must use every offered word exactly once |
 | `text` | A bounded written response; optional English `text` |
@@ -353,7 +358,7 @@ documents and page exit cancel current playback. Late events from a replaced
 utterance cannot change the new playback state.
 
 When both documented male and female local English voices are installed, a
-top-right **👨 / 👩** switch selects the voice. The active emoji is colored; the
+**👨 / 👩** switch in the ⚙ settings menu selects the voice. The active emoji is colored; the
 inactive emoji is gray but the switch remains operable. It has a keyboard-accessible
 switch role and an announced female/male state. Switching stops current playback
 and applies to subsequent listening; it never changes scoring or stored results.

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Shared tutor lessons: history v3, maths v4, English v5 (legacy support)",
+  "title": "Shared tutor lessons: history v6, maths v4, English v6 (legacy support)",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "id", "topic", "audience", "original", "glossary"],
   "properties": {
-    "version": { "enum": [1, 2, 3, 4, 5] },
+    "version": { "enum": [1, 2, 3, 4, 5, 6] },
     "subject": { "enum": ["history", "maths", "english"] },
     "language": { "const": "cs-CZ" },
     "id": { "$ref": "#/$defs/id" },
@@ -156,10 +156,14 @@
   },
   "allOf": [
     {
-      "if": { "properties": { "version": { "const": 5 } } },
+      "if": { "anyOf": [
+        { "properties": { "version": { "const": 5 } } },
+        { "required": ["subject"], "properties": { "subject": { "const": "english" } } }
+      ] },
       "then": {
         "required": ["subject", "language", "subtitle"],
         "properties": {
+          "version": { "enum": [5, 6] },
           "subject": { "const": "english" },
           "original": { "items": { "required": ["language"] } },
           "exercises": { "items": { "$ref": "#/$defs/englishExercise" } }
@@ -187,6 +191,25 @@
         "properties": {
           "questions": { "items": { "required": ["assessment"] } },
           "exercises": { "items": { "$ref": "#/$defs/mathsExercise", "properties": { "steps": { "items": { "required": ["assessment"] } } } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "version": { "const": 6 } } },
+      "then": {
+        "required": ["subject", "language", "subtitle"],
+        "properties": {
+          "subject": { "enum": ["history", "english"] },
+          "questions": { "items": {
+            "if": { "properties": { "type": { "const": "multiChoice" } } },
+            "else": { "required": ["assessment"] }
+          } }
+        }
+      },
+      "else": {
+        "properties": {
+          "questions": { "items": { "properties": { "type": { "not": { "const": "multiChoice" } } } } },
+          "exercises": { "items": { "properties": { "type": { "not": { "const": "multiChoice" } } } } }
         }
       }
     },
@@ -338,12 +361,12 @@
       },
       "englishExercise": {
         "type": "object", "additionalProperties": false,
-        "required": ["id", "difficulty", "type", "skill", "prompt", "explanation", "assessment"],
+        "required": ["id", "difficulty", "type", "skill", "prompt", "explanation"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
           "icon": { "$ref": "#/$defs/icon" },
           "difficulty": { "$ref": "#/$defs/difficulty" },
-          "type": { "enum": ["trueFalse", "choice", "gapFill", "wordOrder", "text", "translation", "listening"] },
+          "type": { "enum": ["trueFalse", "choice", "multiChoice", "gapFill", "wordOrder", "text", "translation", "listening"] },
           "skill": { "enum": ["meaning", "grammar", "spelling"] },
           "prompt": { "$ref": "#/$defs/text" },
           "text": { "$ref": "#/$defs/text" },
@@ -354,10 +377,17 @@
           "answerLanguage": { "enum": ["en-GB", "cs-CZ"] },
           "options": { "type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
           "answer": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "correctAnswers": { "$ref": "#/$defs/correctAnswers" },
           "acceptedAnswers": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 80 } },
           "assessment": { "$ref": "#/$defs/englishAssessment" }
         },
-        "allOf": [
+        "allOf": [{
+          "if": { "properties": { "type": { "const": "multiChoice" } } },
+          "then": { "$ref": "#/$defs/multiChoiceRules" },
+          "else": {
+            "required": ["assessment"],
+            "not": { "required": ["correctAnswers"] },
+            "allOf": [
           {
             "if": { "properties": { "type": { "enum": ["trueFalse", "choice"] } } },
             "then": {
@@ -398,8 +428,26 @@
             "if": { "properties": { "type": { "const": "listening" } } },
             "then": { "required": ["audio"], "not": { "required": ["text"] } }
           }
-        ]
+            ]
+          }
+        }]
       },
+    "correctAnswers": { "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": { "type": "integer", "minimum": 0, "maximum": 3 } },
+    "multiChoiceRules": {
+      "required": ["options", "correctAnswers"],
+      "properties": {
+        "difficulty": { "enum": ["easy", "medium"] },
+        "options": { "minItems": 4, "maxItems": 4 }
+      },
+      "not": { "anyOf": [
+        { "required": ["answer"] }, { "required": ["acceptedAnswers"] }, { "required": ["assessment"] }, { "required": ["year"] },
+        { "required": ["answerLanguage"] }, { "required": ["words"] }, { "required": ["direction"] }
+      ] },
+      "allOf": [
+        { "if": { "properties": { "difficulty": { "const": "easy" } } }, "then": { "properties": { "correctAnswers": { "minItems": 4 } } } },
+        { "if": { "properties": { "difficulty": { "const": "medium" } } }, "then": { "properties": { "correctAnswers": { "maxItems": 3 } } } }
+      ]
+    },
     "style": { "enum": ["plain", "note", "example", "tip", "warning", "comment", "fun", "quote"] },
     "teachingStyle": { "anyOf": [{ "$ref": "#/$defs/style" }, { "const": "extra" }] },
     "originalStyle": { "anyOf": [{ "$ref": "#/$defs/style" }, { "const": "important" }] },
@@ -424,16 +472,22 @@
         "id": { "$ref": "#/$defs/text" },
         "icon": { "$ref": "#/$defs/icon" },
         "difficulty": { "$ref": "#/$defs/difficulty" },
-        "type": { "enum": ["trueFalse", "choice", "text"] },
+        "type": { "enum": ["trueFalse", "choice", "multiChoice", "text"] },
         "prompt": { "$ref": "#/$defs/text" },
         "explanation": { "$ref": "#/$defs/text" },
         "options": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
         "answer": { "type": "integer", "minimum": 0 },
+        "correctAnswers": { "$ref": "#/$defs/correctAnswers" },
         "acceptedAnswers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
         "year": { "type": "boolean" },
         "assessment": { "$ref": "#/$defs/assessment" }
       },
-      "allOf": [
+      "allOf": [{
+        "if": { "properties": { "type": { "const": "multiChoice" } } },
+        "then": { "$ref": "#/$defs/multiChoiceRules" },
+        "else": {
+          "not": { "required": ["correctAnswers"] },
+          "allOf": [
         {
           "if": { "properties": { "difficulty": { "const": "easy" } } },
           "then": {
@@ -462,7 +516,9 @@
           "if": { "required": ["year"], "properties": { "year": { "const": true } } },
           "then": { "properties": { "acceptedAnswers": { "maxItems": 1, "items": { "type": "string", "pattern": "^[1-9][0-9]{0,3}$" } } } }
         }
-      ]
+          ]
+        }
+      }]
     },
     "mathsStep": {
       "type": "object", "additionalProperties": false, "required": ["prompt", "hint", "answer", "solution"],
