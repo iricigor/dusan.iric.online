@@ -35,7 +35,8 @@ function validateAssessment(policy, location, errors, subject) {
 }
 
 function validateLesson(subject, lesson) {
-    if (!['history', 'maths', 'english'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
+    if (!['history', 'maths', 'english', 'biology'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
+    const knowledge = subject === 'history' || subject === 'biology';
     const label = subject === 'history' ? 'Invalid lesson' : `Invalid ${subject} lesson`;
     const errors = schemaErrors(lesson, schema);
     if (lesson?.subject !== subject && !(subject === 'history' && lesson?.version === 1 && lesson.subject === undefined)) {
@@ -50,7 +51,7 @@ function validateLesson(subject, lesson) {
                 errors.push(`${at}.assessment.exact: must award full credit to every canonical answer`);
             }
         };
-        if (subject === 'history') lesson.questions.forEach((question, index) => {
+        if (knowledge) lesson.questions.forEach((question, index) => {
             if (question.type === 'multiChoice') return;
             const at = `$.questions[${index}]`;
             if (question.options && question.assessment.input !== 'number') errors.push(`${at}.assessment.input: choice answers require number input (option index)`);
@@ -129,7 +130,7 @@ function validateLesson(subject, lesson) {
     const unique = (items, location) => {
         if (new Set(items.map(normalize)).size !== items.length) errors.push(`${location}: values must be unique ignoring case and whitespace`);
     };
-    const poolKey = subject === 'history' ? 'questions' : 'exercises';
+    const poolKey = knowledge ? 'questions' : 'exercises';
     const pool = lesson[poolKey];
     errors.push(...authored(lesson).errors);
     (lesson.timeline || []).forEach((event, index) => {
@@ -188,8 +189,8 @@ function validateLesson(subject, lesson) {
             });
         }
         unique(lesson.examples.map(example => example.prompt), '$.examples prompts');
-    } else if (subject === 'history') {
-        if (!pool.some(question => question.year)) errors.push('$.questions: needs a hard year question');
+    } else if (knowledge) {
+        if (subject === 'history' && !pool.some(question => question.year)) errors.push('$.questions: needs a hard year question');
         pool.forEach(question => {
             if (question.options) unique(question.options, `$.questions options for ${question.id}`);
         });
@@ -213,11 +214,11 @@ function validateLesson(subject, lesson) {
             });
         }
     }
-    if (subject === 'history' || subject === 'english') {
+    if (knowledge || subject === 'english') {
         if (subject === 'english') pool.forEach(exercise => {
             if (exercise.type === 'multiChoice') unique(exercise.options, `$.exercises options for ${exercise.id}`);
         });
-        const key = subject === 'history' ? 'corrections' : 'originalNotes';
+        const key = knowledge ? 'corrections' : 'originalNotes';
         const urls = new Set((lesson.sources || []).map(source => source.url));
         const ranges = new Map();
         (lesson[key] || []).forEach((correction, index) => {
@@ -226,7 +227,7 @@ function validateLesson(subject, lesson) {
                 errors.push(`$.${key}[${index}]: must quote exactly one occurrence in its original section`);
                 return;
             }
-            if (subject === 'history' && !urls.has(correction.sourceUrl)) errors.push(`$.${key}[${index}]: must refer to a listed source`);
+            if (knowledge && !urls.has(correction.sourceUrl)) errors.push(`$.${key}[${index}]: must refer to a listed source`);
             const paragraphs = lesson.original[correction.section].paragraphs;
             if (paragraphs && !paragraphs.some(block => block.text.includes(correction.quote))) {
                 errors.push(`$.${key}[${index}]: quote must stay within one styled original paragraph`);

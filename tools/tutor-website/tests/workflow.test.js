@@ -34,7 +34,8 @@ const environment = {
     VALIDATION_RESULT: 'success',
     HISTORY_URL: 'https://github.com/owner/repo/actions/runs/123/artifacts/10',
     MATHS_URL: 'https://github.com/owner/repo/actions/runs/123/artifacts/11',
-    ENGLISH_URL: 'https://github.com/owner/repo/actions/runs/123/artifacts/12'
+    ENGLISH_URL: 'https://github.com/owner/repo/actions/runs/123/artifacts/12',
+    BIOLOGY_URL: 'https://github.com/owner/repo/actions/runs/123/artifacts/13'
 };
 
 function runJob(jobText, overrides = {}) {
@@ -62,7 +63,8 @@ test('CI uploads separate, attempt-specific HTML archives and isolates PR write 
     assert.match(workflow, /name: history-example-\$\{\{ github.run_attempt \}\}/);
     assert.match(workflow, /name: maths-example-\$\{\{ github.run_attempt \}\}/);
     assert.match(workflow, /name: english-example-\$\{\{ github.run_attempt \}\}/);
-    for (const subject of ['history', 'maths', 'english']) {
+    assert.match(workflow, /name: biology-example-\$\{\{ github.run_attempt \}\}/);
+    for (const subject of ['history', 'maths', 'english', 'biology']) {
         assert.ok(workflow.includes(`path: \${{ runner.temp }}/tutor-default-pages/${subject}.html`));
     }
     const validationJob = job('validate');
@@ -86,8 +88,8 @@ test('only relevant merged PRs release validated raw HTML at the actual merge co
     assert.match(job('validate'), /persist-credentials: false/);
     assert.match(releaseJob, /contents: write/);
     assert.match(releaseJob, /actions\/download-artifact@v4/);
-    assert.ok(releaseJob.includes('artifact-ids: ${{ needs.validate.outputs.history-id }},${{ needs.validate.outputs.maths-id }},${{ needs.validate.outputs.english-id }}'));
-    for (const subject of ['history', 'maths', 'english']) {
+    assert.ok(releaseJob.includes('artifact-ids: ${{ needs.validate.outputs.history-id }},${{ needs.validate.outputs.maths-id }},${{ needs.validate.outputs.english-id }},${{ needs.validate.outputs.biology-id }}'));
+    for (const subject of ['history', 'maths', 'english', 'biology']) {
         assert.ok(job('validate').includes(`${subject}-id: \${{ steps.${subject}.outputs.artifact-id }}`));
     }
     assert.match(releaseJob, /merge-multiple: true/);
@@ -102,7 +104,8 @@ test('only relevant merged PRs release validated raw HTML at the actual merge co
         '--latest=false', '--', 'tutor-pr-45',
         '/tmp/runner directory/tutor-release-pages/history.html',
         '/tmp/runner directory/tutor-release-pages/maths.html',
-        '/tmp/runner directory/tutor-release-pages/english.html'
+        '/tmp/runner directory/tutor-release-pages/english.html',
+        '/tmp/runner directory/tutor-release-pages/biology.html'
     ]);
 });
 
@@ -112,7 +115,7 @@ test('reruns update the same tutor release but refuse an existing release for a 
     }), [
         'release', 'upload', '--repo', 'owner/repo', '--clobber', '--', 'tutor-pr-45',
         '/tmp/runner/tutor-release-pages/history.html', '/tmp/runner/tutor-release-pages/maths.html',
-        '/tmp/runner/tutor-release-pages/english.html'
+        '/tmp/runner/tutor-release-pages/english.html', '/tmp/runner/tutor-release-pages/biology.html'
     ]);
     const conflict = runJob(releaseJob, { API_OUTPUT: 'different-commit' });
     assert.equal(conflict.status, 1);
@@ -160,6 +163,7 @@ test('every successful run or attempt creates a new PR comment with all download
         assert.ok(body.includes(`[Download history.html (ZIP)](${environment.HISTORY_URL})`));
         assert.ok(body.includes(`[Download maths.html (ZIP)](${environment.MATHS_URL})`));
         assert.ok(body.includes(`[Download english.html (ZIP)](${environment.ENGLISH_URL})`));
+        assert.ok(body.includes(`[Download biology.html (ZIP)](${environment.BIOLOGY_URL})`));
         assert.ok(body.includes(`/actions/runs/123/attempts/${attempt}`));
         assert.ok(body.includes(`run 7, attempt ${attempt}`));
         assert.match(body, /retention is up to 14 days/);
@@ -173,7 +177,8 @@ test('failed, cancelled or incomplete builds post an explicit notice rather than
         { VALIDATION_RESULT: 'failure', HISTORY_URL: '', MATHS_URL: '' },
         { VALIDATION_RESULT: 'cancelled', MATHS_URL: '' },
         { MATHS_URL: '' },
-        { ENGLISH_URL: '' }
+        { ENGLISH_URL: '' },
+        { BIOLOGY_URL: '' }
     ]) {
         const body = comment(overrides);
         assert.match(body, /a complete set of downloads is unavailable/);

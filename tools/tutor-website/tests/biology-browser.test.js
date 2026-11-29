@@ -1,0 +1,84 @@
+'use strict';
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { setTimeout: delay } = require('node:timers/promises');
+const { renderLesson } = require('../build.js');
+const lesson = require('../examples/rostliny-a-zivocichove.json');
+const { browserPath, openBrowser } = require('./helpers/browser.js');
+
+test('biology default runs offline with preserved source, learning, corrections and every quiz mode', {
+    skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification'
+}, async t => {
+    const { directory, client, evaluate, capture, exceptions, network } = await openBrowser(t);
+    const file = process.env.TUTOR_BIOLOGY_DRAFT_PATH || path.join(directory, `${lesson.id}.html`);
+    if (!process.env.TUTOR_BIOLOGY_DRAFT_PATH) fs.writeFileSync(file, renderLesson('biology', lesson));
+    else assert.equal(fs.readFileSync(file, 'utf8'), renderLesson('biology', lesson), 'Review the current generated draft, not stale HTML');
+    await client.send('Page.navigate', { url: pathToFileURL(file).href });
+    for (let attempt = 0; attempt < 100; attempt++) {
+        if (await evaluate('document.querySelectorAll("[data-learning-card]").length === 16')) break;
+        await delay(20);
+    }
+    assert.deepEqual(await evaluate(`(() => ({
+        subject: document.body.dataset.subject,
+        sections: [...document.querySelectorAll('#original-content article h2 .heading-text')].map(node => node.textContent),
+        cards: document.querySelectorAll('[data-learning-card]').length,
+        original: JSON.parse(document.getElementById('lesson-data').textContent).original
+    }))()`), { subject: 'biology', sections: lesson.original.map(section => section.heading), cards: 16, original: lesson.original });
+    assert.ok(await evaluate('document.querySelectorAll("#original-content .correction").length > 0'));
+    await evaluate('document.querySelector("#original-content .correction").click()');
+    assert.match(await evaluate('document.getElementById("definition-title").textContent'), /Přírodovědné upřesnění/);
+    await evaluate('document.getElementById("definition-close").click()');
+    for (const width of [320, 1280]) {
+        await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        for (const theme of ['light', 'dark']) {
+            await evaluate(`document.documentElement.dataset.theme = '${theme}'`);
+            for (const tab of ['original', 'learning', 'quiz', 'print']) {
+                await evaluate(`window.switchTutorTab('${tab}')`);
+                assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false, `${width}/${theme}/${tab}`);
+                await capture(`biology-${width}-${theme}-${tab}`);
+            }
+        }
+    }
+    await evaluate(`window.switchTutorTab('learning')`);
+    const completion = await evaluate(`(() => {
+        const control = document.querySelector('.explored-control');
+        control.click();
+        return control.querySelector('input').checked;
+    })()`);
+    assert.equal(completion, true);
+    await evaluate(`window.switchTutorTab('quiz')`);
+    await evaluate(`document.getElementById('player').value = ''`);
+    await evaluate(`document.querySelector('[data-mode="easy"]').click()`);
+    assert.equal(await evaluate('document.getElementById("game").hidden'), true);
+    for (const [mode, count] of [['easy', 3], ['medium', 5], ['hard', 10]]) {
+        await evaluate(`document.getElementById('player').value = 'Biologie'`);
+        await evaluate(`document.querySelector('[data-mode="${mode}"]').click()`);
+        for (let index = 0; index < count; index++) {
+            assert.equal(await evaluate(`(() => {
+                const lesson = JSON.parse(document.getElementById('lesson-data').textContent);
+                const question = lesson.questions.find(q => q.prompt === document.getElementById('question').textContent);
+                if (!question) return false;
+                const form = document.getElementById('answers');
+                if (question.type === 'multiChoice') {
+                    form.querySelectorAll('input').forEach(input => input.checked = question.correctAnswers.includes(Number(input.value)));
+                    form.requestSubmit();
+                } else if (question.type === 'text') {
+                    document.getElementById('answer-input').value = question.acceptedAnswers[0];
+                    form.requestSubmit();
+                } else form.querySelectorAll('button')[question.answer].click();
+                return !document.getElementById('feedback').hidden && !document.getElementById('next').hidden;
+            })()`), true, `${mode}/${index}`);
+            await evaluate('document.getElementById("next").click()');
+        }
+        assert.equal(await evaluate(`document.getElementById('grade').textContent.includes('Známka: 1')`), true);
+        assert.equal(await evaluate(`JSON.parse(sessionStorage.getItem('biology-tutor:v6:${lesson.id}')).at(-1).mode`), mode);
+        await evaluate('document.getElementById("restart").click()');
+    }
+    assert.equal(await evaluate(`sessionStorage.getItem('history-tutor:v1:${lesson.id}')`), null);
+    assert.deepEqual(exceptions, []);
+    assert.deepEqual(network, []);
+});

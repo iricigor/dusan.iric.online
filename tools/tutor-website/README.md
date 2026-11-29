@@ -13,6 +13,7 @@ From the repository root in PowerShell:
 
 ```powershell
 node tools\tutor-website\build.js capabilities history
+node tools\tutor-website\build.js capabilities biology
 node tools\tutor-website\build.js capabilities maths
 node tools\tutor-website\build.js capabilities english
 node tools\tutor-website\build.js build "C:\session-artifacts\handoff.json"
@@ -28,6 +29,13 @@ topic-only target and measurement, listening, writing/translation/word-order
 formats, bounded spelling partial credit and untimed scoring.
 Browser listening requires a local English voice; text pages have no external
 assets, microphone access or runtime network dependency.
+
+## Biology tutor
+
+See [Biology v6](docs/biology.md) for the opt-in Czech natural-science tutor,
+the screenshot-based plants/animals default, sourced factual corrections and
+history-style quizzes without historical year questions. Biology reuses the
+shared page and knowledge adapter, with green paper and separate session results.
 
 ## Discover, author, hand off
 
@@ -91,7 +99,7 @@ See [Shared page behavior and ownership](docs/page-behavior.md#selective-gems-in
 
 ## Shared v3 content contract and maths section
 
-The same schema now also defines progressive maths v4. History and English use v6,
+The same schema now also defines progressive maths v4. History, biology and English use v6,
 which adds optional multiple-selection questions to history v3 and English v5.
 
 See [Shared content contract](docs/content-contract.md#shared-v3-content-contract-and-maths-section).

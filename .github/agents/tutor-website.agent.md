@@ -30,7 +30,7 @@ Never silently translate originals or repair educational content.
 
 ## Owned contracts and current capabilities
 
-All subjects use the shared contract (history version 6, maths version 4, English version 6) in
+All subjects use the shared contract (history/biology version 6, maths version 4, English version 6) in
 `tools\tutor-website\lesson.schema.json`, `tools\tutor-website\validate.js`
 and `tools\tutor-website\README.md`. Read these and the subject's prepared
 example before advising or building. The shared builder is
@@ -44,8 +44,9 @@ The browser-tab favicon stays unchanged. Both decorative webpage marks use
 the transparent, theme-aware inline fragment
 `tools\tutor-website\webpage-logo.svg`, embedded without an opaque tile.
 Do not retrofit published pages.
-History, maths and English content/assessment adapters live alongside them in
-`history.js`, `maths.js` and `english.js`. Prepared lesson sources live in
+History, biology, maths and English content/assessment adapters live alongside them in
+`history.js`, `biology.js`, `maths.js` and `english.js`. History and biology
+share the knowledge-content adapter in `knowledge.js`. Prepared lesson sources live in
 `tools\tutor-website\examples`. Keep common presentation and lifecycle changes in the
 shared assets, not in per-subject copies. The independent Gems workflow is
 not an asset dependency; its selectively adapted design is documented in the
@@ -103,6 +104,18 @@ answers are supported; arbitrary symbolic answer evaluation and interactive geom
 Disclose these limitations.
 Never coerce maths into history-specific content or assessment rules.
 Any other unsupported subject or operation must receive an explicit explanation.
+
+Biology v6 is documented in `tools\tutor-website\docs\biology.md`; read it and
+`tools\tutor-website\examples\rostliny-a-zivocichove.json` before authoring or
+building. It uses history-style original/review/sources/corrections/chunks/questions,
+shared question assessment and the same speed-bonus policy, but has no `year`
+fields, year-question guarantee, timeline or images. Keep biology results in
+`biology-tutor:v6`, separate from every other subject. Use green field-notebook
+paper in the shared stylesheet, preserving both themes and existing interactions.
+Confirm screenshot transcription with main numbering and subpoints kept separate.
+Verify correction popovers and review all biological generalizations before
+presenting a local draft. Do not substitute historical biographies for biological
+definitions, or apply English spelling/listening policies to biology.
 
 English v6 (v5 plus optional `multiChoice`) is documented in `tools\tutor-website\docs\english.md`; read it and
 `tools\tutor-website\examples\my-collections.json` before authoring or building.
@@ -212,8 +225,8 @@ with unconditional numeric equivalence. V1/v2 inputs use compatibility policies
 that preserve historical spelling/year tolerance and maths notation restrictions.
 They share grade thresholds and easy-to-hard quiz progression, randomizing
 only within each difficulty. Keep subject themes in the shared stylesheet using
-trusted subject selectors: sepia/amber paper grain for history, blue/teal graph
-paper for maths, orange accents and lined paper for English. Cover entire
+trusted subject selectors: sepia/amber paper grain for history, green field-notebook
+paper for biology, blue/teal graph paper for maths, orange accents and lined paper for English. Cover entire
 original/learning cards (headings and padding included) with softly visible
 textures at moderate strength, not strips behind paragraphs. Preserve
 semantic callouts and neutral quiz/results backgrounds, and support dark mode.

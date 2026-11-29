@@ -17,9 +17,9 @@ test('standalone and VM loaders assemble every shared controller once in the sam
         path.join('runtime', 'learning.js'), path.join('runtime', 'navigation.js'),
         path.join('runtime', 'results.js'), path.join('runtime', 'quiz.js')
     ];
-    for (const subject of ['history', 'maths']) {
+    for (const subject of ['history', 'maths', 'biology']) {
         const lesson = JSON.parse(fs.readFileSync(capabilities(subject).examplePath, 'utf8'));
-        const expected = [...files, `${subject}.js`]
+        const expected = [...files, ...(['history', 'biology'].includes(subject) ? ['knowledge.js'] : []), `${subject}.js`]
             .map(file => fs.readFileSync(path.join(shared, file), 'utf8')).join('\n');
         const source = readRuntimeSource(subject);
         assert.equal(source, expected);
@@ -33,7 +33,7 @@ test('standalone and VM loaders assemble every shared controller once in the sam
         const other = subject === 'history' ? 'maths' : 'history';
         assert.ok(!source.includes(fs.readFileSync(path.join(shared, `${other}.js`), 'utf8')));
         assert.doesNotMatch(html, /<script[^>]+src=|@import|\bimport\s*\(/);
-        assert.equal(page(subject).get('topic').textContent, lesson.topic);
+        assert.equal(page(subject, [], lesson).get('topic').textContent, lesson.topic);
     }
     assert.throws(() => readRuntimeSource('science'), /Unsupported subject: science/);
     assert.deepEqual(Object.keys(require('../runtime.js')), [
