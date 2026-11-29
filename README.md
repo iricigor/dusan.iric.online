@@ -1,7 +1,33 @@
 # dusan.iric.online
 
 - 👉 [dusan.iric.online](https://dusan.iric.online/)
+- 👉 [Katalog lekcí](https://dusan.iric.online/lessons/)
 - 👉 [dusan.iric.online/i](https://dusan.iric.online/i/index.html)
+
+## Published lessons
+
+The public catalogue at `/lessons/` groups lessons under Dějepis (`/history/`),
+Matematika (`/maths/`) and Angličtina (`/english/`). David a Goliáš belongs to
+History. The general history revision covers prehistory, the Czech state,
+medieval rulers and the accession of the Habsburgs.
+
+The newer Enlightenment page is the primary version: it retains the original
+text and 30 quiz questions and adds formatting and a timeline. The previous
+version remains under `/history/archive/`. The illustrated WW1 and Masaryk
+lesson is primary; its earlier, image-free 50-question version is also archived,
+while the illustrated version has 52 questions.
+
+`site/staticwebapp.config.json` maps each moved legacy lesson and image URL
+directly to its new destination with HTTP 301. Keep these redirects for shared
+links and printed QR codes. Embedded sharing links and QR codes use the new
+URLs. Deploy the moves, image folders and redirects together through the
+existing Azure Static Web Apps workflow. The homepage and timetables are
+unchanged; `/i/` remains the generated technical index and excludes deployment
+configuration and lesson image folders.
+
+This migration does not change tutor agents or generator defaults. Future
+publication can use an explicit subject-relative `publicationPath`; changing
+the defaults requires a separately approved tutor follow-up.
 
 ## Timetable printing
 
@@ -19,6 +45,7 @@ The printer's own grayscale setting can still override the colors.
 Pull requests changing `site/` receive one comment linking to the ephemeral
 deployment preview. Subsequent deployments update the same comment.
 When exactly one non-deleted site file changes, excluding `site/i/index.html`,
+`site/staticwebapp.config.json` and lesson image folders,
 the same comment also includes a direct link to that file.
 
 ## Doučování
