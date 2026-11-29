@@ -44,8 +44,8 @@ Each also has `heading`, `prompt`, `hint`, optional styled `paragraphs`, `steps`
 `calculation` and child-friendly `explanation`), and `answer` (display text).
 The child can reveal hints, each worked step, and the result independently.
 Calculations are displayed as text; no symbolic algebra is evaluated.
-Učit se renders only these examples, not `exercises`. All quiz tasks remain
-available in Hrát si. Legacy maths v2/v3 retains its exact four-example sequence.
+Studuj renders only these examples, not `exercises`. All quiz tasks remain
+available in Kvíz. Legacy maths v2/v3 retains its exact four-example sequence.
 
 Author `exercises` using capabilities' website-owned task counts, counting whole
 tasks rather than individual steps. Educational difficulty and connected-step

@@ -58,7 +58,7 @@ teaching. Never add them to a prepared default that is reused unchanged.
 - **Choice:** briefly present the shortlist, recommend the strongest, and let the
   user pick one or two. Do not choose silently. If the user rejects the options,
   research different ones instead of defending them.
-- **Placement:** add each chosen fact as its own final card of **Učit se** with a
+- **Placement:** add each chosen fact as its own final card of **Studuj** with a
   heading that begins „Zajímavost navíc:“. Put a short two-sentence lead-in in
   `sentences` and the 2–3 factual sentences in a `paragraphs` entry with
   `style: "extra"`. Do not place extras mid-lesson, in the original text or in
@@ -112,7 +112,7 @@ the wording.
 
 ## AI illustrations (optional)
 
-History lessons may show AI-generated illustrations in **Učit se**: one topic
+History lessons may show AI-generated illustrations in **Studuj**: one topic
 image above the explanations and at most one image per explanation chunk.
 `capabilities.images` lists the current format, size limits and converter;
 `tools\tutor-website\docs\images.md` is the full contract.

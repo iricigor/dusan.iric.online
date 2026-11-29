@@ -158,13 +158,15 @@ Odkazy musí vést na skutečně použité české zdroje. Pokud vhodný český
 ověřit, musí Copilot omezení přiznat a před použitím cizojazyčného zdroje
 požádat o souhlas. Neúspěšné ověření se nesmí vydávat za úspěšnou kontrolu.
 
-Výsledná stránka má tři části:
+Výsledná stránka má čtyři záložky ve dvou skupinách. Otevřená je vždy jen jedna
+skupina; druhá se zúží na barevný štítek a kliknutím na něj se otevře její první záložka.
 
-| Záložka | Co v ní dítě najde |
-|---------|--------------------|
-| Původní text | Původní podklady a vysvětlení zvýrazněných chyb |
-| Učit se | Jednodušší vysvětlení, rozbalovací nápovědy a klikací slovníček |
-| Hrát si | Kvíz se 3, 5 nebo 10 otázkami, přehled odpovědí, body a českou školní známku |
+| Skupina | Záložka | Co v ní dítě najde |
+|---------|---------|--------------------|
+| Učení | Text | Původní podklady a vysvětlení zvýrazněných chyb |
+| Učení | Studuj | Jednodušší vysvětlení, rozbalovací nápovědy a klikací slovníček |
+| Test | Kvíz | Kvíz se 3, 5 nebo 10 otázkami, přehled odpovědí, body a českou školní známku |
+| Test | Tisk | Zatím jen oznámení, že tištěný test připravujeme (štítek „brzy“) |
 
 Stránka podporuje světlý i tmavý režim. Dějepisný rychlostní bonus je vždy zapnutý:
 zcela správná odpověď za méně než 15 sekund získá dvojnásobek základních bodů.
@@ -200,7 +202,7 @@ HTML ani vlastní CSS do obsahu nepatří.
 
 Volitelné `icon` doplní krátké emoji k původnímu oddílu, výukovému bloku,
 řešenému příkladu, otázce, cvičení nebo pojmu ve slovníčku. Bez něj generátor
-použije výchozí ikonu. Pravý okraj obsahového panelu Učit se, nikoli okraj
+použije výchozí ikonu. Pravý okraj obsahového panelu Studuj, nikoli okraj
 celého prohlížeče, má na široké obrazovce záložku 🔖 Slovníček:
 otevře vysouvací panel přes učivo, aniž by posouval text nebo zabíral stálý
 sloupec. Na mobilu se záložka přidrží okraje obrazovky, aby nezakrývala text.
@@ -209,14 +211,14 @@ klávesou Escape nebo kliknutím mimo něj; po zavření tlačítkem či kláves
 se vrátí zaměření na záložku. Otevřenou definici zavře první Escape,
 samotný slovníček až další. Definice se otevírají u kliknutého
 pojmu nebo podtrženého slova v učivu. Dvě malé ikony Rozbalit vše / Sbalit vše
-jsou vpravo u záložek pouze v části Učit se a mění jen nápovědy a řešení,
+jsou vpravo pod záložkami pouze v části Studuj a mění jen nápovědy a řešení,
 nikoli slovníček ani kvíz. Mají české tooltipy a přístupné popisky.
 Drobný ovladač Nápověda 💡 je uvnitř pravého horního rohu odstavce,
 text ho obtéká a vysvětlení se otevře pod celým odstavcem.
 Kroky a výsledky mají kompaktní číslované odkrývání bez rámečků.
-V části Učit se jsou všechny nápovědy, kroky, výsledky a řešení zpočátku sbalené
+V části Studuj jsou všechny nápovědy, kroky, výsledky a řešení zpočátku sbalené
 v obou předmětech; samotný text učiva zůstává viditelný.
-Nově generované stránky zvýrazňují v části Učit se kartu pod ukazatelem myši;
+Nově generované stránky zvýrazňují v části Studuj kartu pod ukazatelem myši;
 výběr se aktualizuje i při posouvání stránky pod nehybným ukazatelem.
 Pokud ukazatel není nad kartou nebo se používá dotykové ovládání, vybere se
 první karta pod pevným záhlavím jako dosud. Stejnou kartu označuje horní
@@ -236,7 +238,7 @@ Přepnutí záložek zjemňuje krátké prolnutí s drobným svislým posunem.
 Prohlížeče bez View Transitions animují jen příchod nového obsahu.
 Omezený pohyb animace vypne. Vyhrazené místo pro svislý posuvník brání
 poskakování do stran mezi krátkým a dlouhým obsahem; stránka se posouvá přirozeně.
-Světlý a tmavý režim přepíná přepínač se sluncem a měsícem. Věk se v záhlaví
+Světlý a tmavý režim přepíná jedno tlačítko se sluncem nebo měsícem. Věk se v záhlaví
 nezobrazuje. Krátký popisek přezdívky a vstup jsou na jednom řádku; požadavky
 na délku jsou v tooltipu a přístupném popisu. Podrobná pravidla bodování jsou
 rozbalovací. Dějepisný bonus ukazuje
@@ -248,8 +250,9 @@ Stávající zveřejněné stránky se tímto nemění.
 Dějepisné ověření a zdroje zůstávají v metadatech lekce, nikoli v samostatné
 viditelné kartě Ověření a doplnění. Opravy podtržených tvrzení zůstávají dostupné.
 
-Nenápadné ozubené kolečko vpravo u záložek v části Hrát si rozbalí nástroje;
-v části Učit se stejné místo využívají ikony pro rozbalení a sbalení učiva.
+Ozubené kolečko ⚙ (Nastavení) vedle přepínače režimu otevře nabídku na každé záložce.
+V angličtině obsahuje přepínač hlasu předčítání a ve všech předmětech stahování lekce;
+v části Studuj jsou pod záložkami ikony pro rozbalení a sbalení učiva.
 Stáhnout JSON uloží celou sadu otázek se správnými odpověďmi, celkovým počtem
 a počty podle obtížnosti easy/medium/hard. Matematické cvičení se počítá jako
 jedna otázka a export obsahuje odpovědi všech jeho kroků. Export funguje místně
@@ -329,7 +332,7 @@ předmětový tutor a uživatel.
 Matematická výuka má čtyři části: jednoduchý řešený příklad, složitější příklad,
 slovní úlohu z běžného života a závěrečnou výzvu s řešením. Stránka nabízí
 samostatné odkrývání nápověd, kroků a výsledků, klikací slovníček a světlý/tmavý
-režim. Vedle procvičování na papíře nabízí záložku „Hrát si“ s kontrolou
+režim. Vedle procvičování na papíře nabízí záložku „Kvíz“ s kontrolou
 odpovědí a zpětnou vazbou. Nemá časovač, odpočet, ukazatel rychlosti ani rychlostní bonus.
 
 Schéma vyžaduje lehké skupiny čtyř výpočtů, střední slovní úlohy

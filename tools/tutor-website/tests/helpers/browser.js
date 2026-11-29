@@ -125,6 +125,8 @@ async function openBrowser(t) {
             }
         };
         window.switchTutorTab = async name => {
+            // The helper exists before the page parses; wait for the runtime-bound tabs on slow runners.
+            while (document.readyState === 'loading') await new Promise(resolve => setTimeout(resolve, 20));
             document.querySelector('[data-tab="' + name + '"]').click();
             await window.waitForTutorTab();
         };

@@ -205,10 +205,10 @@ function initializeTutorLearning(lesson, subject) {
         $('glossary-close').focus({ preventScroll: true });
     });
     $('glossary-close').addEventListener('click', () => closeGlossary());
-    const closeQuizTools = (restoreFocus = false) => {
-        if (!$('quiz-tools').open) return;
-        $('quiz-tools').open = false;
-        if (restoreFocus) $('quiz-tools').querySelector('summary').focus({ preventScroll: true });
+    const closeSettings = (restoreFocus = false) => {
+        if (!$('settings').open) return;
+        $('settings').open = false;
+        if (restoreFocus) $('settings').querySelector('summary').focus({ preventScroll: true });
     };
     const dismissGlossaryOutside = event => {
         if ($('glossary-drawer').matches(':popover-open') &&
@@ -218,11 +218,11 @@ function initializeTutorLearning(lesson, subject) {
     };
     document.addEventListener('pointerdown', dismissGlossaryOutside);
     document.addEventListener('focusin', dismissGlossaryOutside);
-    const dismissQuizToolsOutside = event => {
-        if (!$('quiz-tools').contains(event.target)) closeQuizTools();
+    const dismissSettingsOutside = event => {
+        if (!$('settings').contains(event.target)) closeSettings();
     };
-    document.addEventListener('pointerdown', dismissQuizToolsOutside);
-    document.addEventListener('focusin', dismissQuizToolsOutside);
+    document.addEventListener('pointerdown', dismissSettingsOutside);
+    document.addEventListener('focusin', dismissSettingsOutside);
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && $('definition').matches(':popover-open')) {
             event.preventDefault();
@@ -230,9 +230,9 @@ function initializeTutorLearning(lesson, subject) {
         } else if (event.key === 'Escape' && $('glossary-drawer').matches(':popover-open')) {
             event.preventDefault();
             closeGlossary();
-        } else if (event.key === 'Escape' && $('quiz-tools').open) {
+        } else if (event.key === 'Escape' && $('settings').open) {
             event.preventDefault();
-            closeQuizTools(true);
+            closeSettings(true);
         }
     });
     window.addEventListener('resize', positionDefinition);
@@ -381,6 +381,6 @@ function initializeTutorLearning(lesson, subject) {
         trigger.prepend(iconNode(entry.icon || '📖'));
         $('glossary').append(trigger);
     });
-    return { ...context, focusContent, closeGlossary, closeQuizTools, highlighting, learning, stickyHeader,
+    return { ...context, focusContent, closeGlossary, closeSettings, highlighting, learning, stickyHeader,
         finishLearningAnimations: () => hints.forEach(hint => hint.setOpen(hint.open, false)) };
 }

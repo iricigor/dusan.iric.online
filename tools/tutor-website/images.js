@@ -227,7 +227,12 @@ async function convertToWebp(inputPath, outputPath, { removeSource = false, brow
         socket?.close();
         if (!exited && browser.pid) browser.kill();
         for (let attempt = 0; attempt < 50 && !exited && browser.pid; attempt++) await delay(100);
-        fs.rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+        try {
+            fs.rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+        } catch (error) {
+            // Browser helper processes can still hold the temporary profile; a leftover temp folder must not fail conversion.
+            console.warn(`Tutor: could not remove temporary browser profile ${directory}: ${error.message}`);
+        }
     }
 }
 

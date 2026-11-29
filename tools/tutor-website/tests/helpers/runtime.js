@@ -91,10 +91,17 @@ function page(subject = 'history', stored = [], lessonOverride) {
         element.append(count);
         return element;
     });
-    const tabs = ['original', 'learning', 'quiz'].map(tab => {
+    const tabs = ['original', 'learning', 'quiz', 'print'].map(tab => {
         const element = new Element('button');
         element.dataset.tab = tab;
         return element;
+    });
+    const groups = [tabs.slice(0, 2), tabs.slice(2)].map(groupTabs => {
+        const group = new Element();
+        const parts = { '.tab-group-label': new Element('button'), '[role="tablist"]': new Element() };
+        group.querySelector = selector => parts[selector];
+        group.querySelectorAll = selector => selector === '[data-tab]' ? groupTabs : [];
+        return group;
     });
     let now = 0;
     let serial = 0;
@@ -131,7 +138,7 @@ function page(subject = 'history', stored = [], lessonOverride) {
             },
             getElementById: id => elements.get(id) ||
                 elements.get('answers').children.find(child => child.id === id),
-            querySelectorAll: selector => selector === '[data-mode]' ? modes : selector === '[data-tab]' ? tabs : []
+            querySelectorAll: selector => selector === '[data-mode]' ? modes : selector === '[data-tab]' ? tabs : selector === '.tab-group' ? groups : []
         },
         performance: { now: () => now },
         setInterval: callback => { intervals.set(++serial, callback); return serial; },
@@ -155,6 +162,8 @@ function page(subject = 'history', stored = [], lessonOverride) {
         start: mode => modes.find(control => control.dataset.mode === mode).dispatch('click'),
         tab: name => navigate(name, 'click'),
         openTab: name => tabs.find(control => control.dataset.tab === name).dispatch('click'),
+        group: name => groups[name === 'learn' ? 0 : 1].querySelector('.tab-group-label').dispatch('click'),
+        groupState: () => groups.map(group => [group.querySelector('.tab-group-label').getAttribute('aria-expanded'), group.querySelector('[role="tablist"]').hidden]),
         key: (name, key) => navigate(name, 'keydown', { key }),
         selectedTab: () => tabs.find(control => control.getAttribute('aria-selected') === 'true').dataset.tab,
         confirm: (result, duration = 0) => { confirmResult = result; confirmDuration = duration; },

@@ -33,7 +33,7 @@ their actual language. Preserve supplied original wording separately from
 corrections and authored additions; describe corrections with unique quotations
 in `review` and teach the corrected forms in learning content.
 
-Explicitly call out genuine spelling mistakes on Původní text using
+Explicitly call out genuine spelling mistakes on the Text tab using
 `originalNotes` with `kind: "spelling"` and a Czech explanation giving the
 correct spelling. Quote an exact, unique passage and preserve the original.
 Do not leave these findings only in the non-visible `review` field.
@@ -112,7 +112,7 @@ examples. For the latter two, each `sentences` entry is one turn or example,
 not an arbitrary sentence split; keep connected prose together. Write complete,
 reviewed teaching content rather than splitting cards to increase their count.
 
-On Původní text, optional `group` on an original section starts a textbook-page
+On the Text tab, optional `group` on an original section starts a textbook-page
 or activity group that continues until the next `group`. Use grounded Czech
 group headings without altering original wording, reading order or individual
 comic panels. Group metadata is separate from the transcription; preserve
@@ -163,7 +163,7 @@ and actual audio when possible; technical mocks do not prove pronunciation.
 Do not add routine voice-available notices to lesson content. The shared player
 shows one specially formatted warning near the top when listening is unavailable,
 uses one child-friendly play/pause/resume button per passage, and conditionally
-offers a male/female emoji switch near the top right for documented local voice
+offers a male/female emoji switch in the ⚙ settings menu for documented local voice
 pairs. Do not infer gender from arbitrary voice names or change pitch to fake it.
 Do not ask a listener to spell an untaught word from sound alone.
 

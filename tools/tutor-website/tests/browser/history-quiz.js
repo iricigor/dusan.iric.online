@@ -13,10 +13,10 @@ async function checkHistoryQuiz({ evaluate }) {
             $('player').value = 'Kontrola';
             const random = Math.random;
             if (${JSON.stringify(mode)} === 'hard') Math.random = () => .999999;
-            $('quiz-tools').open = true;
+            $('settings').open = true;
             document.querySelector('[data-mode="${mode}"]').click();
             Math.random = random;
-            if ($('quiz-tools').open) throw new Error('Export tools obscure a newly started quiz');
+            if ($('settings').open) throw new Error('Export tools obscure a newly started quiz');
             const bonus = $('bonus').textContent === '' && $('bonus').getAttribute('aria-hidden') === 'true' &&
                 $('bonus-bar').style.transform === 'scaleX(1)' && getComputedStyle($('bonus')).opacity === '1';
             if ($('score').textContent !== 'Skóre: 0 b' || $('quiz-progress').value !== 0 ||

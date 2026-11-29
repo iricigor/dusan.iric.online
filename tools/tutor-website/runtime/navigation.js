@@ -1,9 +1,15 @@
 'use strict';
 
 function initializeTutorNavigation(context, quiz) {
-    const { $, closeGlossary, closeQuizTools, highlighting, learning, finishLearningAnimations, stickyHeader } = context;
+    const { $, closeGlossary, closeSettings, highlighting, learning, finishLearningAnimations, stickyHeader } = context;
     const { pauseAnswerClock, resumeAnswerClock, abandonQuiz } = quiz;
     const tabs = [...document.querySelectorAll('[data-tab]')];
+    const groups = [...document.querySelectorAll('.tab-group')].map(group => ({
+        label: group.querySelector('.tab-group-label'),
+        list: group.querySelector('[role="tablist"]'),
+        tabs: [...group.querySelectorAll('[data-tab]')]
+    }));
+    const groupOf = tab => groups.find(group => group.tabs.includes(tab));
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let requestedTab = tabs[0];
     let pendingTab = null;
@@ -16,13 +22,13 @@ function initializeTutorNavigation(context, quiz) {
             finishLearningAnimations();
         }
     });
-    const activateTab = tab => {
+    const activateTab = (tab, focus = false) => {
         if (tab === requestedTab) return true;
         if (quiz.isActive()) {
             if ($('quiz-leave-dialog').open) return false;
             pauseAnswerClock();
             closeGlossary(false);
-            closeQuizTools();
+            closeSettings();
             pendingTab = tab;
             $('quiz-leave-dialog').showModal();
             $('quiz-stay').focus({ preventScroll: true });
@@ -34,12 +40,16 @@ function initializeTutorNavigation(context, quiz) {
         const update = () => {
             if (tab !== requestedTab) return;
             closeGlossary(false);
+            closeSettings();
             $('glossary-toggle').hidden = tab.dataset.tab !== 'learning';
             $('learning-controls').hidden = tab.dataset.tab !== 'learning';
-            $('quiz-tools').hidden = tab.dataset.tab !== 'quiz';
             highlighting.setTab(tab.dataset.tab);
-            if ($('quiz-tools').hidden) $('quiz-tools').open = false;
             pauseAnswerClock();
+            groups.forEach(group => {
+                const open = group === groupOf(tab);
+                group.label.setAttribute('aria-expanded', String(open));
+                group.list.hidden = !open;
+            });
             tabs.forEach(other => {
                 const active = other === tab;
                 other.setAttribute('aria-selected', String(active));
@@ -50,6 +60,7 @@ function initializeTutorNavigation(context, quiz) {
             stickyHeader.sync();
             learning.setTab(tab.dataset.tab);
             resumeAnswerClock();
+            if (focus) tab.focus({ preventScroll: true });
         };
         if (typeof document.startViewTransition === 'function' && !reducedMotion.matches) {
             tabTransition = document.startViewTransition(update);
@@ -84,21 +95,27 @@ function initializeTutorNavigation(context, quiz) {
         pendingTab = null;
         $('quiz-leave-dialog').close();
         abandonQuiz();
-        if (activateTab(tab)) tab.focus({ preventScroll: true });
+        activateTab(tab, true);
     });
-    tabs.forEach((tab, index) => {
+    groups.forEach(group => group.label.addEventListener('click', () => {
+        if (group === groupOf(requestedTab)) return;
+        activateTab(group.tabs[0], true);
+    }));
+    tabs.forEach(tab => {
         tab.addEventListener('click', () => activateTab(tab));
         tab.addEventListener('keydown', event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
+            const siblings = groupOf(tab).tabs;
+            const index = siblings.indexOf(tab);
             const target = {
-                ArrowRight: (index + 1) % tabs.length,
-                ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                ArrowRight: (index + 1) % siblings.length,
+                ArrowLeft: (index + siblings.length - 1) % siblings.length,
                 Home: 0,
-                End: tabs.length - 1
+                End: siblings.length - 1
             }[event.key];
             if (target === undefined) return;
             event.preventDefault();
-            if (activateTab(tabs[target])) tabs[target].focus();
+            if (activateTab(siblings[target])) siblings[target].focus();
         });
     });
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');

@@ -4,7 +4,7 @@
 
 ## Scope and sources
 
-History lessons may show **AI-generated illustrations** in **Učit se**: one
+History lessons may show **AI-generated illustrations** in **Studuj**: one
 optional topic image in an introduction above the explanations and at most one
 optional image per learning chunk. About half the chunks is a reasonable upper
 target, not a requirement. Maths and English reject image fields. Prepared

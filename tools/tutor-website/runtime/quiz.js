@@ -1,7 +1,7 @@
 'use strict';
 
 function initializeTutorQuiz(lesson, subject, context) {
-    const { $, node, button, points, focusContent, closeQuizTools } = context;
+    const { $, node, button, points, focusContent, closeSettings } = context;
     subject.rules.forEach(rule => $('scoring').append(node('li', rule)));
     if ((lesson.questions || lesson.exercises || []).some(task => task.type === 'multiChoice')) {
         $('scoring').append(node('li', 'Otázka s více správnými odpověďmi: zaškrtni všechny správné a stiskni Odpovědět. Body dostaneš za správně označené odpovědi; každá špatně označená jednu správnou odečte. Méně než nula bodů nedostaneš.'));
@@ -12,7 +12,7 @@ function initializeTutorQuiz(lesson, subject, context) {
     });
     $('answer-help').textContent = subject.answerHelp || '';
     $('answer-guide').hidden = !subject.answerHelp;
-    $('quiz-export').addEventListener('click', () => {
+    $('lesson-export').addEventListener('click', () => {
         $('export-error').hidden = true;
         let url;
         let link;
@@ -24,7 +24,7 @@ function initializeTutorQuiz(lesson, subject, context) {
             link.download = `${lesson.id}-lekce.json`;
             document.body.append(link);
             link.click();
-            closeQuizTools(true);
+            closeSettings(true);
         } catch (error) {
             console.error('Tutor: cannot export lesson.', error);
             $('export-error').textContent = 'JSON se nepodařilo stáhnout. Zkus to znovu.';
@@ -274,7 +274,7 @@ function initializeTutorQuiz(lesson, subject, context) {
             answerDurationMs: 0, questionElapsedMs: 0, answerStarted: null
         };
         window.addEventListener('beforeunload', warnBeforeUnload);
-        $('quiz-tools').open = false;
+        $('settings').open = false;
         $('setup').hidden = true;
         $('results').hidden = true;
         $('leaderboard').hidden = true;

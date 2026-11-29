@@ -23,11 +23,13 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                 return document.getElementById('theme').getAttribute('role') === 'switch' &&
                     document.getElementById('theme').getAttribute('aria-checked') === String(expected) &&
                     document.querySelectorAll('#theme svg').length === 2 &&
+                    [...document.querySelectorAll('#theme svg')].filter(icon => icon.checkVisibility()).length === 1 &&
+                    document.querySelector(expected ? '#theme .theme-moon' : '#theme .theme-sun').checkVisibility() &&
                     expected === ${theme === 'light'};
             })()`), true, `${subject}: binary sun/moon state`);
             await evaluate('document.getElementById("theme").click(); delete document.documentElement.dataset.theme');
             const tabLayouts = [];
-            for (const tab of ['original', 'learning', 'quiz']) {
+            for (const tab of ['original', 'learning', 'quiz', 'print']) {
                 assert.equal(await evaluate(`(async () => {
                     const tab = document.querySelector('[data-tab="${tab}"]');
                     tab.focus();
@@ -50,8 +52,19 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                     };
                 })()`));
                 assert.equal(await evaluate(`document.getElementById('learning-controls').hidden`), tab !== 'learning');
-                assert.equal(await evaluate(`document.getElementById('quiz-tools').hidden`), tab !== 'quiz');
-                if (tab !== 'quiz') {
+                assert.equal(await evaluate(`(() => {
+                    const tab = document.getElementById('tab-${tab}');
+                    const own = tab.closest('.tab-group');
+                    return !document.getElementById('settings').hidden &&
+                        [...document.querySelectorAll('.tab-group')].every(group => {
+                            const open = group === own;
+                            const label = group.querySelector('.tab-group-label');
+                            return label.getAttribute('aria-expanded') === String(open) &&
+                                group.querySelector('[role="tablist"]').hidden === !open && label.checkVisibility() &&
+                                label.querySelector('.tab-group-chevron').checkVisibility() === !open;
+                        });
+                })()`), true, `${subject}/${tab}/${width}/${theme}: only the active tab's group is open`);
+                if (tab === 'original' || tab === 'learning') {
                     assert.equal(await evaluate(`(() => {
                         const tools = document.getElementById('highlight-tools');
                         tools.open = true;
@@ -104,15 +117,17 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                         getComputedStyle(document.getElementById('subtitle')).color === getComputedStyle(badge).color;
                 })()`), true, `${subject}/${width}/${theme}: badge/title share a row and subtitle uses the subject accent`);
                 assert.equal(await evaluate(`(() => {
-                    const tabs = [...document.querySelectorAll('[role="tab"]')].map(button => button.getBoundingClientRect());
+                    const tabs = [...document.querySelectorAll('[role="tab"]')].filter(button => button.checkVisibility());
                     window.tutorTabBounds ??= {};
-                    const key = '${width}/${theme}';
-                    const bounds = tabs.map(rect => [rect.left, rect.width, rect.height]);
-                    const previous = window.tutorTabBounds[key];
-                    window.tutorTabBounds[key] = bounds;
-                    return !previous || bounds.every((rect, index) => rect.every((value, axis) =>
-                        Math.abs(value - previous[index][axis]) < 1));
-                })()`), true, `${subject}/${width}/${theme}: tabs retain identical dimensions in every view`);
+                    return tabs.length === 2 && tabs.every(tab => {
+                        const key = '${width}/${theme}/' + tab.id;
+                        const rect = tab.getBoundingClientRect();
+                        const bounds = [rect.left, rect.width, rect.height];
+                        const previous = window.tutorTabBounds[key];
+                        window.tutorTabBounds[key] = bounds;
+                        return !previous || bounds.every((value, axis) => Math.abs(value - previous[axis]) < 1);
+                    });
+                })()`), true, `${subject}/${width}/${theme}: tabs retain identical dimensions in every view of their group`);
                 if (tab === 'original') {
                     assert.equal(await evaluate(`[...document.querySelectorAll('#original-content article')].every(article => {
                         const style = getComputedStyle(article);
@@ -170,7 +185,7 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                     assert.equal(await evaluate(`(() => {
                         const controls = document.getElementById('learning-controls');
                         const tabs = document.querySelector('[role="tablist"]').getBoundingClientRect();
-                        const lastTab = document.getElementById('tab-quiz').getBoundingClientRect();
+                        const lastTab = [...document.querySelectorAll('.tab-group-label, [role="tab"]')].filter(item => item.checkVisibility()).map(item => item.getBoundingClientRect()).reduce((last, rect) => rect.right > last.right ? rect : last);
                         const bounds = controls.getBoundingClientRect();
                         // Wide screens place the toolbar at the end of the tab row; narrower screens give it its own row.
                         return !controls.closest('.tab-bar') && (innerWidth >= 1024 ?
@@ -229,18 +244,19 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                         const field = document.getElementById('player');
                         const a = label.getBoundingClientRect(), b = field.getBoundingClientRect();
                         const tabs = document.querySelector('.tab-bar').getBoundingClientRect();
-                        const tools = document.querySelector('.lesson-tools').getBoundingClientRect();
-                        const widths = [...document.querySelectorAll('[role="tab"]')].map(tab => tab.getBoundingClientRect().width);
+                        const widths = [...document.querySelectorAll('[role="tab"]')].filter(tab => tab.checkVisibility())
+                            .map(tab => tab.getBoundingClientRect().width);
                         const panel = document.querySelector('main').getBoundingClientRect();
                         return label.textContent === 'Přezdívka' && b.left > a.right && b.width >= 100 &&
                             Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < 2 &&
                             /3 písmena.*60 znaků/.test(field.title) &&
                             field.getAttribute('aria-describedby').includes('name-help') &&
-                            Math.abs(tools.bottom - panel.top) <= 1 &&
+                            document.querySelector('.lesson-tools').getBoundingClientRect().height === 0 &&
+                            Math.abs(tabs.bottom - panel.top) <= 1 &&
                             Math.abs(tabs.left - panel.left) <= 1 &&
                             Math.abs(tabs.right - panel.right) <= 1 &&
                             Math.max(...widths) - Math.min(...widths) <= 1 &&
-                            (innerWidth < 1024 || widths.every(width => width >= 190 && width <= 194));
+                            (innerWidth < 1024 || widths.every(width => width >= 142 && width <= 146));
                     })()`), true, `${subject}/${width}/${theme}: attached tabs and single-row name`);
                     assert.equal(await evaluate(`(() => {
                         const canvas = document.createElement('canvas');
@@ -349,8 +365,11 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                 assert.equal(tabLayouts.some(layout => layout.scrolling), true, 'includes a tall scrolling tab');
                 assert.equal(tabLayouts.some(layout => !layout.scrolling), true, 'includes a short non-scrolling tab');
             }
-            await evaluate(`document.querySelector('[data-tab="original"]').focus()`);
-            for (const [key, tab] of [['ArrowLeft', 'quiz'], ['Home', 'original'], ['End', 'quiz'], ['ArrowRight', 'original'], ['ArrowRight', 'learning']]) {
+            await evaluate(`(async () => {
+                await window.switchTutorTab('original');
+                document.querySelector('[data-tab="original"]').focus();
+            })()`);
+            for (const [key, tab] of [['ArrowLeft', 'learning'], ['Home', 'original'], ['End', 'learning'], ['ArrowRight', 'original'], ['ArrowRight', 'learning']]) {
                 await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key });
                 await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key });
                 await evaluate('window.waitForTutorTab()');
@@ -359,6 +378,16 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                     !document.getElementById('${tab}').hidden &&
                     document.querySelectorAll('[role="tab"][tabindex="0"]').length === 1`), true, `${subject}: tab keyboard ${key}`);
             }
+            assert.equal(await evaluate(`(async () => {
+                document.getElementById('group-test').click();
+                await window.waitForTutorTab();
+                const quiz = document.getElementById('tab-quiz');
+                const opened = document.activeElement === quiz && quiz.getAttribute('aria-selected') === 'true' &&
+                    document.getElementById('tabs-learn').hidden && !document.getElementById('tabs-test').hidden;
+                document.getElementById('group-test').click();
+                await window.waitForTutorTab();
+                return opened && quiz.getAttribute('aria-selected') === 'true';
+            })()`), true, `${subject}/${width}/${theme}: a collapsed group label opens its first tab`);
             assert.deepEqual(await evaluate(`(async () => {
                 await window.switchTutorTab('learning');
                 const content = document.getElementById('learning-content').getBoundingClientRect();

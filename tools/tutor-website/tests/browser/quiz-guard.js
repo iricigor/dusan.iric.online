@@ -3,6 +3,13 @@
 const assert = require('node:assert/strict');
 const { setTimeout: delay } = require('node:timers/promises');
 
+// Polling right after a navigation can hit the old page while it is being replaced; treat that as not ready yet.
+const settled = promise => promise.catch(error => {
+    if (/navigated or closed|context was destroyed/i.test(error.message)) return false;
+    throw error;
+});
+
+
 async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject, lesson }) {
     const startGuardedQuiz = () => evaluate(`(async () => {
         await window.switchTutorTab('quiz');
@@ -30,7 +37,7 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
     const unfinished = await quizSnapshot();
     const contentBeforeExport = await evaluate(`document.getElementById('lesson-data').textContent`);
     const recordsBeforeExport = await evaluate(`JSON.stringify(Object.entries(sessionStorage))`);
-    await evaluate(`document.querySelector('#quiz-tools summary').click(); document.getElementById('quiz-export').click()`);
+    await evaluate(`document.querySelector('#settings summary').click(); document.getElementById('lesson-export').click()`);
     assert.deepEqual(await quizSnapshot(), unfinished, `${subject}: export preserves an active quiz and entered answers`);
     assert.equal(await evaluate(`document.getElementById('lesson-data').textContent`), contentBeforeExport,
         `${subject}: export does not mutate embedded lesson data`);
@@ -100,6 +107,10 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
     await evaluate(`window.switchTutorTab('learning')`);
     await evaluate(`document.getElementById('quiz-stay').click()`);
     assert.deepEqual(await quizSnapshot(), unfinished, `${subject}: explicit continue button preserves quiz`);
+    await evaluate(`document.getElementById('group-learn').click()`);
+    assert.equal(await evaluate(`document.getElementById('quiz-leave-dialog').open`), true, `${subject}: group labels also guard an unfinished quiz`);
+    await evaluate(`document.getElementById('quiz-stay').click()`);
+    assert.deepEqual(await quizSnapshot(), unfinished, `${subject}: continuing after a group label click preserves quiz`);
     await evaluate(`window.switchTutorTab('learning')`);
     await evaluate(`(async () => {
         document.getElementById('quiz-leave').click();
@@ -113,8 +124,8 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
     await startGuardedQuiz();
     await handleDialog(() => client.send('Page.reload'), true, 'beforeunload');
     for (let attempt = 0; attempt < 100; attempt++) {
-        if (await evaluate(`document.getElementById('topic')?.textContent === ${JSON.stringify(lesson.topic)} &&
-            document.querySelector('[aria-selected="true"]')?.dataset.tab === 'original'`)) break;
+        if (await settled(evaluate(`document.getElementById('topic')?.textContent === ${JSON.stringify(lesson.topic)} &&
+            document.querySelector('[aria-selected="true"]')?.dataset.tab === 'original'`))) break;
         await delay(50);
     }
     assert.equal(await unloadProtected(), false, `${subject}: accepted reload discards unfinished attempt`);
@@ -135,7 +146,7 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
         return { original, invalid, tabs: [...document.querySelectorAll('[data-tab]')].map(tab => tab.dataset.tab) };
     })()`), {
         original: lesson.original.map(section => section.text),
-        invalid: Array(12).fill(true), tabs: ['original', 'learning', 'quiz']
+        invalid: Array(12).fill(true), tabs: ['original', 'learning', 'quiz', 'print']
     });
 }
 

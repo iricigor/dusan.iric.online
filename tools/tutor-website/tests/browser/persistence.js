@@ -2,6 +2,13 @@
 
 const assert = require('node:assert/strict');
 const { setTimeout: delay } = require('node:timers/promises');
+
+// Polling right after a navigation can hit the old page while it is being replaced; treat that as not ready yet.
+const settled = promise => promise.catch(error => {
+    if (/navigated or closed|context was destroyed/i.test(error.message)) return false;
+    throw error;
+});
+
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -12,7 +19,7 @@ async function checkPersistence({ client, evaluate, capture, subject, lesson, fi
     const savedCount = subject === 'maths' ? 6 : 3;
     await client.send('Page.navigate', { url: pathToFileURL(file).href + '?reload' });
     for (let attempt = 0; attempt < 100; attempt++) {
-        if (await evaluate(`location.search === "?reload" && document.querySelectorAll("#leaderboard-content tbody tr").length === ${savedCount}`)) break;
+        if (await settled(evaluate(`location.search === "?reload" && document.querySelectorAll("#leaderboard-content tbody tr").length === ${savedCount}`))) break;
         await delay(50);
     }
     assert.equal(await evaluate('document.querySelectorAll("#leaderboard-content tbody tr").length'), savedCount);
@@ -21,7 +28,7 @@ async function checkPersistence({ client, evaluate, capture, subject, lesson, fi
     fs.writeFileSync(file, renderLesson(subject, otherLesson));
     await client.send('Page.navigate', { url: pathToFileURL(file).href + '?other-lesson' });
     for (let attempt = 0; attempt < 100; attempt++) {
-        if (await evaluate(`document.getElementById('topic')?.textContent === '${otherLesson.topic}'`)) break;
+        if (await settled(evaluate(`document.getElementById('topic')?.textContent === '${otherLesson.topic}'`))) break;
         await delay(50);
     }
     assert.equal(await evaluate('document.getElementById("leaderboard-content").textContent'), 'Zatím žádné výsledky.');
@@ -58,7 +65,7 @@ async function checkPersistence({ client, evaluate, capture, subject, lesson, fi
         const injection = await client.send('Page.addScriptToEvaluateOnNewDocument', { source });
         await client.send('Page.navigate', { url: pathToFileURL(file).href + '?' + scenario });
         for (let attempt = 0; attempt < 100; attempt++) {
-            if (await evaluate(`location.search === '?${scenario}' && !!document.getElementById('topic')?.textContent`)) break;
+            if (await settled(evaluate(`location.search === '?${scenario}' && !!document.getElementById('topic')?.textContent`))) break;
             await delay(50);
         }
         await evaluate(finishEasy);
