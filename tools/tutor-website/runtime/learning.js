@@ -277,14 +277,15 @@ function initializeTutorLearning(lesson, subject) {
                 element.prepend(label);
             } else {
                 element.setAttribute('aria-label', styles[style]);
-                if (style === 'important') element.setAttribute('role', 'note');
+                if (style === 'important' || style === 'extra') element.setAttribute('role', 'note');
             }
         }
         return element;
     };
-    const paragraphs = (blocks, target) => (blocks || []).map((block, index) =>
+    const paragraphs = (blocks, target, { extraLabelled = true } = {}) => (blocks || []).map((block, index) =>
         styleParagraph(paragraph(block.text, block.style === 'quote' ? 'blockquote' : 'p',
-            { target: target ? `${target}.${index}.text` : undefined }), block.style));
+            { target: target ? `${target}.${index}.text` : undefined }), block.style,
+        block.style !== 'extra' || extraLabelled));
     // Image files stay next to the page; the build supplies only verified metadata.
     const imageData = $('lesson-images')?.textContent ? JSON.parse($('lesson-images').textContent) : { files: {} };
     const figure = file => {
