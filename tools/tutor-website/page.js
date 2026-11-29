@@ -15,11 +15,13 @@ function readRuntimeSource(subject) {
         .map(file => fs.readFileSync(path.join(__dirname, file), 'utf8')).join('\n');
 }
 
-function renderPage(lesson, subject, publicationUrl) {
+function renderPage(lesson, subject, publicationUrl, images) {
     if (!['history', 'maths', 'english'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
     const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[char]);
+    const json = value => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,
+        char => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
     const replacements = {
         TITLE: escapeHtml(lesson.topic),
         FAVICON: encodeURIComponent(fs.readFileSync(path.join(__dirname, 'favicon.svg'), 'utf8')).replace(/'/g, '%27'),
@@ -31,12 +33,12 @@ function renderPage(lesson, subject, publicationUrl) {
         TIMING: subject === 'history' ? '<div id="bonus" aria-hidden="true"><div id="bonus-bar"></div></div>' : '',
         SHARE: `<aside class="lesson-share" aria-label="Odkaz na lekci"><div><p>Otevři si tuto lekci na jiném zařízení naskenováním QR kódu nebo kliknutím na odkaz:</p><a href="${escapeHtml(publicationUrl)}">${escapeHtml(publicationUrl)}</a></div>${createQrSvg(publicationUrl)}</aside>`,
         STYLES: fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8'),
-        DATA: JSON.stringify(lesson).replace(/[<>&\u2028\u2029]/g,
-            char => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`),
+        DATA: json(lesson),
+        IMAGES: images ? `\n    <script id="lesson-images" type="application/json">${json(images)}</script>` : '',
         APP: readRuntimeSource(subject)
     };
     return fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8')
-        .replace(/@@(TITLE|FAVICON|WEBPAGE_LOGO|SUBJECT|SUBJECT_ID|VOICE_SWITCH|VOICE_WARNING|TIMING|SHARE|STYLES|DATA|APP)@@/g, (_, key) => replacements[key]);
+        .replace(/@@(TITLE|FAVICON|WEBPAGE_LOGO|SUBJECT|SUBJECT_ID|VOICE_SWITCH|VOICE_WARNING|TIMING|SHARE|STYLES|DATA|IMAGES|APP)@@/g, (_, key) => replacements[key]);
 }
 
 module.exports = { renderPage, readRuntimeSource };

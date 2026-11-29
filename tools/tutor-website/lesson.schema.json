@@ -12,6 +12,7 @@
     "topic": { "$ref": "#/$defs/text" },
     "subtitle": { "$ref": "#/$defs/text" },
     "audience": { "$ref": "#/$defs/text" },
+    "topicImage": { "$ref": "#/$defs/imageFile" },
     "highlights": {
       "type": "array",
       "items": {
@@ -121,6 +122,7 @@
           "icon": { "$ref": "#/$defs/icon" },
           "sentences": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/text" } },
           "explanation": { "$ref": "#/$defs/text" },
+          "image": { "$ref": "#/$defs/imageFile" },
           "audio": { "$ref": "#/$defs/englishAudio" },
           "paragraphs": { "$ref": "#/$defs/paragraphs" }
         }
@@ -239,6 +241,7 @@
     "icon": { "type": "string", "minLength": 1, "maxLength": 32 },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
     "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "imageFile": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.webp$" },
     "difficulty": { "enum": ["easy", "medium", "hard"] },
     "numericValue": { "type": "string", "minLength": 1, "maxLength": 80 },
     "englishAssessment": {

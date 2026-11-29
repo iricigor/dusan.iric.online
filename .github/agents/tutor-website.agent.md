@@ -70,6 +70,13 @@ quiz scores and resets on reload. History may optionally supply `timeline`
 events linked by zero-based chunk index, with reviewed event years and optional
 birth/death brackets. No timeline metadata means no rail or reserved space;
 keep old lesson JSON valid. Preserve card order while sorting timeline nodes.
+History may also reference AI illustrations by file name only: `topicImage`
+for a Učit se introduction and at most one chunk `image`. They are separate
+WebP files in `<lesson-id>-img` next to `<lesson-id>.html`, never embedded.
+`tools\tutor-website\images.js` validates the folder and its `manifest.json`
+(Czech alt/caption, generation prompt) and converts generated PNGs; the page
+shows one shared AI note, portrait images beside the text and wider images
+below it. See `tools\tutor-website\docs\images.md`. Other subjects reject images.
 Use the generator README's metadata shapes, responsive behavior and limits.
 The generator supports guided learning examples and separate quiz practice, exact typed
 answer evaluation, partial scoring, grades and named per-lesson browser-session
@@ -350,6 +357,9 @@ For `build`:
    overwrites. Set `overwriteApproved: true` only with the user's permission
    for that exact existing output. Never bypass validation or repair educational
    content without returning the problem to its subject tutor.
+   For a lesson with images, `outputPath` must be `<lesson-id>.html` and the
+   builder validates the sibling `<lesson-id>-img` folder inside the artifact
+   directory; return image or manifest errors to the subject tutor.
 3. Run `node --test tools\tutor-website\tests\*.test.js`.
    Return command failures and diagnostics explicitly. Do not report success
    when building or required checks failed.
@@ -367,6 +377,9 @@ For `build`:
    leaderboard, browser-tab favicon and both header/footer identity marks.
    Check the header mark's alignment against the complete title/subtitle block,
    approved desktop/mobile sizes and unobstructed navigation in both themes.
+   With images, also check they load offline from the sibling folder, alt text
+   and captions, the single AI note, portrait/wide placement and stacking on
+   narrow screens, and that hints, glossary and highlights still work.
    For a single-subject draft, inspect its behavior
    directly; the shared tests cover the other subject.
    Use the existing browser tooling. A skipped fixture browser test is not

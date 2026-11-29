@@ -7,10 +7,9 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { setTimeout: delay } = require('node:timers/promises');
 
-const browserPath = process.env.TUTOR_BROWSER_PATH || [
-    path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-    path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe')
-].find(file => fs.existsSync(file));
+const { findBrowser } = require('../../images.js');
+
+const browserPath = findBrowser();
 
 async function connect(url, events) {
     const socket = new WebSocket(url);

@@ -98,6 +98,65 @@ Keep exact answers and endpoints in assessment JSON; they may be explained
 after submission. Do not change scoring or preserved original text to fit
 the wording.
 
+## AI illustrations (optional)
+
+History lessons may show AI-generated illustrations in **Učit se**: one topic
+image above the explanations and at most one image per explanation chunk.
+`capabilities.images` lists the current format, size limits and converter;
+`tools\tutor-website\docs\images.md` is the full contract.
+
+- **Consent and availability:** for a newly authored lesson, ask once whether
+  the user wants illustrations. Generate images only after an explicit yes,
+  using the host's image-generation tool. If no such tool is available, say so
+  and build the lesson without images. Never add images to a prepared default
+  that is reused unchanged.
+- **Selection:** illustrate only explanations where a picture helps a child
+  understand the place, object, situation or sequence. About half the chunks is
+  a reasonable upper target, not a quota. A topic image is optional.
+- **Files:** keep lesson JSON, draft HTML and images together in the session
+  artifact directory: `<lesson-id>.json`, `<lesson-id>.html` and the folder
+  `<lesson-id>-img\`. Lesson JSON stores file names only: top-level
+  `topicImage` and chunk `image`, lowercase kebab-case `.webp` names such as
+  `topic.webp` or `prazska-defenestrace.webp`. Each file is used once.
+- **Conversion:** immediately after each generation, convert the tool's PNG
+  into the lesson folder and remove the temporary PNG:
+  `node tools\tutor-website\images.js convert "<absolute png>" "<artifacts>\<lesson-id>-img\<name>.webp" --remove-source`.
+  It resizes to the website limits and fails explicitly without Edge/Chrome.
+- **Manifest:** write `<lesson-id>-img\manifest.json`, keyed by file name, with
+  Czech `alt` text describing what is shown for a child who cannot see it, an
+  optional short Czech `caption`, and the exact English `prompt` used. Do not
+  put other files in the folder. The page adds one shared AI note; do not
+  repeat „AI“ in captions or alt text.
+
+### Prompt rules
+
+- Write prompts in English from the lesson's own reviewed content. Never send
+  private source material, learner data or full original texts.
+- Depict scenes, places, objects and everyday life of the period. Do not
+  claim to portray a specific real person's face; show figures from a
+  distance, from behind or as generic period people, and say so in alt text.
+- No text, letters, numbers, dates, signatures, coats of arms with lettering
+  or labelled maps in the image; add "no text, no lettering" to every prompt.
+- Keep clothing, buildings, tools and weapons plausible for the time and place.
+  Avoid gore, cruelty, fear-inducing close-ups and modern objects; show violent
+  events (battles, executions, defenestration) indirectly and calmly.
+
+### Visual style
+
+Use one consistent style for the whole lesson and repeat it in every prompt:
+a soft hand-painted children's book illustration, warm slightly sepia palette
+matching the history theme, one clear main subject, simple calm background,
+gentle light, readable at small sizes, no borders, frames or vignettes.
+Prefer landscape compositions; use portrait only for a tall single subject.
+
+### Image review
+
+Inspect every generated image before keeping it. Regenerate or drop images
+with visible text, anachronisms, distorted people or hands, misleading
+historical claims, frightening content or a style that does not match. The
+builder validates files, names, sizes and the manifest, not historical
+meaning. Present the images with the draft; they are approved only with it.
+
 ## Draft handoff and educational review
 
 Follow tutor-common's "Responsibility and handoff" and "Drafts, review, and

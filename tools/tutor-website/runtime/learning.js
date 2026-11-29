@@ -241,9 +241,26 @@ function initializeTutorLearning(lesson, subject) {
     const paragraphs = (blocks, target) => (blocks || []).map((block, index) =>
         styleParagraph(paragraph(block.text, block.style === 'quote' ? 'blockquote' : 'p',
             { target: target ? `${target}.${index}.text` : undefined }), block.style));
+    // Image files stay next to the page; the build supplies only verified metadata.
+    const imageData = $('lesson-images')?.textContent ? JSON.parse($('lesson-images').textContent) : { files: {} };
+    const figure = file => {
+        const data = imageData.files[file];
+        if (!data) return undefined;
+        const element = node('figure', undefined, `lesson-figure ${data.height > data.width ? 'lesson-figure-portrait' : 'lesson-figure-wide'}`);
+        const image = node('img');
+        image.src = `${imageData.folder}/${encodeURIComponent(file)}`;
+        image.alt = data.alt;
+        image.width = data.width;
+        image.height = data.height;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        element.append(image);
+        if (data.caption) element.append(node('figcaption', data.caption));
+        return element;
+    };
     const speech = subject.listening ? initializeTutorSpeech({ node, button,
         warning: $('voice-warning'), voiceSwitch: $('voice-switch') }) : null;
-    const context = { $, node, button, disclose, hint, paragraph, paragraphs, heading, speech };
+    const context = { $, node, button, disclose, hint, paragraph, paragraphs, heading, speech, figure };
     $('topic').textContent = lesson.topic;
     $('subtitle').textContent = lesson.subtitle || 'Každým krokem objevíš něco nového. Zkus to!';
     subject.renderOriginalIntroduction?.(context, lesson);

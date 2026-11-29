@@ -7,6 +7,7 @@ const { validateLesson } = require('./validate.js');
 const { MODES } = require('./runtime.js');
 const { PROGRESSIVE_MODES, PROGRESSIVE_MEDIUM_MINIMUM } = require('./maths.js');
 const { colors } = require('./highlights.js');
+const { IMAGE_LIMITS, MANIFEST, imageFolderName, referencedImages, loadLessonImages } = require('./images.js');
 
 const PUBLICATION_ORIGIN = 'https://dusan.iric.online/';
 
@@ -48,6 +49,13 @@ function capabilities(subject) {
         answerDuration: 'active-answering-only-excludes-feedback-and-hidden-quiz',
         inlineHighlighting: { colors: [...colors], tabs: ['original', 'learning'], childStorage: 'tab-session-including-reloads' },
         optionalTimeline: subject === 'history',
+        ...(subject === 'history' ? { images: {
+            source: 'ai-generated-illustrations', placements: ['topic', 'chunk'], maxPerChunk: 1, recommendedChunkCoverage: 0.5,
+            format: 'webp', maxWidth: IMAGE_LIMITS.longSide, maxHeight: IMAGE_LIMITS.shortSide,
+            maxPortraitWidth: IMAGE_LIMITS.shortSide, maxPortraitHeight: IMAGE_LIMITS.longSide, maxBytes: IMAGE_LIMITS.maxBytes,
+            directory: '<lesson-id>-img next to <lesson-id>.html', manifest: MANIFEST, embedded: false,
+            converter: path.join(__dirname, 'images.js')
+        } } : {}),
         ...(subject === 'english' ? { listening: { provider: 'browser-speech-synthesis', voice: 'local-English',
             playback: 'single-play-pause-resume-button', availability: 'single-page-warning',
             voiceSelection: 'documented-local-male-female-pair', replay: 'unrestricted', microphone: false } } : {}),
@@ -74,9 +82,21 @@ function getPublicationUrl(subject, lessonId, publicationPath = `test/${lessonId
     return new URL(encodedPath, PUBLICATION_ORIGIN).href;
 }
 
-function renderLesson(subject, lesson, publicationPath) {
+function checkImagePaths(lesson, publicationPath = `test/${lesson.id}.html`) {
+    if (!referencedImages(lesson).length) return false;
+    if (path.posix.basename(publicationPath) !== `${lesson.id}.html`) {
+        throw new Error(`Lessons with images must be published as ${lesson.id}.html next to ${imageFolderName(lesson.id)}/`);
+    }
+    return true;
+}
+
+// imageDirectory is only needed when the lesson references images.
+function renderLesson(subject, lesson, publicationPath, imageDirectory) {
     validateLesson(subject, lesson);
-    return renderPage(lesson, subject, getPublicationUrl(subject, lesson.id, publicationPath));
+    const url = getPublicationUrl(subject, lesson.id, publicationPath);
+    const images = checkImagePaths(lesson, publicationPath) ? loadLessonImages(lesson, imageDirectory ||
+        (() => { throw new Error(`Lesson images need the ${imageFolderName(lesson.id)} directory`); })()) : undefined;
+    return renderPage(lesson, subject, url, images);
 }
 
 function within(file, directory) {
@@ -117,12 +137,21 @@ function build(request) {
     const lesson = JSON.parse(fs.readFileSync(input, 'utf8'));
     validateLesson(request.subject, lesson);
     const lessonUrl = getPublicationUrl(request.subject, lesson.id, request.publicationPath);
-    const html = renderPage(lesson, request.subject, lessonUrl);
+    let images;
+    let imageDirectory;
+    if (checkImagePaths(lesson, request.publicationPath)) {
+        if (path.basename(output) !== `${lesson.id}.html`) throw new Error(`Lessons with images must be built as ${lesson.id}.html next to ${imageFolderName(lesson.id)}`);
+        imageDirectory = canonical(path.join(path.dirname(output), imageFolderName(lesson.id)));
+        if (!within(imageDirectory, directory) || within(imageDirectory, root)) throw new Error('Image folder must resolve inside artifactDirectory (including links)');
+        images = loadLessonImages(lesson, imageDirectory);
+    }
+    const html = renderPage(lesson, request.subject, lessonUrl, images);
     if (fs.existsSync(output) && fs.statSync(output).nlink > 1) throw new Error('Output has multiple hard links; choose a new artifact path');
     fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, html, { encoding: 'utf8', flag: request.overwriteApproved ? 'w' : 'wx' });
     return {
         inputPath: input, outputPath: output, publicationUrl: lessonUrl,
+        ...(images ? { imageDirectory, images: Object.keys(images.files) } : {}),
         generation: supported.generation, assessment: supported.assessment, limitations: supported.limitations
     };
 }
