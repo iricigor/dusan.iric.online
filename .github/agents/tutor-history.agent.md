@@ -111,8 +111,17 @@ image above the explanations and at most one image per explanation chunk.
   and build the lesson without images. Never add images to a prepared default
   that is reused unchanged.
 - **Selection:** illustrate only explanations where a picture helps a child
-  understand the place, object, situation or sequence. About half the chunks is
-  a reasonable upper target, not a quota. A topic image is optional.
+  understand the place, object, situation, person or sequence. About half the
+  chunks is a reasonable upper target, not a quota. A topic image is optional.
+  At least one in five images must be portrait format (for example 2 of 9).
+- **Key people:** prioritize portraits of one or two of the most important
+  historical persons in the lesson (for example the ruler or founder the
+  lesson is about). Each portrait must be recognizably associated with the
+  person's well-known depictions in reliable sources: describe in the prompt
+  the age shown, hair, beard, glasses or their absence, typical clothing,
+  uniform and insignia as they appear in those sources. Name the person in
+  the caption and alt text. Do not portray people whose appearance is not
+  documented; use a related place or object instead.
 - **Files:** keep lesson JSON, draft HTML and images together in the session
   artifact directory: `<lesson-id>.json`, `<lesson-id>.html` and the folder
   `<lesson-id>-img\`. Lesson JSON stores file names only: top-level
@@ -132,11 +141,15 @@ image above the explanations and at most one image per explanation chunk.
 
 - Write prompts in English from the lesson's own reviewed content. Never send
   private source material, learner data or full original texts.
-- Depict scenes, places, objects and everyday life of the period. Do not
-  claim to portray a specific real person's face; show figures from a
-  distance, from behind or as generic period people, and say so in alt text.
+- Depict scenes, places, objects and everyday life of the period. Apart from
+  the documented key-person portraits above, show people from a distance, from
+  behind or as generic period figures, not as claimed likenesses.
 - No text, letters, numbers, dates, signatures, coats of arms with lettering
   or labelled maps in the image; add "no text, no lettering" to every prompt.
+- Do not generate maps. Image models draw convincing but wrong historical
+  borders (for example 1914 Serbia without Kosovo and today's North
+  Macedonia, or Russian Poland given to Germany). Use a place, object or
+  person instead, and explain territories in the text.
 - Keep clothing, buildings, tools and weapons plausible for the time and place.
   Avoid gore, cruelty, fear-inducing close-ups and modern objects; show violent
   events (battles, executions, defenestration) indirectly and calmly.
@@ -146,8 +159,28 @@ image above the explanations and at most one image per explanation chunk.
 Use one consistent style for the whole lesson and repeat it in every prompt:
 a soft hand-painted children's book illustration, warm slightly sepia palette
 matching the history theme, one clear main subject, simple calm background,
-gentle light, readable at small sizes, no borders, frames or vignettes.
-Prefer landscape compositions; use portrait only for a tall single subject.
+gentle light, readable at small sizes, no borders or frames. The page fades
+image edges softly into the card, so do not ask for vignettes. Use landscape
+for scenes and portrait for people and tall single subjects.
+
+### Historical correctness check
+
+Before keeping an image, verify every visible detail against reliable
+sources for the exact time and place, and correct the prompt and regenerate
+when anything is wrong. Check at least:
+
+- flags, colours, coats of arms and uniforms valid at that date (for example
+  the white-over-red bicolour in Prague in October 1918, not a later flag);
+- a portrayed person's documented appearance at the age shown: hair, beard,
+  moustache, glasses or no glasses, clothing and decorations (for example,
+  whether Masaryk is usually shown wearing glasses);
+- buildings, vehicles, weapons, tools and clothing matching the period and
+  region, with no anachronisms or modern objects;
+- that the scene does not suggest something the lesson does not teach, such
+  as a person being present at an event they did not attend.
+
+State in the draft summary which details were checked and any remaining
+uncertainty; drop an image rather than keep a doubtful one.
 
 ### Image review
 

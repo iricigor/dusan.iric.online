@@ -11,8 +11,13 @@ target, not a requirement. Maths and English reject image fields. Prepared
 defaults and existing lessons stay image-free and valid without a version change.
 
 The history tutor generates images only after the user explicitly asks for
-them, using the host's image-generation tool, and follows the prompt, style
-and review rules in `.github/agents/tutor-history.agent.md`. Images are
+them, using the host's image-generation tool, and follows the prompt, style,
+key-person and historical-correctness rules in
+`.github/agents/tutor-history.agent.md`: a soft hand-painted style,
+at least one in five images in portrait format, portraits of one or two key
+people that resemble their well-known depictions, and every visible detail
+(flags, uniforms, glasses, buildings) checked for the period. AI-drawn maps
+are not allowed because their historical borders are unreliable. Images are
 illustrations, never historical evidence. The page adds one Czech note to the
 introduction: „Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové
 prameny.“ Individual images carry no separate AI label.
@@ -106,8 +111,10 @@ it is not a learning card and does not count toward progress. Layout follows
 the actual image dimensions: portrait images float beside the explanation,
 alternating right and left; landscape and square images appear below the
 explanation text, before the hint drawer. On screens up to 550px portrait
-images stack above the text. Images have intrinsic width/height, lazy
-loading, rounded borders and readable captions in both themes. Glossary terms,
+images stack above the text. Image edges fade softly into the card (a CSS
+mask, no border); callouts beside a portrait stay beside it instead of running
+underneath. Images have intrinsic width/height, lazy
+loading, faded edges and readable captions in both themes. Glossary terms,
 highlights, hints, progress and the quiz are unchanged.
 
 ## Publication
