@@ -93,6 +93,10 @@ Allowed styles are `plain`, `note`, `example`, `tip`, `warning`, `comment`, `fun
 (**Zajímavost navíc**), a dashed, labelled callout for optional related facts
 outside the core lesson; it is rejected in `original`. Labels are Czech
 text, not color alone; source labels sit outside the preserved source paragraph.
+In history learning cards whose heading starts with `Zajímavost navíc:`,
+that heading supplies the visible label: `extra` paragraphs omit their repeated
+label but retain dashed callout styling and an accessible named `note` role.
+Other headings and subjects keep visible `extra` labels; other styles are unchanged.
 All values remain inert plain text with glossary support in teaching notes.
 No author-supplied HTML, CSS, class names or scripts are accepted.
 Original sections may also supply `paragraphs` to style existing paragraphs

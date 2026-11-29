@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Velká válka a cesta k Československu</title>
+    <title>Rovnice: pátrání po neznámé</title>
     <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0D%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23f1f5f9%22%2F%3E%0D%0A%20%20%3Cg%20id%3D%22mark%22%20transform%3D%22matrix(1.47619%200%200%201.47619%20-4.66666%20-11.30952)%22%3E%0D%0A%20%20%20%20%3Cpath%20fill%3D%22%231e3c72%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%2012h5c5.5%200%209%203%209%208.5S20.5%2029%2015%2029h-5a1%201%200%200%201-1-1V13a1%201%200%200%201%201-1zm4%204.5v8h1c2.5%200%204-1.5%204-4s-1.5-4-4-4z%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M17%209%205%2014v5%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0D%0A%20%20%3C%2Fg%3E%0D%0A%3C%2Fsvg%3E%0D%0A">
     <style>:root {
     color-scheme: light;
@@ -11,7 +11,7 @@
     --primary: #174cb5; --border: #cbd5e1; --good: #146b3a; --bad: #b42318;
     --warning: #875300; --shadow: 0 4px 12px #1720330d;
     --violet: #7036b0; --teal: #087574;
-    --history-accent: #80551d; --maths-accent: #086e79; --english-accent: #a34400;
+    --history-accent: #80551d; --maths-accent: #086e79;
     --history-paper: #f9f0dd; --maths-paper: #eaf4f7;
     --fun: #955900; --fun-paper: #fff0c2;
 }
@@ -22,7 +22,7 @@
         --primary: #9fc1ff; --border: #52657e; --good: #75e2a2; --bad: #ffaaa1;
         --warning: #ffd082; --shadow: 0 4px 12px #0003;
         --violet: #d7b1ff; --teal: #77dfda;
-        --history-accent: #e2c28f; --maths-accent: #8bd5df; --english-accent: #ffb675;
+        --history-accent: #e2c28f; --maths-accent: #8bd5df;
         --history-paper: #2c2e2f; --maths-paper: #1e343f;
         --fun: #ffd47b; --fun-paper: #46371f;
     }
@@ -33,23 +33,12 @@
     --primary: #9fc1ff; --border: #52657e; --good: #75e2a2; --bad: #ffaaa1;
     --warning: #ffd082; --shadow: 0 4px 12px #0003;
     --violet: #d7b1ff; --teal: #77dfda;
-    --history-accent: #e2c28f; --maths-accent: #8bd5df; --english-accent: #ffb675;
+    --history-accent: #e2c28f; --maths-accent: #8bd5df;
     --history-paper: #2c2e2f; --maths-paper: #1e343f;
     --fun: #ffd47b; --fun-paper: #46371f;
 }
 body[data-subject="history"] { --subject-accent: var(--history-accent); --subject-paper: var(--history-paper); --subject-pattern: radial-gradient(color-mix(in srgb, var(--subject-accent) 8.5%, transparent) .675px, transparent .9px); --subject-pattern-size: 5px 7px; }
 body[data-subject="maths"] { --subject-accent: var(--maths-accent); --subject-paper: var(--maths-paper); --subject-pattern: linear-gradient(color-mix(in srgb, var(--subject-accent) 8.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--subject-accent) 8.5%, transparent) 1px, transparent 1px); --subject-pattern-size: 1rem 1rem; }
-body[data-subject="english"] { --subject-accent: var(--english-accent); --subject-paper: var(--card); --subject-pattern: linear-gradient(transparent 97%, color-mix(in srgb, var(--subject-accent) 4%, transparent) 97%); --subject-pattern-size: 100% 1.75rem; }
-body[data-subject="english"] .original-note.callout-note { --callout: var(--subject-accent); }
-.listening-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
-.listening-controls p { flex-basis: 100%; margin: 0; }
-body[data-subject="english"] .listening-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; border: 1px solid var(--english-accent); border-radius: 2rem; padding: .35rem .6rem; color: var(--english-accent); background: color-mix(in srgb, var(--english-accent) 6%, var(--card)); font-size: .85rem; font-weight: 600; }
-.listening-icon { font-size: 1.1em; }
-.voice-warning { color: var(--warning); }
-.voice-switch { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex: 0 0 92px; min-width: 92px; padding: .2rem .5rem; border-radius: 2rem; }
-.voice-switch span { font-size: 1.4rem; filter: grayscale(1); opacity: .5; }
-.voice-switch[aria-checked="false"] .voice-male, .voice-switch[aria-checked="true"] .voice-female { filter: none; opacity: 1; }
-#question-material { overflow-wrap: anywhere; }
 body[data-subject] :is(header, #original, #learning, #glossary-toggle, #glossary-drawer, #definition) { --primary: var(--subject-accent); }
 body[data-subject] :is(#original-content .card:not(.callout), #learning-content .card:not(.callout)) { background-color: var(--subject-paper); background-image: var(--subject-pattern); background-size: var(--subject-pattern-size); }
 * { box-sizing: border-box; }
@@ -60,7 +49,7 @@ header { position: sticky; top: 0; z-index: 2; background: var(--card); padding:
 .heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .lesson-identity { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 0; }
 .lesson-title-group { min-width: 0; }
-.lesson-header-mark, .lesson-footer-mark { display: block; flex-shrink: 0; color: var(--primary); }
+.lesson-header-mark, .lesson-footer-mark { display: block; flex-shrink: 0; object-fit: contain; }
 .lesson-header-mark { width: 64px; height: 64px; }
 .lesson-footer { display: flex; justify-content: center; padding: 0 1rem 1.5rem; }
 .lesson-footer-mark { width: 96px; height: 96px; }
@@ -79,8 +68,6 @@ button { cursor: pointer; min-height: 44px; border: 1px solid var(--border); bor
 button:where(:not(:disabled):not(.term):not(.correction)):hover { background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
 button:hover { border-color: var(--primary); color: var(--primary); }
 .tab-bar { display: flex; align-items: stretch; gap: .5rem; margin-top: .75rem; border-bottom: 1px solid var(--border); }
-.lesson-tools { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; }
-.lesson-tools:not(:has(> :not([hidden]))) { display: none; }
 nav { flex: 1; min-width: 0; gap: .35rem; flex-wrap: nowrap; }
 .tab-bar nav { margin-top: 0; }
 nav button { display: flex; flex: 1 1 0; max-width: 12rem; align-items: center; justify-content: center; gap: .5rem; min-width: 0; border: 1px solid transparent; border-radius: .65rem .65rem 0 0; margin-bottom: -1px; color: var(--muted); background: var(--bg); font-weight: bold; line-height: 1.4; }
@@ -105,9 +92,6 @@ main { max-width: 1088px; width: calc(100% - 2rem); margin: 0 auto 1.5rem; paddi
 .callout-example { --callout: var(--teal); }
 .callout-tip { --callout: var(--good); }
 .callout-warning { --callout: var(--warning); }
-.callout-important { --callout: var(--primary); outline: 2px solid transparent; outline-offset: 2px; }
-#original:not([hidden]) .callout-important { animation: important-glow .8s ease-out; }
-.original-text .callout-important::before { content: "⭐ Důležité"; display: block; color: var(--callout); font-weight: bold; margin-bottom: .5rem; white-space: normal; }
 .callout-comment { --callout: var(--muted); }
 .callout-fun { --callout: var(--fun); position: relative; background: var(--fun-paper); border: 1px solid color-mix(in srgb, var(--fun) 55%, var(--border)); border-left: 5px solid var(--fun); }
 .callout-fun::before, .callout-fun::after { content: ""; position: absolute; pointer-events: none; background: var(--fun); opacity: .65; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
@@ -115,13 +99,7 @@ main { max-width: 1088px; width: calc(100% - 2rem); margin: 0 auto 1.5rem; paddi
 .callout-fun::after { top: 1.6rem; right: .65rem; width: .55rem; height: .55rem; }
 .callout-fun > .callout-label { display: table; padding: .1rem .6rem; margin-bottom: .5rem; border-radius: 2rem; background: color-mix(in srgb, var(--fun) 16%, transparent); }
 .callout-fun .card-icon { display: inline-grid; place-items: center; min-width: 2rem; min-height: 2rem; border-radius: 50%; background: color-mix(in srgb, var(--fun) 20%, transparent); }
-.callout-extra { --callout: var(--primary); border-left-style: dashed; background: color-mix(in srgb, var(--callout) 7%, var(--card)); }
-.callout-extra > .callout-label { display: table; padding: .1rem .6rem; margin-bottom: .5rem; border: 1px solid var(--callout); border-radius: 2rem; }
 .callout-quote { --callout: var(--teal); font-style: italic; margin-inline: 0; }
-.comic-context { overflow-wrap: anywhere; }
-.comic-context h2 { margin-top: 0; color: var(--primary); }
-.comic-panel-description, .comic-description-note { color: var(--muted); font-size: .95rem; line-height: 1.6; margin-block: .75rem; }
-.comic-panel-description p { margin: .25rem 0; }
 .original-text { white-space: pre-wrap; }
 .original-text:has(> :nth-child(2)) { white-space: normal; }
 .original-text > * { white-space: pre-wrap; }
@@ -139,7 +117,6 @@ main { max-width: 1088px; width: calc(100% - 2rem); margin: 0 auto 1.5rem; paddi
 .learning-controls button:disabled { opacity: .5; }
 .term, .correction { display: inline; min-height: 0; padding: .1em 0; border: 0; border-radius: .2rem; background: transparent; font: inherit; color: var(--primary); text-decoration: underline dotted; text-underline-offset: .2em; }
 .correction { color: var(--bad); white-space: pre-wrap; text-align: left; }
-body[data-subject="english"] .correction-variant { color: var(--subject-accent); }
 #glossary { display: flex; flex-direction: column; gap: .25rem; padding-top: 1rem; overflow-y: auto; min-height: 0; }
 #glossary button { text-align: left; background: transparent; border-color: transparent; padding: .35rem .5rem; overflow-wrap: anywhere; font-size: .95rem; }
 details { border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: .5rem; padding: .5rem 1rem; margin-top: 1rem; }
@@ -175,22 +152,6 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
 .explored-control { grid-column: 3; justify-self: end; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--card); color: var(--primary); font-size: .85rem; white-space: nowrap; cursor: pointer; user-select: none; }
 .explored-control input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--primary); cursor: pointer; }
 .explored-control:has(:checked) { background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
-body[data-subject="english"] :is(#original-content, #learning-content) .card:not(.callout) { border-color: color-mix(in srgb, var(--border) 65%, var(--card)); box-shadow: none; }
-body[data-subject="english"] #original-content .card:has(.original-card-footer) { margin-bottom: 2rem; }
-body[data-subject="english"] .lesson-section { min-width: 0; margin-block: 0 2.5rem; }
-body[data-subject="english"] .lesson-section-heading { margin: 0 0 1.25rem; padding-top: .5rem; color: var(--text); font-size: 1.5rem; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere; }
-body[data-subject="english"] .lesson-section .card > h3:first-child { margin-top: 0; font-size: 1.15rem; line-height: 1.4; color: var(--primary); }
-body[data-subject="english"] .english-passage { max-width: 70ch; }
-body[data-subject="english"] .english-dialogue p { margin-block: .6rem; }
-body[data-subject="english"] .english-examples p { margin-block: .85rem; }
-body[data-subject="english"] .original-card-footer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5rem; margin: .75rem 0 calc(-1 * var(--card-padding) - 22px); }
-body[data-subject="english"] .learning-card-footer { grid-template-columns: auto auto minmax(0, 1fr); }
-body[data-subject="english"] :is(.original-card-footer, .learning-card-footer) .listening-controls { display: contents; }
-body[data-subject="english"] :is(.original-card-footer, .learning-card-footer) .listening-controls p { grid-column: 1 / -1; grid-row: 1; margin: 0; text-align: left; color: var(--bad); }
-body[data-subject="english"] :is(.original-card-footer, .learning-card-footer) .listening-toggle { grid-column: 1; grid-row: 2; }
-body[data-subject="english"] .learning-card-footer :is(.hint-toggle, .explored-control) { grid-row: 2; }
-body[data-subject="english"] .learning-card-footer .explored-control { grid-column: 3; }
-body[data-subject="english"] .original-note { margin-block: 1rem; }
 #learning.has-timeline { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1rem; }
 #learning-content { min-width: 0; }
 .learning-timeline { position: sticky; top: var(--learning-offset, 12rem); max-height: calc(100dvh - var(--learning-offset, 12rem) - 1rem); overflow: auto; align-self: start; padding-right: 2rem; }
@@ -261,30 +222,10 @@ input[type="text"] { width: 100%; max-width: 35rem; border: 1px solid var(--bord
 .question-heading { display: flex; align-items: baseline; }
 .question-heading h2 { min-width: 0; }
 #answers { display: grid; gap: .75rem; }
-#answers button { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-width: 0; text-align: left; }
-#answers button:disabled { opacity: 1; }
-#answers .answer-correct { border: 2px solid var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); color: var(--good); font-weight: bold; }
-#answers .answer-incorrect { border: 2px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); color: var(--bad); }
-.answer-state-label { flex-shrink: 0; border: 1px solid currentColor; border-radius: 2rem; padding: .15rem .55rem; font-size: .78rem; font-weight: bold; white-space: nowrap; }
-#feedback { padding: 1rem; margin: 1rem 0; border: 2px solid var(--border); border-radius: .75rem; }
+#answers button { text-align: left; }
+#feedback { padding: 1rem; margin: 1rem 0; border: 2px solid var(--border); border-radius: .6rem; }
 #feedback.success { border-color: var(--good); background: color-mix(in srgb, var(--good) 8%, var(--card)); }
-#feedback.encouragement { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
-#feedback.try-again { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
-.feedback-heading { display: flex; align-items: center; gap: .65rem; margin-bottom: .65rem; }
-.feedback-icon { display: inline-grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--card); font-weight: bold; line-height: 1; }
-.feedback-heading-success { color: var(--good); }
-.feedback-heading-partial { color: var(--warning); }
-.feedback-heading-incorrect { color: var(--bad); }
-.feedback-heading-success :is(.feedback-icon, .feedback-points) { background: var(--good); }
-.feedback-heading-partial :is(.feedback-icon, .feedback-points) { background: var(--warning); }
-.feedback-heading-incorrect :is(.feedback-icon, .feedback-points) { background: var(--bad); }
-.feedback-title { font-size: 1.2rem; }
-.feedback-points { margin-left: auto; border-radius: 2rem; padding: .2rem .65rem; color: var(--card); font-size: .9rem; font-weight: bold; white-space: nowrap; }
-#feedback > :last-child { margin-bottom: 0; }
-#feedback h3 { margin-bottom: .2rem; }
-#feedback h3 + p { margin-top: 0; }
-#next { width: 100%; font-weight: bold; }
-#feedback.success + #next { border-color: var(--good); background: var(--good); color: var(--card); }
+#feedback.encouragement, #feedback.try-again { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
 .correct { color: var(--good); }
 .incorrect, #name-error, #storage-warning { color: var(--bad); }
 .grade { font-size: 1.4rem; font-weight: bold; text-align: center; padding: 1rem; border-radius: .75rem; background: var(--bg); color: var(--primary); }
@@ -330,8 +271,6 @@ a { color: var(--primary); }
 @keyframes pop { 50% { transform: scale(1.015); } }
 @keyframes shake { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
 @keyframes reveal { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes important-glow { 0%, 100% { outline-color: transparent; } 45% { outline-color: var(--callout); } }
-@keyframes definition-flip { from { opacity: .2; transform: perspective(900px) rotateY(-70deg) scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes tab-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes tab-leave { to { opacity: 0; transform: translateY(-4px); } }
 ::view-transition { pointer-events: none; }
@@ -341,7 +280,6 @@ a { color: var(--primary); }
 .success { animation: pop .3s ease; }
 .failure { animation: shake .3s ease; }
 .question-enter, #answers > *, .encouragement, .try-again, #results:not([hidden]), #definition:popover-open { animation: reveal .25s ease-out; }
-#definition.definition-flip:popover-open { animation: definition-flip .3s ease-out; }
 .question-enter { display: block; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } button:not(:disabled):hover { transform: none !important; } }
 @media (pointer: coarse) { #learning-content summary { min-height: 44px; } }
@@ -357,14 +295,7 @@ a { color: var(--primary); }
     #timeline-details:not([open]) + .timeline-track .timeline-year-link:hover { --year-background: color-mix(in srgb, var(--primary) 8%, var(--card)); --year-border: var(--primary); }
     #timeline-details:not([open]) + .timeline-track .timeline-year:has([aria-current]) .timeline-year-link { --year-background: color-mix(in srgb, var(--primary) 12%, var(--card)); --year-border: var(--primary); color: var(--primary); }
 }
-@media (min-width: 1100px) {
-    body[data-subject="english"] #original { grid-template-columns: minmax(0, 1fr) 22rem; }
-}
 @media (max-width: 760px) {
-    #answers button { align-items: flex-start; flex-wrap: wrap; }
-    .answer-state-label { margin-left: auto; }
-    .feedback-heading { flex-wrap: wrap; }
-    .feedback-points { margin-left: 0; }
     #learning.has-timeline { display: flex; flex-direction: column; gap: .5rem; }
     .learning-timeline { order: -1; position: static; width: 100%; padding-right: 0; max-height: none; overflow: visible; }
     .learning-timeline details { position: static; }
@@ -376,54 +307,43 @@ a { color: var(--primary); }
 @media (max-width: 550px) {
     body { font-size: 1rem; }
     header { padding: .5rem 1rem 0; }
-    .heading { position: relative; align-items: flex-start; }
+    .heading { align-items: flex-start; }
     .lesson-identity { gap: .5rem; }
-    .lesson-title-group { flex: 1; }
     .lesson-header-mark { width: 48px; height: 48px; }
     .lesson-footer-mark { width: 64px; height: 64px; }
-    .lesson-heading { flex-direction: column; align-items: flex-start; gap: .6rem; }
-    .lesson-heading .badge { max-width: calc(100% - 84px); padding: .1rem .4rem; font-size: .8rem; }
-    .lesson-heading h1 { margin-top: .6rem; }
-    .heading .motivation { line-height: 1.5; }
-    #theme { position: absolute; top: 0; right: 0; }
-    .heading:has(.voice-switch:not([hidden])) { padding-top: 3.5rem; }
-    .voice-switch { position: absolute; top: 0; right: 84px; }
+    .lesson-heading { gap: .5rem; }
+    .lesson-heading .badge { padding: .1rem .4rem; font-size: .8rem; }
     .card { --card-padding: 1rem; }
     .learning-card-footer { grid-template-columns: auto auto; justify-content: space-between; gap: .25rem; margin-inline: calc(-1 * var(--card-padding)); }
     .learning-card-footer .hint-toggle { grid-column: 1; padding-inline: .2rem; }
     .explored-control { grid-column: 2; padding-inline: .2rem; }
-    body[data-subject="english"] .learning-card-footer { margin-inline: -.5rem; }
-    body[data-subject="english"] .learning-card-footer :is(.listening-toggle, .explored-control) { min-width: 44px; padding-inline: .35rem; }
-    body[data-subject="english"] .learning-card-footer .listening-toggle > span:last-child,
-    body[data-subject="english"] .learning-card-footer .explored-control > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    body[data-subject="english"] .learning-card-footer .explored-control { justify-content: center; }
-    body[data-subject="english"] .learning-card-footer .hint-toggle { grid-column: 2; padding-inline: .6rem; }
     .tab-bar { gap: 0; }
     .tab-bar nav { gap: 0; }
-    .lesson-tools { gap: 0; }
     .learning-controls { gap: 0; }
     nav { gap: .2rem; }
     nav button { flex: 1; gap: .25rem; padding: .5rem .3rem; font-size: .85rem; }
+    .tab-bar:has(.learning-controls:not([hidden])) nav button { flex-direction: column; justify-content: flex-start; gap: .1rem; min-width: 44px; padding-inline: 0; font-size: .75rem; }
+    .tab-bar:has(.learning-controls:not([hidden])) nav button:first-child { min-width: min-content; }
     .tab-icon { width: 1rem; height: 1rem; }
     .player-row { gap: .5rem; }
 }
+@media (max-width: 400px) {
+    .heading { flex-wrap: wrap; gap: .5rem; }
+    .lesson-identity { flex-basis: 100%; order: 1; }
+    #theme { margin-left: auto; }
+}
 </style>
 </head>
-<body data-subject="history">
+<body data-subject="maths">
     <header id="page-header">
         <div class="heading">
             <div class="lesson-identity">
-                <svg class="lesson-header-mark" aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="64" height="64"><g transform="matrix(1.47619 0 0 1.47619 -4.66666 -11.30952)">
-    <path fill="currentColor" fill-rule="evenodd" d="M10 12h5c5.5 0 9 3 9 8.5S20.5 29 15 29h-5a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1zm4 4.5v8h1c2.5 0 4-1.5 4-4s-1.5-4-4-4z"/>
-    <path d="M17 9 5 14v5" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</svg>
+                <img class="lesson-header-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0D%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23f1f5f9%22%2F%3E%0D%0A%20%20%3Cg%20id%3D%22mark%22%20transform%3D%22matrix(1.47619%200%200%201.47619%20-4.66666%20-11.30952)%22%3E%0D%0A%20%20%20%20%3Cpath%20fill%3D%22%231e3c72%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%2012h5c5.5%200%209%203%209%208.5S20.5%2029%2015%2029h-5a1%201%200%200%201-1-1V13a1%201%200%200%201%201-1zm4%204.5v8h1c2.5%200%204-1.5%204-4s-1.5-4-4-4z%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M17%209%205%2014v5%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0D%0A%20%20%3C%2Fg%3E%0D%0A%3C%2Fsvg%3E%0D%0A" alt="" width="64" height="64">
                 <div class="lesson-title-group">
-                    <div class="lesson-heading"><span class="badge">Dějepis</span><h1 id="topic"></h1></div>
+                    <div class="lesson-heading"><span class="badge">Matematika</span><h1 id="topic"></h1></div>
                     <p id="subtitle" class="motivation"></p>
                 </div>
             </div>
-            
             <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Tmavý režim" title="Přepnout světlý nebo tmavý režim">
                 <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
                 <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 13A9 9 0 0 1 11 3.5 9 9 0 1 0 20.5 13Z"/></svg>
@@ -435,8 +355,6 @@ a { color: var(--primary); }
             <button id="tab-learning" type="button" role="tab" data-tab="learning" aria-controls="learning" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v16m0-16C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg><span>Učit se</span></button>
             <button id="tab-quiz" type="button" role="tab" data-tab="quiz" aria-controls="quiz" aria-selected="false" tabindex="-1"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10c3 0 5 11 3 12-1 1-4-3-4-3H8s-3 4-4 3C2 18 4 7 7 7ZM6 11h6m-3-3v6"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/></svg><span>Hrát si</span></button>
         </nav>
-        </div>
-        <div class="lesson-tools" role="group" aria-label="Nástroje lekce">
         <details id="highlight-tools" class="highlight-tools">
             <summary aria-label="Zvýraznění textu" aria-keyshortcuts="Alt+H" title="Zvýraznění textu (Alt+H)">🖍️</summary>
             <div class="highlight-panel">
@@ -470,12 +388,11 @@ a { color: var(--primary); }
     </header>
     <main>
         <noscript>Pro interaktivní lekci zapni JavaScript v prohlížeči.</noscript>
-        
         <p id="storage-warning" role="alert" hidden></p>
         <p id="highlight-warning" role="alert" hidden></p>
         <section id="original" role="tabpanel" aria-labelledby="tab-original" tabindex="0">
             <div id="original-content"></div>
-            <aside class="lesson-share" aria-label="Odkaz na lekci"><div><p>Otevři si tuto lekci na jiném zařízení naskenováním QR kódu nebo kliknutím na odkaz:</p><a href="https://dusan.iric.online/test/velka-valka-a-masaryk.html">https://dusan.iric.online/test/velka-valka-a-masaryk.html</a></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM24 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM35 12h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM5 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM21 33h1v1h-1zM23 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM21 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg></aside>
+            <aside class="lesson-share" aria-label="Odkaz na lekci"><div><p>Otevři si tuto lekci na jiném zařízení naskenováním QR kódu nebo kliknutím na odkaz:</p><a href="https://dusan.iric.online/maths/rovnice-patrani-po-nezname.html">https://dusan.iric.online/maths/rovnice-patrani-po-nezname.html</a></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM35 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM5 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM4 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM14 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg></aside>
         </section>
         <section id="learning" role="tabpanel" aria-labelledby="tab-learning" tabindex="0" hidden>
             <div id="learning-content"></div>
@@ -502,11 +419,10 @@ a { color: var(--primary); }
                     <p id="score" role="status" aria-atomic="true"></p>
                 </div>
                 <progress id="quiz-progress" aria-labelledby="progress" max="1" value="0"></progress>
-                <div id="bonus" aria-hidden="true"><div id="bonus-bar"></div></div>
+
                 <p id="difficulty" class="difficulty"></p>
                 <div class="question-heading"><span id="question-icon" class="card-icon" aria-hidden="true"></span><h2 id="question" tabindex="-1"></h2></div>
-                <div id="question-material" hidden></div>
-                <details id="answer-guide" hidden><summary>Jak odpovídat?</summary><p id="answer-help"></p></details>
+                <p id="answer-help" hidden></p>
                 <form id="answers" novalidate></form>
                 <div id="feedback" role="status" hidden></div>
                 <button id="next" type="button" hidden>Další úloha</button>
@@ -533,11 +449,7 @@ a { color: var(--primary); }
         </section>
     </main>
     <footer class="lesson-footer">
-        <svg class="lesson-footer-mark" aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="96" height="96"><g transform="matrix(1.47619 0 0 1.47619 -4.66666 -11.30952)">
-    <path fill="currentColor" fill-rule="evenodd" d="M10 12h5c5.5 0 9 3 9 8.5S20.5 29 15 29h-5a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1zm4 4.5v8h1c2.5 0 4-1.5 4-4s-1.5-4-4-4z"/>
-    <path d="M17 9 5 14v5" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</svg>
+        <img class="lesson-footer-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%2032%2032%22%3E%0D%0A%20%20%3Cdefs%3E%0D%0A%20%20%20%20%3CradialGradient%20id%3D%22tile%22%20cx%3D%220.3%22%20cy%3D%220.2%22%20r%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%23f1f5f9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9e8ed%22%2F%3E%3C%2FradialGradient%3E%0D%0A%20%20%20%20%3ClinearGradient%20id%3D%22ink%22%20x2%3D%220.7%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%234774aa%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%231e3c72%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2318516a%22%2F%3E%3C%2FlinearGradient%3E%0D%0A%20%20%20%20%3CclipPath%20id%3D%22letter%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M10%2012h5c5.5%200%209%203%209%208.5S20.5%2029%2015%2029h-5a1%201%200%200%201-1-1V13a1%201%200%200%201%201-1zm4%204.5v8h1c2.5%200%204-1.5%204-4s-1.5-4-4-4z%22%2F%3E%3C%2FclipPath%3E%0D%0A%20%20%3C%2Fdefs%3E%0D%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22url(%23tile)%22%2F%3E%0D%0A%20%20%3Crect%20x%3D%220.7%22%20y%3D%220.7%22%20width%3D%2230.6%22%20height%3D%2230.6%22%20rx%3D%226.3%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.85%22%20stroke-width%3D%220.5%22%2F%3E%0D%0A%20%20%3Cg%20id%3D%22mark%22%20transform%3D%22matrix(1.47619%200%200%201.47619%20-4.66666%20-11.30952)%22%3E%0D%0A%20%20%20%20%3Cpath%20fill%3D%22url(%23ink)%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%2012h5c5.5%200%209%203%209%208.5S20.5%2029%2015%2029h-5a1%201%200%200%201-1-1V13a1%201%200%200%201%201-1zm4%204.5v8h1c2.5%200%204-1.5%204-4s-1.5-4-4-4z%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M9.7%2027.5v-14a0.8%200.8%200%200%201%20.8-.8H15c4.3%200%207%202%207.7%205%22%20clip-path%3D%22url(%23letter)%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.3%22%20stroke-width%3D%220.4%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M17%209%205%2014v5%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0D%0A%20%20%3C%2Fg%3E%0D%0A%3C%2Fsvg%3E%0D%0A" alt="" width="96" height="96">
     </footer>
     <button id="glossary-toggle" type="button" aria-haspopup="dialog" aria-controls="glossary-drawer" aria-expanded="false" title="Otevřít slovníček" hidden><span aria-hidden="true">🔖</span><span>Slovníček</span></button>
     <aside id="glossary-drawer" popover="manual" role="dialog" aria-modal="false" aria-labelledby="glossary-title">
@@ -560,7 +472,7 @@ a { color: var(--primary); }
             <button id="quiz-leave" type="button">Ukončit kvíz a přepnout</button>
         </div>
     </dialog>
-    <script id="lesson-data" type="application/json">{"version":3,"subject":"history","language":"cs-CZ","id":"velka-valka-a-masaryk","topic":"Velká válka a cesta k Československu","subtitle":"Objev, jak spolu souvisejí příběhy vojáků a úsilí o nový stát.","audience":"Pro desetileté děti, také pro děti, které se učí česky","original":[{"heading":"Velká válka","text":"Velká válka – válčící strany, frontové linie, legie a nové zbraně"},{"heading":"Cesta k Československu","text":"Role Tomáše Garrigue Masaryka při utváření budoucího Československa"}],"review":"Místní návrh z 21. listopadu 2026, nyní s upravenými dvěma kartami o Jugoslávii a dvěma zajímavostmi v komentářových odstavcích. Původní dvě česká zadání jsou zachována s jedinou uživatelem výslovně vyžádanou změnou: druhé zadání začíná velkým písmenem Role místo role; doplnění není vydáváno za doslovně dodaný učebnicový text. Ověření první světové války, legií, Masarykova odboje a deklarace vychází z české Wikipedie, Vojenského historického ústavu, Ministerstva zahraničních věcí, ČT24 a Českého rozhlasu. Rozlišujeme dlouhodobé příčiny a červencovou krizi, okupaci Bosny roku 1878 a anexi roku 1908, císaře a následníka i Mladou Bosnu a Černou ruku. Vysoký věk císaře není sám vysvětlením války. Podíl osob spojených s Černou rukou není automaticky Principovým členstvím ani doloženým rozkazem celé srbské vlády. České životopisy ověřily role, životní data a otce uvedených osob; údaje o otcích nejsou zkoušeny. Vidovdan popisujeme jako historickou paměť, nikoli úplný rozbor bitvy roku 1389. ČT24 dokládá Principovo úmrtí v terezínské vojenské nemocnici 28. dubna 1918. Masarykovy srbské doklady dokládá Český rozhlas a Po stopách T. G. Masaryka; jednotlivé krycí údaje ani použití pasu při každé cestě nejsou tvrzeny. Vznik Království SHS ze Srbska, území někdejšího Černohorského království a jihoslovanských oblastí bývalého Rakouska-Uherska porovnáváme s ČT24 a českým heslem o Černohorském království; neprezentujeme všechny části jako dvě rovnoprávně a jednomyslně spojená království. Na žádost uživatele zjednodušujeme poválečný přehled: rozpad začal roku 1991, války v oblasti probíhaly v letech 1991–1999 a válka v Kosovu skončila roku 1999. Netvrdíme nepřetržité trvání původní federace do roku 1999 nebo 2006 ani konec všech regionálních konfliktů roku 1999. OSN dokládá správu Kosova od června 1999 a konečné rozdělení společného státu Srbska a Černé Hory roku 2006; nejde o tvrzení, že po roce 2006 už nikdo další nevyhlásil nezávislost. Cizojazyčné důvěryhodné zdroje uživatel výslovně povolil. Podrobný rok přejmenování 2003 již není součástí této výuky ani správné odpovědi v kvízu; související otázka m25 nyní ověřuje rozdělení roku 2006. U Československa zůstává rozlišení roku 1939, obnovení roku 1945 a zániku federace 31. prosince 1992 podle ústavního zákona č. 542/1992 Sb.; text zákona byl správně přečten s windows-1250. Zajímavost o mužích ve Vídni vychází z BBC News: uživatel uvedl rok 1912, zdroj dokládá rok 1913, kdy Hitler ještě žil ve Vídni, Tito pracoval ve Wiener Neustadtu a Stalin pobyl asi měsíc; vzájemná setkání se netvrdí. Zajímavosti o poštovních holubech a krycím názvu tank vycházejí z Českého rozhlasu a Ministerstva obrany a nejsou zkoušeny. Dřívější blokovaný článek iDNES a chybné heslo Bosenská anexní krize nebyly použity; aktuální Britannica byla blokována a stránka NATO poskytla pouze přihlašovací obsah, proto netvoří plně konzultované prameny. Všech 50 otázek zůstává českých. Neproběhlo archivní ověření ani úplný rozbor právní kontinuity států.","sources":[{"title":"Česká Wikipedie: první světová válka, strany, fronty a technika","url":"https://cs.wikipedia.org/wiki/Prvn%C3%AD_sv%C4%9Btov%C3%A1_v%C3%A1lka"},{"title":"Česká Wikipedie: československé legie","url":"https://cs.wikipedia.org/wiki/%C4%8Ceskoslovensk%C3%A9_legie"},{"title":"Vojenský historický ústav: bitva u Zborova","url":"https://www.vhu.cz/bitva-u-zborova/"},{"title":"Vojenský historický ústav: počátky tanků","url":"https://www.vhu.cz/15411/"},{"title":"Česká Wikipedie: Tomáš Garrigue Masaryk, život a zahraniční odboj","url":"https://cs.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Garrigue_Masaryk"},{"title":"Česká Wikipedie: Edvard Beneš, život a diplomacie","url":"https://cs.wikipedia.org/wiki/Edvard_Bene%C5%A1"},{"title":"Česká Wikipedie: Milan Rastislav Štefánik, život a legie","url":"https://cs.wikipedia.org/wiki/Milan_Rastislav_%C5%A0tef%C3%A1nik"},{"title":"Ministerstvo zahraničních věcí: Washingtonská deklarace z 18. října 1918","url":"https://mzv.gov.cz/jnp/cz/zahranicni_vztahy/verejna_diplomacie/vyroci_2018/rok_1918/washingtonska_deklarace_pariz_18_rijna.html?force_format=mobile"},{"title":"ČT24: dlouhodobé příčiny války a soupeření na Balkáně","url":"https://ct24.ceskatelevize.cz/clanek/svet/atentat-v-sarajevu-velkou-valku-zahajil-co-ji-ale-zpusobilo-332954"},{"title":"Česká Wikipedie: okupace Bosny roku 1878 a anexe roku 1908","url":"https://cs.wikipedia.org/wiki/Rakousko-uhersk%C3%A1_okupace_Bosny_a_Hercegoviny"},{"title":"Česká Wikipedie: František Josef I., život a vláda","url":"https://cs.wikipedia.org/wiki/Franti%C5%A1ek_Josef_I."},{"title":"Česká Wikipedie: František Ferdinand d’Este, život a otec","url":"https://cs.wikipedia.org/wiki/Franti%C5%A1ek_Ferdinand_d%E2%80%99Este"},{"title":"Česká Wikipedie: Vidovdan","url":"https://cs.wikipedia.org/wiki/Vidovdan"},{"title":"ČT24: Gavrilo Princip, Mladá Bosna, Černá ruka a věznění v Terezíně","url":"https://ct24.ceskatelevize.cz/clanek/domaci/pred-sto-lety-zemrel-muz-ktery-dal-zaminku-k-prvni-svetove-valce-79944"},{"title":"Česká Wikipedie: Gavrilo Princip, životopis a příslušnost k Mladé Bosně","url":"https://cs.wikipedia.org/wiki/Gavrilo_Princip"},{"title":"Český rozhlas: Masarykovy srbské pasy","url":"https://plus.rozhlas.cz/martin-jezek-aleksandar-i-karadjordjevic-6557180"},{"title":"Po stopách T. G. Masaryka: srbský pas vystavený roku 1917","url":"https://tg-masaryk.cz/cs/mapa/?id=298\u0026misto=Pobyt-T.-G.-Masaryka-v-roce-1917"},{"title":"ČT24: vznik Království Srbů, Chorvatů a Slovinců a pozdější Jugoslávie","url":"https://ct24.ceskatelevize.cz/clanek/svet/snatek-z-rozumu-spojil-vzdalene-narody-do-jednoho-statu-pred-sto-lety-vznikla-jugoslavie-72734"},{"title":"Česká Wikipedie: různé podoby Jugoslávie a jejich zánik","url":"https://cs.wikipedia.org/wiki/Jugosl%C3%A1vie"},{"title":"Česká Wikipedie: Československo, okupace a obnovení státu","url":"https://cs.wikipedia.org/wiki/%C4%8Ceskoslovensko"},{"title":"Poslanecká sněmovna: ústavní zákon č. 542/1992 Sb. o zániku federace","url":"https://www.psp.cz/docs/laws/1992/542.html"},{"title":"Český rozhlas: poštovní holubi za první světové války","url":"https://plus.rozhlas.cz/iva-pekarkova-pocta-postovnim-holubum-9084392"},{"title":"Ministerstvo obrany: původ krycího názvu tank","url":"https://spojar.mo.gov.cz/clanky/tank-vojenske-tajemstvi-ktere-zlidovelo"},{"title":"Česká Wikipedie: Černohorské království a začlenění do společného státu","url":"https://cs.wikipedia.org/wiki/%C4%8Cernohorsk%C3%A9_kr%C3%A1lovstv%C3%AD"},{"title":"OSN: rozpad Jugoslávie a rozdělení Srbska a Černé Hory roku 2006","url":"https://www.un.org/en/about-us/member-states/yugoslavia"},{"title":"OSN: mezinárodní správa Kosova od června 1999","url":"https://peacekeeping.un.org/en/factsheet/unmik"},{"title":"ČT24: konec války v Kosovu a mezinárodní mise roku 1999","url":"https://ct24.ceskatelevize.cz/clanek/svet/zajistovat-bezpeci-vsem-obyvatelum-mise-v-kosovu-byla-pro-cechy-prvni-v-ramci-nato-28013"},{"title":"Česká Wikipedie: Sarajevo dnes a za Rakouska-Uherska","url":"https://cs.wikipedia.org/wiki/Sarajevo"},{"title":"BBC News (Andy Walker): 1913 – Hitler, Trotsky, Tito, Freud and Stalin in Vienna (přetisk BBC)","url":"https://www.transcend.org/tms/2013/04/1913-when-hitler-trotsky-tito-freud-and-stalin-all-lived-in-the-same-place/"}],"corrections":[],"glossary":[{"term":"Velká válka","forms":["Velké války","Velkou válku"],"definition":"Dobové označení první světové války z let 1914–1918. Bojovalo se na několika světadílech a na moři."},{"term":"Dohoda","forms":["Dohody","Dohodě","Dohodou"],"definition":"Skupina spojeneckých států. Její základ tvořily Francie, Velká Británie a Rusko. Později na této straně bojovaly také Itálie a USA."},{"term":"ústřední mocnosti","forms":["Ústřední mocnosti","ústředních mocností","ústředním mocnostem"],"definition":"Válčící skupina Německa a Rakouska-Uherska, ke které se přidaly Osmanská říše a Bulharsko. Proti ní bojovala Dohoda."},{"term":"Trojspolek","forms":["Trojspolku"],"definition":"Předválečné spojenectví Německa, Rakouska-Uherska a Itálie. Není totožné s ústředními mocnostmi ve válce: Itálie do války vstoupila na opačné straně."},{"term":"mobilizace","forms":["mobilizaci"],"definition":"Povolání vojáků a příprava armády k válce. Mnozí povolaní muži museli opustit práci a rodinu."},{"term":"fronta","forms":["fronty","frontě","frontu","frontové linie"],"definition":"Oblast, kde se střetávají nepřátelské armády. Frontová linie ukazuje jejich dotyk na mapě, ne státní hranici. V čase se může posouvat."},{"term":"zákop","forms":["zákopy","zákopu","zákopech","zákopů"],"definition":"Dlouhý vyhloubený příkop, který vojákům poskytoval kryt. V zákopech bylo často bláto, chlad a špatné hygienické podmínky."},{"term":"kulomet","forms":["kulomety","kulometů"],"definition":"Zbraň, která dokáže rychle vystřelit mnoho ran za sebou. Kulomety existovaly už před první světovou válkou."},{"term":"dělostřelectvo","forms":["dělostřelectva"],"definition":"Část armády používající děla. Děla ostřelovala cíle na velkou vzdálenost a ničila také zákopy."},{"term":"tank","forms":["tanky","tanků"],"definition":"Obrněné bojové vozidlo na pásech. První tanky měly pomoci překonávat překážky a zákopy, ale často se porouchaly."},{"term":"bojové plyny","forms":["bojových plynů"],"definition":"Jedovaté chemické látky používané jako zbraň. Vojáci se proti nim chránili plynovými maskami; ani ochrana neodstranila všechna nebezpečí."},{"term":"ponorka","forms":["ponorky","ponorek"],"definition":"Loď schopná plout pod hladinou. Za války ponorky útočily i na obchodní lodě, které převážely zásoby."},{"term":"zázemí","forms":[],"definition":"Oblast mimo přímé boje. Lidé zde pracují, zásobují vojsko a pečují o rodiny; i oni mohou trpět válkou."},{"term":"legie","forms":["legií","legiím","legionáři","legionářů"],"definition":"Československé dobrovolnické vojenské jednotky v zahraničí. Vznikaly hlavně v Rusku, Francii a Itálii a bojovaly na straně Dohody za samostatný stát."},{"term":"krajané","forms":["krajanů","krajané v zahraničí"],"definition":"Lidé pocházející ze stejné země, kteří žijí jinde. Čeští a slovenští krajané podporovali zahraniční odboj penězi, veřejnými akcemi i vstupem do vojska."},{"term":"odboj","forms":["odboje","odboji"],"definition":"Organizované úsilí proti stávající moci. Za první světové války usiloval československý odboj o samostatnost mimo Rakousko-Uhersko."},{"term":"diplomacie","forms":["diplomacii","diplomatická jednání","diplomatické"],"definition":"Vyjednávání mezi představiteli států. Masaryk a jeho spolupracovníci tak získávali podporu pro budoucí Československo."},{"term":"Tomáš Garrigue Masaryk","forms":["Tomáše Garrigue Masaryka","Tomáše Garrigua Masaryka","Masaryk","Masaryka","Masarykovu","Masarykovým","TGM"],"definition":"Profesor, politik a vůdce zahraničního odboje, později první prezident Československa. Žil v letech 1850–1937. Jeho otcem byl kočí Josef Masaryk. Prezidentem Československa byl v letech 1918–1935. Zkratka TGM označuje jeho jméno."},{"term":"Edvard Beneš","forms":["Edvarda Beneše","Beneš","Beneše"],"definition":"Politik a diplomat, Masarykův spolupracovník v zahraničním odboji. Žil v letech 1884–1948. Jeho otcem byl Matěj Beneš. V Československé národní radě působil jako generální tajemník a jednal se zahraničními představiteli."},{"term":"Milan Rastislav Štefánik","forms":["Milana Rastislava Štefánika","Štefánik","Štefánika"],"definition":"Slovenský astronom, politik a generál francouzské armády. Žil v letech 1880–1919. Jeho otcem byl evangelický farář Pavel, slovensky Pavol, Štefánik. Pomáhal organizovat legie a získávat zahraniční podporu."},{"term":"Československá národní rada","forms":["Československé národní rady","Československou národní radu","národní rada","rady"],"definition":"Vedení zahraničního odboje založené roku 1916 v Paříži. Masaryk byl jeho předsedou. Rada zastupovala úsilí o společný stát Čechů a Slováků."},{"term":"Washingtonská deklarace","forms":["Washingtonské deklarace","Washingtonskou deklaraci"],"definition":"Prohlášení nezávislosti připravené pod Masarykovým vedením ve Washingtonu a zveřejněné 18. října 1918. Popsalo budoucí Československo jako demokratickou republiku."},{"term":"republika","forms":["republiky","republiku","republikou"],"definition":"Stát, jehož hlava není dědičný král nebo císař. Československo mělo v čele voleného prezidenta."},{"term":"demokracie","forms":["demokratickou","demokratická","demokratické"],"definition":"Způsob správy státu, v němž se lidé podílejí na rozhodování, zejména prostřednictvím voleb. Důležitá jsou také občanská práva a pravidla omezující moc."},{"term":"příměří","forms":[],"definition":"Dohoda o zastavení bojů. Není to totéž jako mírová smlouva, která řeší také podmínky míru."},{"term":"Národní výbor","forms":["Národního výboru"],"definition":"Domácí politický orgán. Jeho představitelé 28. října 1918 v Praze převzali moc a vyhlásili československý stát."},{"term":"kolonialismus","forms":["kolonialismu","kolonie","kolonií"],"definition":"Ovládání jiných zemí a jejich obyvatel cizí mocností. Velmoci získávaly suroviny, trhy a moc; kolonizovaní lidé často nemohli rozhodovat o vlastní zemi."},{"term":"imperialismus","forms":["imperialismu"],"definition":"Snaha rozšiřovat moc státu nad jinými zeměmi. Může jít o vojenské ovládání, kolonie nebo hospodářský a politický vliv."},{"term":"nacionalismus","forms":["nacionalismu"],"definition":"Zdůrazňování příslušnosti k národu a jeho zájmů. Požadavek samostatnosti není totéž co nenávist k ostatním; vyhrocený nacionalismus však může ostatní národy ohrožovat."},{"term":"Osmanská říše","forms":["Osmanské říše","Osmanskou říši"],"definition":"Velká říše s centrem na území dnešního Turecka. Před první světovou válkou ztrácela území a vliv na Balkáně. Není totožná s dnešní Tureckou republikou."},{"term":"Balkán","forms":["Balkáně","Balkánu"],"definition":"Oblast jihovýchodní Evropy, do které patří například Srbsko a Bosna a Hercegovina. Žijí zde různé národy a náboženské skupiny."},{"term":"Sarajevo","forms":["Sarajevu","Sarajeva"],"definition":"Dnes je Sarajevo hlavním městem Bosny a Hercegoviny na Balkáně. Roku 1914 leželo v Bosně a Hercegovině, která po anexi roku 1908 patřila k Rakousku-Uhersku. Nebylo tedy městem tehdejšího Království Srbska."},{"term":"okupace","forms":["okupaci","okupací","okupované"],"definition":"Obsazení území cizím vojskem. Rakousko-Uhersko obsadilo Bosnu a Hercegovinu roku 1878, ale území formálně stále patřilo Osmanské říši."},{"term":"anexe","forms":["anexi","anexí","anektovalo"],"definition":"Připojení cizího území ke svému státu. Rakousko-Uhersko anektovalo Bosnu a Hercegovinu roku 1908. To není stejná událost jako okupace roku 1878."},{"term":"František Josef I.","forms":["Františka Josefa I.","Františku Josefovi I."],"definition":"Rakouský císař z rodu Habsburků, žil v letech 1830–1916. Jeho otcem byl arcivévoda František Karel. Vládl rakouské monarchii od roku 1848; od roku 1867 stál v čele Rakouska-Uherska. Byl také českým a uherským králem. Nebyl obětí sarajevského atentátu."},{"term":"František Ferdinand d’Este","forms":["Františka Ferdinanda d’Este","František Ferdinand","Františka Ferdinanda"],"definition":"Rakousko-uherský následník trůnu, žil v letech 1863–1914. Jeho otcem byl arcivévoda Karel Ludvík. Byl synovcem císaře Františka Josefa I. V Sarajevu byl zavražděn, než nastoupil na trůn."},{"term":"Vidovdan","forms":["Vidovdanu"],"definition":"Srbský náboženský a památný den, dnes 28. června. Připomíná bitvu na Kosově poli roku 1389 a v srbské paměti utrpení, oběť i odpor. Na tento den připadl sarajevský atentát roku 1914."},{"term":"Gavrilo Princip","forms":["Gavrila Principa","Princip","Principa"],"definition":"Bosenskosrbský student a politický aktivista z hnutí Mladá Bosna, žil v letech 1894–1918. Jeho otcem byl rolník Petar Princip. Spáchal sarajevský atentát, byl zatčen a odsouzen k vězení. Zemřel na tuberkulózu v Terezíně, tehdy v Rakousku-Uhersku."},{"term":"Mladá Bosna","forms":["Mladé Bosny","Mladou Bosnu"],"definition":"Hnutí mladých lidí různých národností v Bosně proti rakousko-uherské nadvládě. Patřil k němu Gavrilo Princip. Mělo vazby na lidi z Černé ruky, ale šlo o jiné hnutí."},{"term":"Černá ruka","forms":["Černé ruky","Černou ruku","Crna Ruka"],"definition":"Tajná nacionalistická organizace v Srbsku, srbsky Crna Ruka. Lidé spojení s ní pomohli sarajevským atentátníkům. Není totožná s Mladou Bosnou ani se srbskou vládou."},{"term":"ultimátum","forms":["ultimáta","ultimátu"],"definition":"Poslední požadavek spojený s hrozbou, pokud nebude splněn. Rakousko-Uhersko předložilo Srbsku ultimátum v červenci 1914."},{"term":"Terezín","forms":["Terezíně","Terezína"],"definition":"Město a pevnost v dnešní České republice. Princip tam byl vězněn a zemřel roku 1918. Tehdy toto místo patřilo Rakousku-Uhersku; Československo ještě nevzniklo."},{"term":"pas","forms":["pasy","pasu"],"definition":"Cestovní doklad. Masaryk v zahraničním odboji získal pasy vydané zastupitelstvími Království Srbska. Takový doklad neznamená, že se člověk narodil v Srbsku."},{"term":"Království Srbů, Chorvatů a Slovinců","forms":["Království SHS"],"definition":"Společný jihoslovanský stát vzniklý 1. prosince 1918. Roku 1929 byl přejmenován na Království Jugoslávie. Nebyl to další název Československa."},{"term":"Jugoslávie","forms":["Jugoslávii","Jugoslávská","jugoslávská","Jugoslávií"],"definition":"Název několika postupně existujících jihoslovanských států. Království bylo obsazeno roku 1941; po válce vznikla federativní republika. Rozpad velké federace začal roku 1991 a provázely ho války, později také válka v Kosovu, která skončila roku 1999. Poslední společný stát Srbska a Černé Hory se rozdělil roku 2006."},{"term":"federace","forms":["federaci","federativní","federativní republika"],"definition":"Společný stát složený z částí s vlastními institucemi. Československou federaci tvořily česká a slovenská republika; poválečnou Jugoslávii tvořilo šest republik."}],"chunks":[{"heading":"Proč se malé místo objevilo ve světové válce?","sentences":["Velká válka je jiné označení první světové války z let 1914–1918.","Na Vidovdan, 28. června 1914, došlo v Sarajevu k atentátu na rakousko-uherského následníka trůnu.","Atentát byl podnětem, ale napětí mezi velmocemi, zbrojení a soupeření existovaly už dříve.","Dne 28. července 1914 vyhlásilo Rakousko-Uhersko válku Srbsku.","Rozhodnutí dalších vlád a jejich spojenectví rozšířila boje; mobilizace povolala muže do armád."],"explanation":"Představ si několik propojených sporů. Jeden může rozpoutat další, ale lidé stále rozhodují, co udělají. Válku tedy nezpůsobil jen jeden atentát ani automatický příkaz ze smlouvy."},{"heading":"Kořeny války: moc, kolonie a strach","sentences":["První světová válka neměla jednu jedinou kořenovou příčinu.","Británie, Francie, Německo a další velmoci soupeřily o vliv, kolonie, suroviny a trhy.","Kolonialismus znamenal ovládání cizích zemí a jejich obyvatel; souvisel s imperialismem, snahou rozšiřovat moc.","Spory o Maroko například zhoršily vztahy Německa s Francií a Británií.","Státy budovaly větší armády a loďstva; strach z protivníka podporoval další zbrojení.","Nacionalismus, spojenectví a rozhodnutí vlád pak pomohly změnit místní spor ve světovou válku."],"explanation":"Rozlišuj dlouhodobé příčiny a bezprostřední podnět. Koloniální soupeření a zbrojení zvyšovaly napětí; atentát v Sarajevu vyvolal krizi. Ani jedno samo nevysvětluje všechna rozhodnutí.","paragraphs":[{"style":"tip","text":"Zkus dokončit dvě věty: Napětí rostlo, protože… Válka začala v létě 1914, když… První věta patří ke kořenům konfliktu, druhá k jeho vypuknutí."}]},{"heading":"Slábnoucí Osmanská říše a Bosna","sentences":["Osmanská říše měla centrum na území dnešního Turecka, ale před válkou ztrácela území a vliv na Balkáně.","Balkánské národy chtěly větší samostatnost a velmoci soupeřily o vliv v této oblasti.","Srbsko rozšiřovalo svůj vliv; Rakousko-Uhersko se obávalo jeho posílení a Rusko Srbsko podporovalo.","Roku 1878 Rakousko-Uhersko vojensky obsadilo a začalo spravovat Bosnu a Hercegovinu, která formálně zůstala osmanská.","Roku 1908 toto území anektovalo, tedy prohlásilo za připojené ke své říši.","Anexe zhoršila vztahy se Srbskem a Ruskem; Srbsko samo Bosnu předtím nespravovalo.","Balkánské války v letech 1912–1913 dále změnily hranice a prohloubily spory."],"explanation":"Oprava časté záměny: 1878 je okupace, 1908 je anexe. Bosna měla obyvatele různých národností a vyznání; nelze ji jednoduše označit za území patřící pouze jednomu národu."},{"heading":"Starý císař a jeho následník nejsou stejný člověk","sentences":["František Josef I. byl rakouský císař a český i uherský král; žil v letech 1830–1916 a jeho otcem byl arcivévoda František Karel.","Rakouské monarchii vládl od roku 1848 do roku 1916; od roku 1867 stál v čele Rakouska-Uherska.","Při vypuknutí války v červenci 1914 mu bylo 83 let a v srpnu oslavil 84. narozeniny.","Jeho vysoký věk a otázka nástupnictví patří k dobovému kontextu, nejsou však samy vysvětlením světové války.","František Ferdinand d’Este byl jeho synovec a následník trůnu; žil v letech 1863–1914 a jeho otcem byl arcivévoda Karel Ludvík.","Právě následník, nikoli císař, byl v Sarajevu zavražděn; František Ferdinand nikdy na trůn nenastoupil.","František Josef schválil válku proti Srbsku roku 1914 a zemřel až během války roku 1916."],"explanation":"V podobných jménech pomůže role: František Josef už vládl, František Ferdinand měl teprve nastoupit. Rozhodnutí o válce dělali panovník, vlády a vojenské vedení, ne císařův věk."},{"heading":"Srbsko a význam Vidovdanu","sentences":["Srbsko bylo samostatný balkánský stát, ne součást Rakouska-Uherska.","Mnozí Srbové však žili i mimo jeho hranice, například v Bosně a Hercegovině.","Vidovdan je srbský náboženský a památný den, který dnes připadá na 28. června.","Připomíná bitvu na Kosově poli roku 1389, v níž se střetla vojska vedená srbským knížetem s osmanským vojskem.","V srbské historické paměti je spojen s obětí, utrpením a odporem; není jen obyčejným datem v kalendáři.","Návštěva následníka trůnu v Sarajevu 28. června 1914 mohla být některými Srby vnímána jako provokace."],"explanation":"Památný den může lidem připomínat dávný příběh a ovlivňovat jejich pocity. Vidovdan ale není příkaz k násilí a návštěvu ani atentát nelze vydávat za názor všech Srbů."},{"heading":"Gavrilo Princip: Mladá Bosna, Černá ruka a Terezín","sentences":["Gavrilo Princip byl bosenskosrbský student a politický aktivista; žil v letech 1894–1918 a jeho otcem byl rolník Petar Princip.","Pocházel z Bosny, tehdy ovládané Rakouskem-Uherskem, nikoli z Království Srbska.","Patřil k hnutí Mladá Bosna, které usilovalo o konec rakousko-uherské nadvlády.","Lidé spojení se srbskou tajnou organizací Černá ruka, srbsky Crna Ruka, pomohli atentátníkům získat zbraně a další podporu.","Mladá Bosna a Černá ruka nebyly stejná organizace; Principa zde nepovažujeme za člena Černé ruky.","Dne 28. června 1914 Princip v Sarajevu zavraždil Františka Ferdinanda a jeho manželku.","Byl ihned zatčen a kvůli věku pod 20 let nedostal trest smrti, ale dvacet let vězení.","Byl vězněn v Malé pevnosti v Terezíně a 28. dubna 1918 zemřel na tuberkulózu v terezínské vojenské nemocnici."],"explanation":"Terezín leží v dnešní České republice, ale roku 1918 patřil Rakousku-Uhersku. Československo vzniklo až později. Vysvětlení Principových cílů není schvalováním vraždy ani přenášením viny na celý národ."},{"heading":"Od atentátu k válce: rozhodnutí a role Srbska","sentences":["Rakousko-Uhersko obvinilo Srbsko ze souvislosti s atentátem a 23. července 1914 mu předložilo ultimátum.","Srbsko přijalo většinu požadavků, ale odmítlo některé zásahy rakousko-uherských orgánů do své svrchovanosti.","Vídeň odpověď nepovažovala za dostatečnou a 28. července vyhlásila válku.","Německo podporovalo Rakousko-Uhersko; Rusko podporovalo Srbsko.","Mobilizace a další rozhodnutí velmocí pak rozšířily válku mimo Balkán.","Srbská armáda se roku 1914 bránila a dosáhla několika vítězství, ale roku 1915 byla země napadena silami Německa, Rakouska-Uherska a Bulharska.","Srbsko bojovalo na straně Dohody a utrpělo velké vojenské i civilní ztráty."],"explanation":"Rozlišuj srbský stát, jednotlivé důstojníky, tajnou organizaci a obyvatele Bosny. Jejich role nejsou totožné. Podpora atentátníků lidmi z Černé ruky sama nedokazuje rozkaz srbské vlády k atentátu."},{"heading":"Dvě válčící strany","sentences":["Základ Dohody tvořily Francie, Velká Británie a Rusko; na této straně bojovalo také Srbsko.","Proti nim stály ústřední mocnosti: Německo a Rakousko-Uhersko.","K ústředním mocnostem se roku 1914 přidala Osmanská říše a roku 1915 Bulharsko.","Itálie byla před válkou členem Trojspolku s Německem a Rakouskem-Uherskem.","Roku 1914 však zůstala neutrální a roku 1915 vstoupila do války na straně Dohody.","USA vstoupily do války proti Německu roku 1917 a pomáhaly Dohodě."],"explanation":"Předválečný seznam spojenců není seznamem válčících stran. U Itálie se proto vždy ptej: mluvíme o době před válkou, nebo o bojích od roku 1915?","paragraphs":[{"style":"tip","text":"Načrtni dva sloupce. Do jednoho napiš Dohoda a do druhého ústřední mocnosti. Vedle Itálie a USA připiš rok jejich vstupu."}]},{"heading":"Západní fronta: Francie a Belgie","sentences":["Fronta je oblast střetu armád a frontová linie se může v čase posouvat.","Západní fronta procházela hlavně Francií a Belgií.","Německo zde bojovalo proti Francii a britským vojskům, později i proti americkým.","Po zastavení počátečního postupu se velká část fronty proměnila v soustavu zákopů.","Bitvy u Verdunu a na Sommě roku 1916 přinesly těžké ztráty a ukázaly, jak obtížné bylo obranu prolomit."],"explanation":"Vojáci mohli bojovat celé měsíce a posunout frontu jen málo. Čára na mapě neukazuje, kolik lidí přitom trpělo."},{"heading":"Východní, italská a balkánská fronta","sentences":["Na východní frontě bojovalo Rusko hlavně proti Německu a Rakousku-Uhersku.","Boje zasahovaly například území dnešního Polska a Ukrajiny; fronta se často posouvala více než na západě.","Po vstupu Itálie roku 1915 se bojovalo také na italské frontě proti Rakousku-Uhersku, zejména v Alpách a u řeky Soči.","Na Balkáně se bojovalo proti Srbsku a později také v okolí Soluně.","Osmanská říše bojovala i na Blízkém východě, například v Mezopotámii; válka zasáhla také Afriku a světová moře.","Po revolucích roku 1917 nová bolševická vláda v Rusku uzavřela v březnu 1918 mír s ústředními mocnostmi."],"explanation":"Názvy front pomáhají určit místo, ne jeden neměnný seznam vojáků. Rusko bylo na začátku s Dohodou, ale roku 1918 z války vystoupilo."},{"heading":"Zákopy a síla obrany","sentences":["Zákopy poskytovaly vojákům kryt, ale život v nich provázely bláto, chlad a nemoci.","Mezi nepřátelskými zákopy leželo nebezpečné území nikoho.","Ostnatý drát zpomaloval útočníky a kulomety rychle střílely mnoho ran.","Dělostřelectvo ostřelovalo cíle na dálku a ničilo také zákopy.","Kulomety a děla existovaly před válkou; jejich rozsáhlé nasazení však výrazně změnilo boje."],"explanation":"Když útok zpomalily překážky a obránci měli silnou palbu, bylo těžké postoupit. Proto se hledaly nové prostředky, jak zákopovou obranu překonat."},{"heading":"Nové zbraně a nové využití techniky","sentences":["Britové poprvé nasadili tanky v boji roku 1916 na Sommě.","Pásy a pancíř měly pomoci překonat překážky a zákopy, ale první tanky byly pomalé a poruchové.","Letadla nejprve pomáhala zjišťovat polohu nepřítele; používala se i k bombardování a vzdušným bojům.","Ponorky útočily na lodě a ohrožovaly dopravu zásob po moři.","Bojové plyny vážně ohrožovaly zdraví vojáků; armády proto zlepšovaly plynové masky.","Tanky byly novinkou na bojišti, ale letadla, ponorky a kulomety existovaly už před válkou."],"explanation":"Slova nové zbraně mohou znamenat nový vynález i nový způsob použití. Technika válku nezměnila v bezpečnou hru; zvýšila její ničivost."},{"heading":"Válka zasáhla i lidi doma","sentences":["České země a Slovensko byly za války součástí Rakouska-Uherska.","Většina českých a slovenských vojáků sloužila v jeho armádě, nikoli v legiích.","V zázemí chybělo jídlo a další zboží, protože válka spotřebovávala mnoho zásob.","Ženy často přebíraly práci mužů odvedených do armády a rodiny se obávaly o své blízké."],"explanation":"Nemůžeme říci, že všichni Češi bojovali za Dohodu. Stát povolával své obyvatele do armády a jejich zkušenosti i názory byly různé."},{"heading":"Legie: vojsko pro stát, který ještě neexistoval","sentences":["Československé legie byly dobrovolnické jednotky Čechů a Slováků v zahraničí.","Vznikaly hlavně v Rusku, Francii a Itálii a bojovaly na straně Dohody.","Vstupovali do nich krajané a také někteří zajatci či přeběhlíci z rakousko-uherské armády.","Jejich cílem bylo pomoci získat samostatný stát Čechů a Slováků.","Dne 2. července 1917 se československá brigáda vyznamenala u Zborova na východní frontě, na území dnešní Ukrajiny.","Úspěch u Zborova zvýšil zahraniční pozornost a pomohl rozšiřování legií."],"explanation":"Legionáři bojovali ještě před vznikem Československa. Jejich účast ukazovala spojencům, že snaha o samostatnost má také vojenskou podporu."},{"heading":"Proč se legionáři z Ruska vraceli tak dlouho?","sentences":["Po změně poměrů v Rusku se legie měly přesunout, aby mohly pokračovat v boji na straně Dohody.","Cesta vedla po Transsibiřské magistrále, dlouhé železnici napříč Sibiří, k přístavu Vladivostok.","Legie se však zapletly do bojů ruské občanské války a ovládaly úseky železnice.","Návrat vojáků z Ruska trval i po vzniku Československa a poslední transporty dorazily roku 1920."],"explanation":"Konec světové války neznamenal okamžitý konec všech dalších bojů. Vlak a loď také potřebovaly bezpečnou cestu, zásoby a čas."},{"heading":"Masaryk a jeho spolupracovníci","sentences":["Tomáš Garrigue Masaryk byl profesor, politik a vůdce zahraničního odboje; žil v letech 1850–1937 a jeho otcem byl kočí Josef Masaryk.","Koncem roku 1914 odešel do zahraničí a prosazoval samostatný stát Čechů a Slováků místo jejich dalšího setrvání v Rakousku-Uhersku.","Edvard Beneš byl politik a diplomat, žil v letech 1884–1948 a jeho otcem byl Matěj Beneš.","Milan Rastislav Štefánik byl slovenský astronom, politik a generál francouzské armády; žil v letech 1880–1919 a jeho otcem byl farář Pavel Štefánik.","Roku 1916 vznikla v Paříži Československá národní rada s Masarykem jako předsedou.","Beneš zajišťoval diplomatická jednání a Štefánik pomáhal organizovat legie a získávat vlivné spojence."],"explanation":"Každý přinášel jinou zkušenost: politický program, vyjednávání nebo vojenské kontakty. Jejich práce se doplňovala; nový stát nevytvořil jediný člověk."},{"heading":"Jak Masaryk získával podporu?","sentences":["Masaryk vysvětloval zahraničním představitelům, proč má vzniknout samostatné Československo.","Psal, přednášel, vyjednával a spolupracoval s krajany, kteří pomáhali penězi i veřejnou podporou.","Podporoval také legie: diplomatické úsilí a vojenská účast společně posilovaly postavení odboje.","V roce 1918 dohodové velmoci postupně uznaly Československou národní radu jako představitele československého hnutí a budoucího státu.","Masaryk působil v roce 1918 také v USA, kde se snažil získat podporu pro samostatnost."],"explanation":"Diplomacie znamená vyjednávání, ne boj se zbraní. Uznání rady bylo důležité: zahraniční vlády přijímaly její představitele jako partnery pro jednání o novém státě.","paragraphs":[{"style":"note","text":"Masaryk měl i pasy vydané zastupitelstvími Království Srbska. První získal roku 1915 od srbského zastupitelství v Paříži; další srbský doklad získal roku 1917 v Londýně. Je to konkrétní příklad srbské pomoci jeho zahraniční práci, nikoli doklad srbského původu. Používal také jiné cestovní doklady, proto nemůžeme každou jeho cestu připsat srbskému pasu."}]},{"heading":"Washingtonská deklarace: jaký má nový stát být?","sentences":["Pod Masarykovým vedením vznikla Washingtonská deklarace, zveřejněná 18. října 1918.","Prohlásila nezávislost a popsala budoucí Československo jako demokratickou republiku.","Počítala s občanskými svobodami, rovnými právy a volebním právem žen.","Text byl připraven ve Washingtonu v USA, přestože v jeho záhlaví byla uvedena Paříž."],"explanation":"Nešlo jen o otázku, kde povede hranice. Deklarace říkala také, jak mají lidé v novém státě žít. Republika nemá dědičného krále; demokracie potřebuje volby i práva občanů."},{"heading":"28. říjen, prezident a konec války","sentences":["Dne 28. října 1918 převzali představitelé Národního výboru v Praze moc a vyhlásili československý stát.","Masaryk byl tehdy ještě v USA, nikoli mezi lidmi vyhlašujícími stát v Praze.","Vznik Československa umožnily zahraniční a domácí odboj, úsilí legií i porážka a rozpad Rakouska-Uherska.","Masaryk byl 14. listopadu 1918 zvolen prvním prezidentem Československa; tuto funkci zastával do roku 1935.","Dne 11. listopadu 1918 zastavilo příměří boje s Německem na západní frontě; toto datum běžně označuje konec první světové války.","Mírové smlouvy následovaly později a určovaly podmínky poválečného uspořádání."],"explanation":"Pamatuj si rozdíl: 18. říjen je deklarace, 28. říjen vznik státu a 11. listopad příměří s Německem. Československo vzniklo ještě před tímto příměřím.","paragraphs":[{"style":"note","text":"Shrň příběh vlastními slovy: válka oslabila říši, odboj získával podporu, legie bojovaly a domácí představitelé převzali moc. Masaryk tomu pomáhal především vedením odboje a diplomacií."}]},{"heading":"Rok 1918: dva různé společné státy","sentences":["Československo vzniklo 28. října 1918 jako společný stát Čechů a Slováků; žily v něm i další národnosti.","Na Balkáně vzniklo 1. prosince 1918 Království Srbů, Chorvatů a Slovinců, zkráceně Království SHS.","Spojilo Srbsko, Černou Horu a jihoslovanská území někdejšího Rakouska-Uherska.","Roku 1929 bylo přejmenováno na Království Jugoslávie; název odkazuje k jižním Slovanům.","Československo bylo republikou, nový jihoslovanský stát královstvím.","Vznik společného státu neodstranil rozdíly mezi jeho obyvateli ani spory o rozdělení moci."],"explanation":"Jugoslávie a Československo nejsou dvě jména stejné země. Oba státy souvisejí s koncem války, ale vznikly jinde, v jiný den a s odlišným uspořádáním."},{"heading":"Do kdy trvalo Československo?","sentences":["Pro základní přehled si pamatuj období od roku 1918 do konce roku 1992.","Nebylo to však 74 let stejné vlády ani nepřerušené vlády nad stejným územím.","Roku 1939 bylo Československo rozbito; české země byly pod německou okupací a na Slovensku vznikl samostatný stát.","Československý odboj a exilové státní orgány usilovaly o jeho obnovení.","Roku 1945 byl společný stát obnoven, ovšem s jinými hranicemi než před válkou.","Česká a Slovenská Federativní Republika zanikla uplynutím 31. prosince 1992.","Od 1. ledna 1993 existují samostatná Česká republika a Slovenská republika."],"explanation":"Rozlišuj zánik první republiky roku 1938, rozbití státu roku 1939 a konečné rozdělení federace roku 1992. Rozdělení v roce 1992 proběhlo dohodou politických představitelů, bez války mezi Čechy a Slováky."},{"heading":"Jugoslávie: království a federace","sentences":["První jihoslovanské království vzniklo roku 1918 a od roku 1929 neslo název Jugoslávie.","Základem nového státu bylo Království Srbska a území někdejšího Království Černé Hory.","Patřila k němu i jihoslovanská území bývalého Rakouska-Uherska, například Slovinsko, Chorvatsko a Bosna a Hercegovina.","Roku 1941 bylo napadeno a jeho území obsadily a rozdělily cizí mocnosti; exilové orgány a odboj pokračovaly.","Roku 1945 byla monarchie zrušena a Jugoslávie se stala federativní republikou.","Poválečný společný stát tvořilo šest republik: Slovinsko, Chorvatsko, Bosna a Hercegovina, Srbsko, Černá Hora a Makedonie."],"explanation":"Srbsko i Černá Hora měly před vznikem společného státu vlastní království. Nová země však zahrnovala také další jihoslovanské oblasti, ne pouze tato dvě království. Poválečná federace byla jiným uspořádáním: šest republik tvořilo společný stát."},{"heading":"Rozpad Jugoslávie: roky 1991–1999 a rozdělení roku 2006","sentences":["Rozpad velké jugoslávské federace začal roku 1991, kdy se jednotlivé republiky začaly osamostatňovat.","V letech 1991–1999 oblast zasáhly války spojené s rozpadem, zejména v Chorvatsku, Bosně a Hercegovině a později v Kosovu.","Válka v Kosovu skončila roku 1999 a území přešlo pod mezinárodní správu; tím se však nevyřešily všechny spory.","Srbsko a Černá Hora vytvořily roku 1992 menší Svazovou republiku Jugoslávii.","Jejich poslední společný stát, později nazývaný Srbsko a Černá Hora, se rozdělil roku 2006.","Od roku 2006 existují samostatná Republika Srbsko a Černá Hora."],"explanation":"Pamatuj si tři body: rok 1991 je začátek rozpadu, rok 1999 konec války v Kosovu a rok 2006 rozdělení posledního společného státu Srbska a Černé Hory. Není to nepřetržitá existence původní federace až do roku 2006 ani tvrzení, že po roce 1999 už v oblasti nebyly další konflikty."},{"heading":"Zajímavost navíc: Jak poslat zprávu bez mobilu?","sentences":["Představ si frontu bez mobilů.","Důležitá zpráva přesto musí dorazit."],"explanation":"Vojáci využívali schopnost holuba vrátit se domů. Museli tedy vědět, do kterého holubníku zprávu odnese.","paragraphs":[{"style":"extra","text":"Za první světové války armády používaly poštovní holuby k přenosu důležitých zpráv přes frontu. Holub neuměl hledat libovolnou adresu: vracel se do svého známého holubníku. I ve válce plné nových strojů tak mohlo předání zprávy záviset na malém ptákovi."}]},{"heading":"Zajímavost navíc: Proč se obrněnec jmenuje nádrž?","sentences":["Název může skrývat tajemství.","Tank je jeden takový případ."],"explanation":"Krycí název skrývá skutečný účel věci. Slovo tank mělo vyvolat představu nádrže, ne nové zbraně.","paragraphs":[{"style":"extra","text":"Britové vyvíjeli první tanky tajně a používali pro ně krycí označení „tank“, které anglicky znamená nádrž. Mělo zakrýt, že vzniká nové obrněné vozidlo pro překonávání zákopů. Původně tajné označení nakonec zůstalo názvem zbraně i v češtině."}]},{"heading":"Zajímavost navíc: Sedm slavných mužů v jednom městě","sentences":["Vídeň byla před válkou hlavním městem Rakouska-Uherska.","Ve stejné době tu žili vedle sebe lidé, jejichž jména později znal celý svět."],"explanation":"Stejné město neznamená, že se všichni setkali. Jde o zajímavou shodu okolností, ne o důkaz společné schůzky.","paragraphs":[{"style":"extra","text":"V roce 1913 žili ve Vídni nebo blízko ní císař František Josef I. v Hofburgu, následník trůnu František Ferdinand v Belvederu a lékař Sigmund Freud na Berggasse. Mladý Adolf Hitler bydlel v ubytovně pro muže a prodával namalované pohlednice, Josip Broz, pozdější Tito, pracoval v továrně ve Wiener Neustadtu jižně od Vídně a Stalin přijel asi na měsíc za Trockým. Nikdo neví, zda se někteří z nich potkali; zajímavé je, jak blízko si byli."}]}],"timeline":[{"chunk":4,"year":1389,"label":"Bitva na Kosově poli připomínaná o Vidovdanu"},{"chunk":2,"year":1878,"label":"Rakousko-uherská okupace Bosny a Hercegoviny"},{"chunk":2,"year":1908,"label":"Anexe Bosny a Hercegoviny"},{"chunk":5,"year":1914,"label":"28. června: sarajevský atentát"},{"chunk":0,"year":1914,"label":"Začátek první světové války"},{"chunk":7,"year":1915,"label":"Itálie vstupuje do války na straně Dohody"},{"chunk":15,"year":1916,"label":"Vznik Československé národní rady"},{"chunk":11,"year":1916,"label":"První bojové nasazení tanků"},{"chunk":3,"year":1916,"label":"Úmrtí císaře Františka Josefa I.","lifespan":{"birth":1830,"death":1916}},{"chunk":7,"year":1917,"label":"Vstup USA do války"},{"chunk":13,"year":1917,"label":"Bitva u Zborova"},{"chunk":5,"year":1918,"label":"28. dubna: Princip umírá v Terezíně","lifespan":{"birth":1894,"death":1918}},{"chunk":17,"year":1918,"label":"18. října: Washingtonská deklarace"},{"chunk":18,"year":1918,"label":"28. října: vznik Československa"},{"chunk":18,"year":1918,"label":"11. listopadu: příměří s Německem"},{"chunk":19,"year":1918,"label":"1. prosince: vznik Království SHS"},{"chunk":14,"year":1920,"label":"Dokončení návratu legií z Ruska"},{"chunk":19,"year":1929,"label":"Království SHS přejmenováno na Jugoslávii"},{"chunk":20,"year":1939,"label":"Rozbití Československa"},{"chunk":21,"year":1941,"label":"Napadení a okupace Jugoslávie"},{"chunk":20,"year":1945,"label":"Obnovení Československa"},{"chunk":21,"year":1945,"label":"Jugoslávie se stává republikou"},{"chunk":22,"year":1991,"label":"Začátek rozpadu šestirepublikové Jugoslávie"},{"chunk":22,"year":1992,"label":"Vznik menší Svazové republiky Jugoslávie"},{"chunk":20,"year":1992,"label":"31. prosince: zánik Československa"},{"chunk":20,"year":1993,"label":"1. ledna: samostatné Česko a Slovensko"},{"chunk":22,"year":1999,"label":"Konec války v Kosovu a začátek mezinárodní správy"},{"chunk":22,"year":2006,"label":"Rozdělení Srbska a Černé Hory: samostatné Srbsko"}],"highlights":[{"target":"chunks.7.sentences","quote":"roku 1915 vstoupila do války na straně Dohody","color":"yellow"},{"target":"chunks.13.sentences","quote":"Dne 2. července 1917","color":"yellow"},{"target":"chunks.17.sentences","quote":"demokratickou republiku","color":"green"},{"target":"chunks.18.sentences","quote":"Masaryk byl tehdy ještě v USA","color":"blue"},{"target":"chunks.2.explanation","quote":"1878 je okupace, 1908 je anexe","color":"yellow"},{"target":"chunks.5.sentences","quote":"Mladá Bosna a Černá ruka nebyly stejná organizace","color":"blue"},{"target":"chunks.20.sentences","quote":"31. prosince 1992","color":"yellow"},{"target":"chunks.22.sentences","quote":"Od roku 2006 existují samostatná Republika Srbsko a Černá Hora.","color":"green"}],"questions":[{"id":"e1","difficulty":"easy","type":"trueFalse","prompt":"Velká válka je označení první světové války.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Konflikt z let 1914–1918 se označoval jako Velká válka. Později se ustálil název první světová válka."},{"id":"e2","difficulty":"easy","type":"trueFalse","prompt":"Německo bojovalo v první světové válce na straně Dohody.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Německo patřilo k ústředním mocnostem a bojovalo proti Dohodě."},{"id":"e3","difficulty":"easy","type":"trueFalse","prompt":"Zákop sloužil vojákům jako kryt.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Vyhloubený příkop poskytoval kryt. Život v něm však byl nebezpečný a obtížný."},{"id":"e4","difficulty":"easy","type":"trueFalse","prompt":"Všichni čeští vojáci sloužili za první světové války v legiích.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Většina českých vojáků sloužila v rakousko-uherské armádě. Legie byly dobrovolnické jednotky v zahraničí."},{"id":"e5","difficulty":"easy","type":"trueFalse","prompt":"Československé legie bojovaly už před vznikem Československa.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Legie se snažily pomoci získat stát, který vznikl až roku 1918."},{"id":"e6","difficulty":"easy","type":"trueFalse","prompt":"Příměří a mírová smlouva znamenají totéž.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Příměří zastavuje boje. Mírová smlouva řeší také podmínky míru a může následovat později."},{"id":"m1","difficulty":"medium","type":"choice","prompt":"Která trojice tvořila základ Dohody na začátku války?","options":["Německo, Rakousko-Uhersko, Bulharsko","Francie, Velká Británie, Rusko","Itálie, Německo, Rakousko-Uhersko","Francie, Osmanská říše, Německo"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Základ Dohody tvořily Francie, Velká Británie a Rusko. Itálie a USA bojovaly na této straně až později."},{"id":"m2","difficulty":"medium","type":"choice","prompt":"Která země se přidala k ústředním mocnostem roku 1915?","options":["USA","Francie","Bulharsko","Itálie"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Bulharsko se přidalo k Německu, Rakousku-Uhersku a Osmanské říši. Itálie vstoupila ve stejném roce na opačné straně."},{"id":"m3","difficulty":"medium","type":"choice","prompt":"Proč nemůžeme Itálii zařadit ve válce podle předválečného Trojspolku?","options":["Protože roku 1915 vstoupila do války na straně Dohody","Protože bojovala jedině za Rusko","Protože nikdy do války nevstoupila","Protože Trojspolek tvořily pouze mimoevropské státy"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Itálie byla před válkou spojencem Německa a Rakouska-Uherska, ale roku 1914 zůstala neutrální a roku 1915 se přidala k Dohodě."},{"id":"m4","difficulty":"medium","type":"choice","prompt":"Kde ležela hlavní oblast západní fronty?","options":["Na Sibiři","V Alpách a u Soči","V Mezopotámii","Ve Francii a Belgii"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Na západní frontě se střetávaly armády hlavně ve Francii a Belgii."},{"id":"m5","difficulty":"medium","type":"choice","prompt":"Která armáda bojovala na východní frontě proti Německu a Rakousku-Uhersku?","options":["Italská","Ruská","Americká","Bulharská"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Na východní frontě byla hlavním protivníkem Německa a Rakouska-Uherska ruská armáda. Rusko z války vystoupilo roku 1918."},{"id":"m6","difficulty":"medium","type":"choice","prompt":"Které místo souvisí s italskou frontou?","options":["Vladivostok","Washington","Alpy a řeka Soča","Paříž"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Na italské frontě se bojovalo zejména v Alpách a u Soči. Horské prostředí ztěžovalo pohyb a zásobování."},{"id":"m7","difficulty":"medium","type":"choice","prompt":"Co nejlépe vysvětluje obtížnost útoku proti zákopové obraně?","options":["Ostnatý drát zpomaloval postup a kulomety rychle střílely","Zákopy bránily obráncům použít jakoukoli zbraň","Obě strany měly zakázáno střílet","Každý útok vedl ihned k vítězství"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Překážky zpomalovaly útočníky a vystavovaly je silné palbě. Obranu proto bylo těžké prolomit."},{"id":"m8","difficulty":"medium","type":"choice","prompt":"Která technika pomáhala zjišťovat polohu nepřátelských jednotek z výšky?","options":["Ponorky","Plynové masky","Ostnatý drát","Letadla"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Letadla se využívala k pozorování. Během války sloužila také k bombardování a vzdušným bojům."},{"id":"m9","difficulty":"medium","type":"choice","prompt":"Jak ponorky ohrožovaly zásobování?","options":["Ničily pouze železniční koleje","Útočily na lodě převážející zásoby","Odstraňovaly ostnatý drát","Přenášely zásoby do zákopů"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Obchodní lodě převážely zásoby po moři. Útoky ponorek tuto dopravu ohrožovaly."},{"id":"m10","difficulty":"medium","type":"choice","prompt":"Která trojice zemí byla hlavním místem vzniku československých legií?","options":["Německo, Bulharsko, Osmanská říše","Španělsko, Švýcarsko, Nizozemsko","Rusko, Francie, Itálie","Rakousko-Uhersko, Německo, Švýcarsko"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Hlavní legionářské jednotky vznikaly v Rusku, Francii a Itálii a bojovaly na straně Dohody."},{"id":"m11","difficulty":"medium","type":"choice","prompt":"Proč byl úspěch legií u Zborova důležitý i pro odboj?","options":["Získal legiím pozornost spojenců a pomohl jejich rozšíření","Okamžitě ukončil všechny boje v Evropě","Zrušil Československou národní radu","Přesunul západní frontu do USA"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Zborov ukázal vojenskou schopnost legií. Posílil jejich postavení a tím také úsilí o samostatnost."},{"id":"m12","difficulty":"medium","type":"choice","prompt":"Proč se někteří legionáři z Ruska vraceli až po skončení světové války?","options":["Československo vzniklo až roku 1935","Rusko nemělo žádnou železnici","Legie čekaly na vynález první lodi","Jejich dlouhou cestu komplikovala ruská občanská válka"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Legie cestovaly přes Sibiř a Vladivostok. Další boje a obtížná doprava zdržovaly návrat, dokončený roku 1920."},{"id":"m13","difficulty":"medium","type":"choice","prompt":"Jak se v zahraničním odboji doplňovali Masaryk, Beneš a Štefánik?","options":["Všichni měli pouze stejný úkol v zákopech","Propojovali politický program, diplomacii a organizování legií","Usilovali o zrušení všech kontaktů s Dohodou","Všichni prosazovali dědičného československého císaře"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Masaryk vedl odboj a prosazoval samostatnost. Beneš vyjednával a Štefánik pomáhal s legiemi a zahraničními kontakty."},{"id":"m14","difficulty":"medium","type":"choice","prompt":"Jaký stát popsala Washingtonská deklarace?","options":["Dědičné císařství","Území bez občanských práv","Demokratickou republiku","Trvalou součást Rakouska-Uherska"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Deklarace prohlásila nezávislost a navrhla demokratickou republiku s občanskými právy a volebním právem žen."},{"id":"m15","difficulty":"medium","type":"choice","prompt":"Které tvrzení správně spojuje Masarykovu práci se vznikem státu 28. října 1918?","options":["Masaryk získával podporu v zahraničí; v Praze převzali moc domácí představitelé","Masaryk osobně vyhlásil stát 28. října v Praze","Stát vznikl bez zahraničního i domácího odboje","Československo vzniklo jako výsledek jediného Masarykova projevu"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Masaryk byl tehdy v USA. Jeho zahraniční práce pomáhala, ale vznik státu byl výsledkem více souvisejících událostí a úsilí mnoha lidí."},{"id":"h1","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce začala první světová válka? Napiš přesný rok.","acceptedAnswers":["1914"],"assessment":{"input":"number","exact":{"type":"number","value":"1914"}},"explanation":"Válka začala roku 1914. Rakousko-Uhersko vyhlásilo válku Srbsku 28. července."},{"id":"h2","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce vznikla v Paříži Československá národní rada? Napiš přesný rok.","acceptedAnswers":["1916"],"assessment":{"input":"number","exact":{"type":"number","value":"1916"}},"explanation":"Rada vznikla roku 1916. Jejím předsedou byl Masaryk a organizovala zahraniční odboj."},{"id":"h3","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce se československá brigáda vyznamenala u Zborova? Napiš přesný rok.","acceptedAnswers":["1917"],"assessment":{"input":"number","exact":{"type":"number","value":"1917"}},"explanation":"Bitva u Zborova proběhla 2. července 1917 na východní frontě."},{"id":"h4","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce vzniklo Československo a bylo uzavřeno příměří s Německem? Napiš přesný společný rok.","acceptedAnswers":["1918"],"assessment":{"input":"number","exact":{"type":"number","value":"1918"}},"explanation":"Obě události patří do roku 1918: stát vznikl 28. října a příměří s Německem následovalo 11. listopadu."},{"id":"h5","difficulty":"hard","type":"text","year":false,"prompt":"Kdo vedl Československou národní radu a později se stal prvním prezidentem Československa? Napiš jeho příjmení nebo celé jméno.","acceptedAnswers":["Masaryk","Tomáš Masaryk","Tomáš Garrigue Masaryk","Tomáš Garrigua Masaryk"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Masaryk","normalization":"czech"},{"type":"string","value":"Tomáš Masaryk","normalization":"czech"},{"type":"string","value":"Tomáš Garrigue Masaryk","normalization":"czech"},{"type":"string","value":"Tomáš Garrigua Masaryk","normalization":"czech"}]}},"explanation":"Tomáš Garrigue Masaryk vedl zahraniční odboj a radu. Prvním prezidentem byl zvolen 14. listopadu 1918."},{"id":"h6","difficulty":"hard","type":"text","year":false,"prompt":"Jak se nazývá vyjednávání mezi představiteli států, kterým odboj získával podporu pro samostatnost? Napiš jeden pojem.","acceptedAnswers":["diplomacie","diplomatické vyjednávání","diplomatická jednání"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"diplomacie","normalization":"czech"},{"type":"string","value":"diplomatické vyjednávání","normalization":"czech"},{"type":"string","value":"diplomatická jednání","normalization":"czech"}]}},"explanation":"Diplomacie získávala politickou podporu a uznání odboje. Doplňovala vojenské úsilí legií."},{"id":"h7","difficulty":"hard","type":"text","year":false,"prompt":"Který Masarykův spolupracovník byl slovenský astronom a generál francouzské armády a pomáhal organizovat legie? Napiš příjmení nebo celé jméno.","acceptedAnswers":["Štefánik","Milan Štefánik","Milan Rastislav Štefánik"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Štefánik","normalization":"czech"},{"type":"string","value":"Milan Štefánik","normalization":"czech"},{"type":"string","value":"Milan Rastislav Štefánik","normalization":"czech"}]}},"explanation":"Milan Rastislav Štefánik propojoval slovenské úsilí, zahraniční kontakty a organizování vojenských jednotek."},{"id":"h8","difficulty":"hard","type":"text","year":false,"prompt":"Jak se nazývalo prohlášení nezávislosti, které pod Masarykovým vedením popsalo nový stát jako demokratickou republiku? Napiš název deklarace.","acceptedAnswers":["Washingtonská deklarace"],"assessment":{"input":"text","exact":{"type":"string","value":"Washingtonská deklarace","normalization":"czech"}},"explanation":"Washingtonská deklarace byla zveřejněna 18. října 1918. Vyjadřovala nezávislost a zásady budoucí republiky."},{"id":"h9","difficulty":"hard","type":"text","year":false,"prompt":"Které obrněné vozidlo na pásech mělo od roku 1916 pomáhat překonávat zákopy a překážky? Napiš název vozidla.","acceptedAnswers":["tank","tanky"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"tank","normalization":"czech"},{"type":"string","value":"tanky","normalization":"czech"}]}},"explanation":"Tanky byly poprvé nasazeny Brity na Sommě roku 1916. Pásy pomáhaly při pohybu v terénu, ale první stroje byly poruchové."},{"id":"e7","difficulty":"easy","type":"trueFalse","prompt":"Vysoký věk rakouského císaře sám vysvětluje vypuknutí první světové války.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Věk patří k dobovému kontextu. Válku vysvětlují také soupeření velmocí, zbrojení, nacionalismus a rozhodnutí během červencové krize."},{"id":"e8","difficulty":"easy","type":"trueFalse","prompt":"Gavrilo Princip pocházel z Bosny, nikoli z Království Srbska.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Princip byl bosenský Srb. Jeho národnost a stát, ve kterém žil, nejsou stejná věc."},{"id":"e9","difficulty":"easy","type":"trueFalse","prompt":"František Josef I. byl zavražděn při sarajevském atentátu roku 1914.","options":["Pravda","Nepravda"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Obětí byl následník František Ferdinand a jeho manželka. Císař František Josef zemřel až roku 1916."},{"id":"e10","difficulty":"easy","type":"trueFalse","prompt":"Československo a Jugoslávie byly dva různé státy.","options":["Pravda","Nepravda"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Československo vzniklo ve střední Evropě jako republika. Jihoslovanský stát vznikl na Balkáně jako království."},{"id":"m16","difficulty":"medium","type":"choice","prompt":"Jak koloniální soupeření přispívalo k napětí před válkou?","options":["Velmoci soupeřily o území, suroviny, trhy a moc","Všechny kolonie měly plně svobodné rozhodování","Koloniální spory se evropských velmocí netýkaly","Kolonie odstranily všechny národnostní spory"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Kolonialismus a imperialismus byly součástí soupeření velmocí. Nebyly však jedinou příčinou války."},{"id":"m17","difficulty":"medium","type":"choice","prompt":"Proč slábnutí Osmanské říše zvýšilo spory na Balkáně?","options":["Zabránilo všem změnám hranic","Zmizely všechny velmoci","Různé státy a národy usilovaly o území, vliv a samostatnost","Balkán přestal být obydlený"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Osmanské ztráty nevedly automaticky k dohodě. O budoucnost území soupeřily místní národy i velmoci."},{"id":"m18","difficulty":"medium","type":"choice","prompt":"Co se změnilo při anexi Bosny a Hercegoviny oproti okupaci?","options":["Srbsko se stalo francouzskou kolonií","Rakousko-Uhersko prohlásilo již spravované území za připojené ke své říši","Bosna se přesunula do střední Evropy","Osmanská říše získala celou Francii"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Od roku 1878 území vojensky obsazovalo a spravovalo Rakousko-Uhersko. Anexe roku 1908 změnila jeho formální postavení."},{"id":"m19","difficulty":"medium","type":"choice","prompt":"Jak nejpřesněji vysvětlíme vztah Mladé Bosny a Černé ruky?","options":["Byly to dva názvy stejné srbské vlády","Mladá Bosna byla britská armáda","Obě organizace vedl Masaryk","Šlo o odlišné skupiny s vazbami; lidé z Černé ruky pomáhali atentátníkům"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Princip patřil k Mladé Bosně. Podpora od lidí spojených s Černou rukou neznamená totožnost organizací."},{"id":"m20","difficulty":"medium","type":"choice","prompt":"Co znamená, že Srbsko přijalo většinu ultimáta, ale odmítlo některé zásahy do své svrchovanosti?","options":["Přijalo úplně všechny požadavky","Odmítlo některé zásahy cizích orgánů do vlastního rozhodování","Vyhlásilo se součástí Rakouska-Uherska","Přestalo existovat už roku 1914"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Svrchovaný stát rozhoduje o svých záležitostech. Srbsko se bránilo některým požadavkům zasahujícím do této pravomoci, ale většinu přijalo."},{"id":"m21","difficulty":"medium","type":"choice","prompt":"Proč pomoc lidí spojených s Černou rukou není totéž jako doložený rozkaz celé srbské vlády?","options":["Protože organizace a stát nejsou automaticky stejným rozhodujícím orgánem","Protože atentát proběhl až roku 2003","Protože Černá ruka byla československý parlament","Protože ve válce neexistovaly žádné vlády"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Jednotlivci, tajná organizace a vláda mají odlišné role. Historické tvrzení o odpovědnosti potřebuje důkazy, ne záměnu názvů."},{"id":"m22","difficulty":"medium","type":"choice","prompt":"Proč Princip dostal dvacet let vězení místo trestu smrti?","options":["Protože se stal prezidentem","Protože jej osvobodila srbská vláda","Protože byl podle tehdejších pravidel mladší než 20 let","Protože v roce 1914 ještě neexistovala vězení"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"explanation":"Principovi bylo při atentátu 19 let. Tehdejší zákon nedovoloval uložit trest smrti člověku mladšímu než 20 let."},{"id":"m23","difficulty":"medium","type":"choice","prompt":"Jaké státní uspořádání měly oba nové státy při vzniku roku 1918?","options":["Oba byly království","Oba byly republiky","Československo bylo království a jihoslovanský stát republika","Československo bylo republika a Království SHS monarchie"],"answer":3,"assessment":{"input":"number","exact":{"type":"number","value":"3"}},"explanation":"Společný stát jižních Slovanů vznikl jako království; označení Jugoslávie získal později. Československo mělo voleného prezidenta."},{"id":"m24","difficulty":"medium","type":"choice","prompt":"Která dvojice států existuje samostatně od 1. ledna 1993 místo československé federace?","options":["Srbsko a Černá Hora","Česká republika a Slovenská republika","Francie a Belgie","Chorvatsko a Slovinsko"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"explanation":"Československá federace zanikla koncem roku 1992. Česká a Slovenská republika jsou od začátku roku 1993 samostatné státy."},{"id":"m25","difficulty":"medium","type":"choice","prompt":"Který společný stát se roku 2006 rozdělil na dvě samostatné země?","options":["Menší společný stát Srbska a Černé Hory","Společný stát Čechů a Slováků","Původní nezměněná federace všech šesti republik","Samotné Slovinsko"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"explanation":"Poslední společný stát Srbska a Černé Hory se rozdělil roku 2006. Od té doby jsou Srbsko a Černá Hora samostatné státy."},{"id":"h10","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce Rakousko-Uhersko anektovalo Bosnu a Hercegovinu? Napiš rok anexe, nikoli začátku okupace.","acceptedAnswers":["1908"],"assessment":{"input":"number","exact":{"type":"number","value":"1908"}},"explanation":"Anexe nastala roku 1908. Vojenské obsazení a správa začaly už roku 1878."},{"id":"h11","difficulty":"hard","type":"text","year":true,"prompt":"Ze kterého roku pochází bitva na Kosově poli připomínaná o Vidovdanu? Napiš přesný rok.","acceptedAnswers":["1389"],"assessment":{"input":"number","exact":{"type":"number","value":"1389"}},"explanation":"Vidovdan připomíná bitvu z roku 1389. V srbské historické paměti má velký symbolický význam."},{"id":"h12","difficulty":"hard","type":"text","year":false,"prompt":"Království které země vydalo prostřednictvím svých zastupitelství Masarykovi cestovní pasy za války? Napiš název země nebo království.","acceptedAnswers":["Srbsko","Srbska","Království Srbska","Království Srbsko","Srbské království","srbského království"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Srbsko","normalization":"czech"},{"type":"string","value":"Srbska","normalization":"czech"},{"type":"string","value":"Království Srbska","normalization":"czech"},{"type":"string","value":"Království Srbsko","normalization":"czech"},{"type":"string","value":"Srbské království","normalization":"czech"},{"type":"string","value":"srbského království","normalization":"czech"}]}},"explanation":"Masaryk získal pasy od zastupitelství Království Srbska. Byla to pomoc zahraničnímu odboji, ne doklad jeho srbského původu."},{"id":"h13","difficulty":"hard","type":"text","year":false,"prompt":"Ve kterém městě v dnešní České republice byl Princip vězněn a roku 1918 zemřel? Napiš název města.","acceptedAnswers":["Terezín","Terezíně","v Terezíně"],"assessment":{"input":"text","exact":{"type":"array","items":[{"type":"string","value":"Terezín","normalization":"czech"},{"type":"string","value":"Terezíně","normalization":"czech"},{"type":"string","value":"v Terezíně","normalization":"czech"}]}},"explanation":"Princip byl vězněn v terezínské Malé pevnosti a zemřel v místní vojenské nemocnici 28. dubna 1918. Město tehdy patřilo Rakousku-Uhersku."},{"id":"h14","difficulty":"hard","type":"text","year":true,"prompt":"Na konci kterého roku definitivně zanikla československá federace? Napiš rok zániku, nikoli následující rok samostatných republik.","acceptedAnswers":["1992"],"assessment":{"input":"number","exact":{"type":"number","value":"1992"}},"explanation":"Federace zanikla uplynutím 31. prosince 1992. Samostatné Česko a Slovensko existují od 1. ledna 1993."},{"id":"h15","difficulty":"hard","type":"text","year":true,"prompt":"Ve kterém roce bylo Království Srbů, Chorvatů a Slovinců přejmenováno na Království Jugoslávie? Napiš přesný rok.","acceptedAnswers":["1929"],"assessment":{"input":"number","exact":{"type":"number","value":"1929"}},"explanation":"Stát vznikl už roku 1918, ale oficiální název Jugoslávie získal roku 1929. Vznik státu a změna názvu nejsou stejná událost."}]}</script>
+    <script id="lesson-data" type="application/json">{"version":4,"subject":"maths","language":"cs-CZ","id":"rovnice-patrani-po-nezname","topic":"Rovnice: pátrání po neznámé","subtitle":"Odhal skryté číslo a ověř svůj objev!","audience":"Pro děti kolem 10 let, které umějí sčítat, odčítat, násobit a dělit přirozená čísla.","original":[{"heading":"Opakování – Rovnice","text":"1. Vyřešte rovnice.\n40 + x = 152\ny − 68 = 110\nm + 602 = 1 402\nn − 940 = 800"},{"heading":"2. Pomocí rovnice vypočítejte neznámé číslo.","text":"Když od neznámého čísla odečteme 180, dostaneme číslo 350.\n\nKdyž k číslu 156 přičteme neznámé číslo, dostaneme číslo 850.\n\nSoučet neznámého čísla a čísla 520 je číslo 1 050."},{"heading":"3. Vyřešte rovnice.","text":"60 · x = 240\ny : 60 = 200\nm : 600 = 1 000\n70 · n = 4 900"},{"heading":"4. Pomocí rovnice vypočítejte neznámé číslo.","text":"Když neznámé číslo vydělíme číslem 400, dostaneme číslo 500.\n\nSoučin neznámého čísla a čísla 80 je číslo 2 400.\n\nPodíl neznámého čísla a čísla 10 je číslo 100 000."},{"heading":"5. Vyřešte slovní úlohy pomocí rovnic.","text":"Soutěžící se rozdělili do 7 skupin po devíti. Kolik bylo soutěžících celkem? (Počet soutěžících označte jako neznámou.)\n\nLeona rozstříhala celý provázek na 8 stejných dílů o délce 50 cm. Kolik měřil celý provázek? (Délku celého provázku označte jako neznámou.)\n\nVítek koupil pečivo po 6 Kč a zaplatil celkem 54 Kč. Kolik kusů pečiva koupil? (Počet kusů pečiva označte jako neznámou.)"}],"glossary":[{"term":"rovnice","definition":"Zápis s rovnítkem a neznámou. Hledáme číslo, pro které mají obě strany stejnou hodnotu.","forms":["rovnici","rovnic","rovnicí"]},{"term":"neznámá","definition":"Hledané číslo, které označíme písmenem, například x, y, m nebo n.","forms":["neznámé","neznámou","neznámého"]},{"term":"součet","definition":"Výsledek sčítání. Součet čísel 8 a 5 je 13.","forms":["součtu","součtem"]},{"term":"součin","definition":"Výsledek násobení. Součin čísel 8 a 5 je 40.","forms":["součinu","součinem"]},{"term":"podíl","definition":"Výsledek dělení. Podíl čísel 40 a 5 je 8. Dvojtečka : znamená dělení.","forms":["podílu","podílem"]},{"term":"zkouška","definition":"Dosazení nalezeného čísla do původní rovnice. Ověříme, že levá a pravá strana mají stejnou hodnotu.","forms":["zkoušku","zkoušky","zkouškou"]},{"term":"opačná operace","definition":"Početní krok, který vrací předchozí krok: sčítání vracíme odčítáním a násobení dělením.","forms":["opačnou operaci","opačné operace"]},{"term":"celek","definition":"Všechno dohromady. Počet stejných částí krát velikost jedné části dává celek.","forms":["celku","celkem"]}],"examples":[{"kind":"simple","heading":"1. První stopa: sčítání a odčítání","prompt":"Vyřeš rovnici 35 + x = 164. Co se skrývá za písmenem x?","hint":"Od celkového součtu odečti známé číslo 35.","paragraphs":[{"style":"plain","text":"Rovnice je jako vyvážené váhy: obě strany mají stejnou hodnotu. Písmeno zastupuje hledané číslo. Rovnítko = neznamená „teď počítej“, ale „má stejnou hodnotu jako“."},{"style":"tip","text":"U x + a = b nebo a + x = b hledáme x = b − a. U x − a = b hledáme x = b + a. Například y − 47 = 126 řešíme jako y = 126 + 47 = 173. Zkouška: 173 − 47 = 126."},{"style":"note","text":"Stejný krok provedeme na obou stranách rovnice. Ve větě „k číslu 35 přičteme neznámé číslo a dostaneme 164“ se skrývá právě 35 + x = 164. Slovo součet znamená sčítání."}],"steps":[{"calculation":"35 + x − 35 = 164 − 35","explanation":"Od obou stran odečteme 35. Na levé straně zůstane samotné x."},{"calculation":"x = 164 − 35 = 129","explanation":"Hledané číslo je 129."},{"calculation":"35 + 129 = 164","explanation":"Dosadíme 129 do původní rovnice. Zkouška souhlasí."}],"answer":"x = 129. Písmena se mohou měnit, postup zůstává stejný."},{"kind":"complex","heading":"2. Velká čísla, stejné pravidlo","prompt":"Vyřeš rovnici m : 300 = 600 a udělej zkoušku.","hint":"Dělení třemi sty vrátíš násobením třemi sty.","paragraphs":[{"style":"plain","text":"Tečka · i znak × znamenají násobení. Dvojtečka : znamená dělení. Součin je výsledek násobení. Podíl je výsledek dělení."},{"style":"tip","text":"U a · x = b hledáme x = b : a. Například 40 · n = 2 800: n = 2 800 : 40 = 70. Zkouška: 40 · 70 = 2 800. U x : a = b hledáme x = b · a. V těchto úlohách dělíme pouze nenulovým číslem."},{"style":"warning","text":"Nuly nevynechávej. 300 · 600 = 3 · 6 · 100 · 100 = 180 000. Při dělení 2 800 : 40 můžeš obě čísla vydělit deseti: 280 : 4 = 70."},{"style":"note","text":"Věta „součin neznámého čísla a čísla 40 je 2 800“ znamená x · 40 = 2 800. Věta „podíl neznámého čísla a čísla 300 je 600“ znamená x : 300 = 600. Písmeno x nebo m je jen označení."}],"steps":[{"calculation":"(m : 300) · 300 = 600 · 300","explanation":"Obě strany vynásobíme 300. Dělení a násobení se na levé straně vrátí."},{"calculation":"m = 600 · 300 = 180 000","explanation":"Nejprve 6 · 3 = 18, potom připojíme čtyři nuly."},{"calculation":"180 000 : 300 = 600","explanation":"Dosazení do původní rovnice potvrzuje výsledek."}],"answer":"m = 180 000. Velké číslo může mít jednoduché řešení."},{"kind":"everyday","heading":"3. Výprava do lanového parku","prompt":"Děti se rozdělily do 6 skupin po osmi. Kolik dětí bylo celkem? Počet dětí označ x.","hint":"Celkový počet dělený počtem skupin dává počet dětí v jedné skupině.","paragraphs":[{"style":"plain","text":"Ve slovní úloze nejprve řekni, co znamená neznámá. Potom zapiš vztah z příběhu jako rovnici. Až nakonec počítej a napiš odpověď."},{"style":"tip","text":"Stejné skupiny: celek : počet skupin = velikost skupiny. Provázek: celá délka : počet stejných dílů = délka jednoho dílu. Nákup: počet kusů · cena jednoho kusu = celková cena. Například rohlíky po 8 Kč za 72 Kč: x · 8 = 72, tedy x = 72 : 8 = 9."},{"style":"note","text":"Do číselného políčka piš jen číslo, ne rovnici ani jednotku. Jednotka je napsaná v otázce. U délky v centimetrech zadávej počet centimetrů; u ceny počet korun."}],"steps":[{"calculation":"x : 6 = 8","explanation":"x je počet všech dětí. Po rozdělení do šesti skupin je v každé osm dětí."},{"calculation":"x = 8 · 6 = 48","explanation":"Šest stejně velkých skupin spojíme do jednoho celku."},{"calculation":"48 : 6 = 8","explanation":"Zkouška: 48 dětí opravdu vytvoří šest skupin po osmi."}],"answer":"Celkem bylo 48 dětí."},{"kind":"challenge","heading":"4. Dílna papírových draků","prompt":"Provázek rozstříháme na 9 stejných dílů po 40 cm. Na jednoho draka spotřebujeme 3 díly. Kolik měřil celý provázek a kolik draků můžeme vybavit?","hint":"Nejprve najdi celou délku. Pak délku pro jednoho draka. Tyto dvě délky porovnej dělením.","paragraphs":[{"style":"plain","text":"Těžší úloha spojuje známé kroky. Každému hledanému číslu můžeš dát vlastní písmeno. V navazujících rovnicích nejprve najdi x, potom jeho hodnotu použij v další rovnici."},{"style":"example","text":"Například 25 + x = 115 a potom m − x = 60. Nejprve x = 115 − 25 = 90. Pak m − 90 = 60, takže m = 60 + 90 = 150. Zkoušky: 25 + 90 = 115 a 150 − 90 = 60."},{"style":"tip","text":"Každé políčko má vlastní správný výsledek. Při zkoušce se vrať k původnímu zadání. Když se něco neshoduje, zkontroluj operaci a počet nul."},{"style":"fun","text":"Detektiv neznámých čísel má tajnou pomůcku: nalezené číslo vrátí do zadání. Rovnice sama prozradí, jestli stopa sedí!"}],"steps":[{"calculation":"x : 9 = 40; x = 40 · 9 = 360 cm","explanation":"x označuje celou délku provázku v centimetrech."},{"calculation":"d : 3 = 40; d = 40 · 3 = 120 cm","explanation":"d je délka pro jednoho draka. Tři díly po 40 cm dávají 120 cm."},{"calculation":"n · 120 = 360; n = 360 : 120 = 3","explanation":"n je počet draků. Celou délku rozdělíme po 120 cm."},{"calculation":"360 : 9 = 40; 3 · 120 = 360","explanation":"Obě zkoušky souhlasí. Využijeme celý provázek."}],"answer":"Provázek měřil 360 cm. Vybavíme 3 draky."}],"exercises":[{"id":"e-rovnitko","difficulty":"easy","type":"trueFalse","prompt":"Znamená rovnítko, že levá a pravá strana mají stejnou hodnotu?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"hint":"Představ si vyvážené váhy.","solution":"Ano. Například 12 + 8 = 20: obě strany mají hodnotu 20.","explanation":"Rovnítko vyjadřuje stejnou hodnotu, nejen pokyn k počítání."},{"id":"e-plus","difficulty":"easy","type":"trueFalse","prompt":"U rovnice x + 24 = 91 najdeme x odečtením 24 od 91?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"hint":"Jaká operace vrací sčítání?","solution":"Ano. x = 91 − 24 = 67. Zkouška: 67 + 24 = 91.","explanation":"Od součtu odečteme známé číslo."},{"id":"e-minus","difficulty":"easy","type":"trueFalse","prompt":"U rovnice y − 36 = 84 najdeme y výpočtem 84 − 36?","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Číslo y bylo před odečtením 36 větší než 84.","solution":"Ne. Musíme odečtení vrátit: y = 84 + 36 = 120. Zkouška: 120 − 36 = 84.","explanation":"Odčítání vracíme sčítáním, ne dalším odčítáním."},{"id":"e-soucin","difficulty":"easy","type":"trueFalse","prompt":"Znamená součin dvou čísel jejich součet?","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Součet a součin pojmenovávají různé operace.","solution":"Ne. Součin je výsledek násobení: 7 · 4 = 28. Součet je výsledek sčítání: 7 + 4 = 11.","explanation":"Správné přečtení slova pomáhá zapsat rovnici."},{"id":"e-nasobeni","difficulty":"easy","type":"trueFalse","prompt":"U rovnice 30 · n = 2 100 najdeme n dělením 2 100 číslem 30?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"hint":"Dělení vrací násobení.","solution":"Ano. n = 2 100 : 30 = 70. Zkouška: 30 · 70 = 2 100.","explanation":"Součin rozdělíme známým činitelem."},{"id":"e-deleni","difficulty":"easy","type":"trueFalse","prompt":"U rovnice m : 200 = 700 najdeme m výpočtem 700 : 200?","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Vracíme dělení dvěma sty.","solution":"Ne. m = 700 · 200 = 140 000. Zkouška: 140 000 : 200 = 700.","explanation":"Dělení vrátíme násobením. Nezapomeneme na nuly."},{"id":"e-skupiny","difficulty":"easy","type":"trueFalse","prompt":"Je pro počet x dětí ve 4 skupinách po šesti správná rovnice x : 4 = 6?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"hint":"Co dostaneš, když všechny děti rozdělíš do čtyř stejných skupin?","solution":"Ano. x : 4 = 6, tedy x = 6 · 4 = 24 dětí.","explanation":"Celkový počet dělený počtem skupin dává velikost jedné skupiny."},{"id":"e-nakup","difficulty":"easy","type":"trueFalse","prompt":"Stojí-li jeden rohlík 9 Kč, je pro x rohlíků za 63 Kč správná rovnice x + 9 = 63?","options":["Ano","Ne"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Cenu 9 Kč platíš za každý kus zvlášť.","solution":"Ne. Správně je x · 9 = 63, tedy x = 63 : 9 = 7 rohlíků.","explanation":"Počet kusů násobíme cenou jednoho kusu."},{"id":"e-zkouska","difficulty":"easy","type":"trueFalse","prompt":"Ověříme řešení x = 146 rovnice 54 + x = 200 dosazením 54 + 146 = 200?","options":["Ano","Ne"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"hint":"Zkouška používá původní rovnici.","solution":"Ano. 54 + 146 = 200, takže nalezené číslo vyhovuje.","explanation":"Dosazení ověří, že obě strany mají stejnou hodnotu."},{"id":"m-vyber-soucet","difficulty":"medium","type":"choice","prompt":"Součet neznámého čísla a čísla 480 je 1 230. Která rovnice odpovídá zadání?","options":["x − 480 = 1 230","x + 480 = 1 230","x · 480 = 1 230"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Součet znamená sčítání.","solution":"x + 480 = 1 230. Pro výpočet použijeme x = 1 230 − 480 = 750.","explanation":"Neznámé číslo označíme x a slovo součet nahradíme znakem +."},{"id":"m-vyber-minus","difficulty":"medium","type":"choice","prompt":"Když od neznámého čísla odečteme 260, dostaneme 470. Který výpočet určí neznámé číslo?","options":["470 − 260","470 + 260","470 : 260"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Před odečtením bylo hledané číslo větší.","solution":"Rovnice je x − 260 = 470. x = 470 + 260 = 730.","explanation":"Odčítání 260 vrátíme přičtením 260."},{"id":"m-vyber-plus","difficulty":"medium","type":"choice","prompt":"Když k číslu 245 přičteme neznámé číslo, dostaneme 910. Jaké je neznámé číslo?","options":["665","1 155","675"],"answer":0,"assessment":{"input":"number","exact":{"type":"number","value":"0"}},"hint":"Zapiš 245 + x = 910. Od součtu odečti známé číslo.","solution":"x = 910 − 245 = 665. Zkouška: 245 + 665 = 910.","explanation":"Přičítané neznámé číslo najdeme odčítáním."},{"id":"m-vyber-soucin","difficulty":"medium","type":"choice","prompt":"Součin neznámého čísla a čísla 90 je 3 600. Jaké je neznámé číslo?","options":["400","40","324 000"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"x · 90 = 3 600. Násobení vrátíš dělením.","solution":"x = 3 600 : 90 = 360 : 9 = 40. Zkouška: 40 · 90 = 3 600.","explanation":"Obě dělená čísla můžeme zmenšit desetkrát."},{"id":"m-vyber-podil","difficulty":"medium","type":"choice","prompt":"Podíl neznámého čísla a čísla 20 je 30 000. Který výpočet určí neznámé číslo?","options":["30 000 : 20","30 000 − 20","30 000 · 20"],"answer":2,"assessment":{"input":"number","exact":{"type":"number","value":"2"}},"hint":"Rovnice je x : 20 = 30 000.","solution":"x = 30 000 · 20 = 600 000. Zkouška: 600 000 : 20 = 30 000.","explanation":"Dělení dvaceti vracíme násobením dvaceti."},{"id":"m-vyber-pecivo","difficulty":"medium","type":"choice","prompt":"Houska stojí 7 Kč. Za několik housek zaplatíme 84 Kč. Počet housek označ x. Která rovnice je správná?","options":["x : 7 = 84","x · 7 = 84","x + 7 = 84"],"answer":1,"assessment":{"input":"number","exact":{"type":"number","value":"1"}},"hint":"Počet kusů krát cena jednoho kusu je celková cena.","solution":"x · 7 = 84. x = 84 : 7 = 12 housek. Zkouška: 12 · 7 = 84 Kč.","explanation":"Z příběhu nejprve zapíšeme vztah, teprve potom počítáme."},{"id":"m-cislo-plus","difficulty":"medium","type":"number","prompt":"58 + x = 203. x = ?","steps":[{"prompt":"Napiš hodnotu x.","hint":"Od 203 odečti 58.","answer":{"format":"integer","value":"145"},"assessment":{"input":"number","exact":{"type":"number","value":"145"}},"solution":"x = 203 − 58 = 145. Zkouška: 58 + 145 = 203."}],"explanation":"Sčítání vrátíme odčítáním."},{"id":"m-cislo-minus","difficulty":"medium","type":"number","prompt":"y − 79 = 134. y = ?","steps":[{"prompt":"Napiš hodnotu y.","hint":"Vrátíš odečtených 79.","answer":{"format":"integer","value":"213"},"assessment":{"input":"number","exact":{"type":"number","value":"213"}},"solution":"y = 134 + 79 = 213. Zkouška: 213 − 79 = 134."}],"explanation":"Hledáme číslo před odečtením."},{"id":"m-cislo-velky-soucet","difficulty":"medium","type":"number","prompt":"m + 735 = 1 620. m = ?","steps":[{"prompt":"Napiš hodnotu m.","hint":"Známou část odečti od celkového součtu.","answer":{"format":"integer","value":"885"},"assessment":{"input":"number","exact":{"type":"number","value":"885"}},"solution":"m = 1 620 − 735 = 885. Zkouška: 885 + 735 = 1 620."}],"explanation":"Počet číslic nemění pravidlo řešení."},{"id":"m-cislo-soucin","difficulty":"medium","type":"number","prompt":"80 · n = 5 600. n = ?","steps":[{"prompt":"Napiš hodnotu n.","hint":"Vyděl 5 600 číslem 80.","answer":{"format":"integer","value":"70"},"assessment":{"input":"number","exact":{"type":"number","value":"70"}},"solution":"n = 5 600 : 80 = 70. Zkouška: 80 · 70 = 5 600."}],"explanation":"Násobení osmdesáti vrátíme dělením osmdesáti."},{"id":"m-cislo-podil","difficulty":"medium","type":"number","prompt":"y : 50 = 300. y = ?","steps":[{"prompt":"Napiš hodnotu y.","hint":"Dělení padesáti vrátíš násobením padesáti.","answer":{"format":"integer","value":"15000"},"assessment":{"input":"number","exact":{"type":"number","value":"15000"}},"solution":"y = 300 · 50 = 15 000. Zkouška: 15 000 : 50 = 300."}],"explanation":"Pečlivě zachováme všechny nuly."},{"id":"m-cislo-velky-podil","difficulty":"medium","type":"number","prompt":"m : 700 = 900. m = ?","steps":[{"prompt":"Napiš hodnotu m.","hint":"Vypočítej 900 · 700.","answer":{"format":"integer","value":"630000"},"assessment":{"input":"number","exact":{"type":"number","value":"630000"}},"solution":"m = 900 · 700 = 630 000. Zkouška: 630 000 : 700 = 900."}],"explanation":"9 · 7 = 63 a připojíme čtyři nuly."},{"id":"h-retez-plus-minus","difficulty":"hard","type":"number","prompt":"Vyřeš navazující rovnice: 46 + x = 218; potom m − x = 95.","steps":[{"prompt":"Nejprve napiš hodnotu x.","hint":"Od 218 odečti 46.","answer":{"format":"integer","value":"172"},"assessment":{"input":"number","exact":{"type":"number","value":"172"}},"solution":"x = 218 − 46 = 172. Zkouška: 46 + 172 = 218."},{"prompt":"Potom napiš hodnotu m.","hint":"Do druhé rovnice dosaď nalezené x. Odečtenou hodnotu vrať přičtením.","answer":{"format":"integer","value":"267"},"assessment":{"input":"number","exact":{"type":"number","value":"267"}},"solution":"m − 172 = 95, tedy m = 95 + 172 = 267. Zkouška: 267 − 172 = 95."}],"explanation":"První výsledek se stává známým číslem ve druhé rovnici."},{"id":"h-retez-krat-plus","difficulty":"hard","type":"number","prompt":"Vyřeš navazující rovnice: 40 · x = 3 200; potom y + x = 350.","steps":[{"prompt":"Nejprve napiš hodnotu x.","hint":"Součin vyděl číslem 40.","answer":{"format":"integer","value":"80"},"assessment":{"input":"number","exact":{"type":"number","value":"80"}},"solution":"x = 3 200 : 40 = 80. Zkouška: 40 · 80 = 3 200."},{"prompt":"Potom napiš hodnotu y.","hint":"Od 350 odečti správnou hodnotu x.","answer":{"format":"integer","value":"270"},"assessment":{"input":"number","exact":{"type":"number","value":"270"}},"solution":"y + 80 = 350, tedy y = 350 − 80 = 270. Zkouška: 270 + 80 = 350."}],"explanation":"Nejprve vrátíme násobení, pak sčítání."},{"id":"h-retez-deleni-minus","difficulty":"hard","type":"number","prompt":"Vyřeš navazující rovnice: m : 500 = 240; potom n − m = 15 000.","steps":[{"prompt":"Nejprve napiš hodnotu m.","hint":"Vynásob 240 číslem 500.","answer":{"format":"integer","value":"120000"},"assessment":{"input":"number","exact":{"type":"number","value":"120000"}},"solution":"m = 240 · 500 = 120 000. Zkouška: 120 000 : 500 = 240."},{"prompt":"Potom napiš hodnotu n.","hint":"Druhá rovnice hledá číslo před odečtením m.","answer":{"format":"integer","value":"135000"},"assessment":{"input":"number","exact":{"type":"number","value":"135000"}},"solution":"n − 120 000 = 15 000, tedy n = 15 000 + 120 000 = 135 000. Zkouška: 135 000 − 120 000 = 15 000."}],"explanation":"I s velkými čísly používáme stejné opačné operace."},{"id":"h-nezname-odecteme","difficulty":"hard","type":"number","prompt":"Když od neznámého čísla x odečteme 325, dostaneme 475. Potom číslo x rozdělíme na 8 stejných částí. Urči x a velikost jedné části.","steps":[{"prompt":"Jaké je neznámé číslo x?","hint":"Zapiš x − 325 = 475.","answer":{"format":"integer","value":"800"},"assessment":{"input":"number","exact":{"type":"number","value":"800"}},"solution":"x − 325 = 475; x = 475 + 325 = 800. Zkouška: 800 − 325 = 475."},{"prompt":"Jaká je velikost jedné z osmi částí?","hint":"Celek vyděl osmi.","answer":{"format":"integer","value":"100"},"assessment":{"input":"number","exact":{"type":"number","value":"100"}},"solution":"8 · d = 800; d = 800 : 8 = 100. Zkouška: 8 · 100 = 800."}],"explanation":"Nejprve obnovíme původní číslo, potom ho rozdělíme."},{"id":"h-nezname-pricteme","difficulty":"hard","type":"number","prompt":"Když k číslu 185 přičteme neznámé číslo x, dostaneme 725. Číslo x je součinem čísla y a čísla 60. Urči x a y.","steps":[{"prompt":"Jaké je číslo x?","hint":"Zapiš 185 + x = 725.","answer":{"format":"integer","value":"540"},"assessment":{"input":"number","exact":{"type":"number","value":"540"}},"solution":"x = 725 − 185 = 540. Zkouška: 185 + 540 = 725."},{"prompt":"Jaké je číslo y?","hint":"Součin y · 60 se rovná nalezenému x.","answer":{"format":"integer","value":"9"},"assessment":{"input":"number","exact":{"type":"number","value":"9"}},"solution":"y · 60 = 540; y = 540 : 60 = 9. Zkouška: 9 · 60 = 540."}],"explanation":"Slova přičteme a součin určují dvě různé operace."},{"id":"h-nezname-podil","difficulty":"hard","type":"number","prompt":"Podíl neznámého čísla x a čísla 30 je 4 000. Součet čísla x a dalšího neznámého čísla y je 150 000. Urči obě neznámá čísla.","steps":[{"prompt":"Jaké je číslo x?","hint":"Zapiš x : 30 = 4 000.","answer":{"format":"integer","value":"120000"},"assessment":{"input":"number","exact":{"type":"number","value":"120000"}},"solution":"x = 4 000 · 30 = 120 000. Zkouška: 120 000 : 30 = 4 000."},{"prompt":"Jaké je číslo y?","hint":"Od celkového součtu odečti x.","answer":{"format":"integer","value":"30000"},"assessment":{"input":"number","exact":{"type":"number","value":"30000"}},"solution":"120 000 + y = 150 000; y = 150 000 − 120 000 = 30 000. Zkouška: 120 000 + 30 000 = 150 000."}],"explanation":"Násobení obnoví dělené číslo. Odčítání najde druhou část součtu."},{"id":"h-skupiny-vyprava","difficulty":"hard","type":"number","prompt":"Soutěžící se rozdělili do 8 skupin po sedmi. Pro další hru vytvoří stejné skupiny po čtyřech. Kolik soutěžících je celkem a kolik nových skupin vytvoří?","steps":[{"prompt":"Kolik je soutěžících celkem?","hint":"Počet všech soutěžících označ x. Platí x : 8 = 7.","answer":{"format":"integer","value":"56"},"assessment":{"input":"number","exact":{"type":"number","value":"56"}},"solution":"x : 8 = 7; x = 7 · 8 = 56 soutěžících. Zkouška: 56 : 8 = 7."},{"prompt":"Kolik skupin po čtyřech vytvoří?","hint":"Počet skupin označ n. Platí n · 4 = x.","answer":{"format":"integer","value":"14"},"assessment":{"input":"number","exact":{"type":"number","value":"14"}},"solution":"n · 4 = 56; n = 56 : 4 = 14 skupin. Zkouška: 14 · 4 = 56."}],"explanation":"Počet soutěžících se nemění, mění se velikost skupin."},{"id":"h-provazek-dilna","difficulty":"hard","type":"number","prompt":"Provázek rozstříháme na 12 stejných dílů po 35 cm. Na jednu ozdobu použijeme 3 díly. Kolik měřil celý provázek, kolik centimetrů potřebuje jedna ozdoba a kolik ozdob vytvoříme?","steps":[{"prompt":"Kolik centimetrů měřil celý provázek?","hint":"Celou délku označ x. Platí x : 12 = 35.","answer":{"format":"integer","value":"420"},"assessment":{"input":"number","exact":{"type":"number","value":"420"}},"solution":"x : 12 = 35; x = 35 · 12 = 420 cm. Zkouška: 420 : 12 = 35 cm."},{"prompt":"Kolik centimetrů spotřebuje jedna ozdoba?","hint":"Spoj tři díly po 35 cm.","answer":{"format":"integer","value":"105"},"assessment":{"input":"number","exact":{"type":"number","value":"105"}},"solution":"d : 3 = 35; d = 35 · 3 = 105 cm. Zkouška: 105 : 3 = 35 cm."},{"prompt":"Kolik ozdob vytvoříme?","hint":"Celou délku vyděl délkou pro jednu ozdobu.","answer":{"format":"integer","value":"4"},"assessment":{"input":"number","exact":{"type":"number","value":"4"}},"solution":"n · 105 = 420; n = 420 : 105 = 4 ozdoby. Zkouška: 4 · 105 = 420 cm."}],"explanation":"Nejprve spojíme díly do celku, potom celek rozdělíme podle nové potřeby."},{"id":"h-pecivo-svacina","difficulty":"hard","type":"number","prompt":"Na svačinu koupíme pečivo po 8 Kč a zaplatíme 96 Kč. Pečivo rozdělíme stejně mezi 3 kamarády. Kolik kusů koupíme, kolik dostane každý a kolik stojí jeho porce?","steps":[{"prompt":"Kolik kusů pečiva koupíme?","hint":"Počet kusů označ x. Platí x · 8 = 96.","answer":{"format":"integer","value":"12"},"assessment":{"input":"number","exact":{"type":"number","value":"12"}},"solution":"x · 8 = 96; x = 96 : 8 = 12 kusů. Zkouška: 12 · 8 = 96 Kč."},{"prompt":"Kolik kusů dostane každý kamarád?","hint":"Dvanáct kusů rozděl do tří stejných skupin.","answer":{"format":"integer","value":"4"},"assessment":{"input":"number","exact":{"type":"number","value":"4"}},"solution":"3 · d = 12; d = 12 : 3 = 4 kusy. Zkouška: 3 · 4 = 12 kusů."},{"prompt":"Kolik korun stojí porce jednoho kamaráda?","hint":"Počet kusů v porci vynásob cenou jednoho kusu.","answer":{"format":"integer","value":"32"},"assessment":{"input":"number","exact":{"type":"number","value":"32"}},"solution":"c : 4 = 8; c = 4 · 8 = 32 Kč. Zkouška: 3 · 32 = 96 Kč."}],"explanation":"Cena určí počet kusů. Rozdělení určí porci a její cenu."}]}</script>
     <script>'use strict';
 
 const tutorAssessment = (() => {
@@ -569,47 +481,7 @@ const tutorAssessment = (() => {
     const DECIMAL = `${WHOLE}(?:[.,][0-9]{1,12})?`;
     const numericHelp = 'Napiš celé nebo desetinné číslo, zlomek (1/2) či smíšené číslo (1 3/4). Jmenovatel nesmí být nula.';
     const normalizeAnswer = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .toLocaleLowerCase('cs').replace(/y/g, 'i').replace(/\s+/g, '');
-    const normalizeLanguage = value => value.normalize('NFC').toLocaleLowerCase('cs').trim().replace(/\s+/g, ' ');
-    const words = text => normalizeLanguage(text).match(/\p{L}+/gu) || [];
-    function knownWords(value, result = new Set()) {
-        if (typeof value === 'string') words(value).forEach(word => result.add(word));
-        else if (Array.isArray(value)) value.forEach(item => knownWords(item, result));
-        else if (value && typeof value === 'object') Object.values(value).forEach(item => knownWords(item, result));
-        return result;
-    }
-    function oneLetterApart(left, right) {
-        const a = [...left], b = [...right];
-        if (a.length < 4 || Math.abs(a.length - b.length) > 1 || left === right) return false;
-        if (a.length === b.length) {
-            const different = a.map((letter, index) => letter === b[index] ? -1 : index).filter(index => index >= 0);
-            return different.length === 1 || (different.length === 2 && different[1] === different[0] + 1 &&
-                a[different[0]] === b[different[1]] && a[different[1]] === b[different[0]]);
-        }
-        const longer = a.length > b.length ? a : b;
-        const shorter = a.length > b.length ? b : a;
-        const index = shorter.findIndex((letter, at) => letter !== longer[at]);
-        const remove = index < 0 ? shorter.length : index;
-        return longer.filter((_, at) => at !== remove).join('') === shorter.join('');
-    }
-    function typoMatches(matcher, raw, context) {
-        if (!(context.knownWords instanceof Set)) throw new Error('Typo assessment requires the lesson vocabulary');
-        const actual = normalizeLanguage(raw);
-        const tokens = actual.match(/\p{L}+|[^\p{L}]+/gu) || [];
-        const excluded = new Set(matcher.excludedWords.map(normalizeLanguage));
-        return matcher.values.some(value => {
-            const expected = normalizeLanguage(value).match(/\p{L}+|[^\p{L}]+/gu) || [];
-            if (tokens.length !== expected.length) return false;
-            let differences = 0;
-            return expected.every((token, index) => {
-                if (token === tokens[index]) return true;
-                differences++;
-                return differences === 1 && /^\p{L}+$/u.test(token) && /^\p{L}+$/u.test(tokens[index]) &&
-                    !excluded.has(tokens[index]) && !context.knownWords.has(tokens[index]) &&
-                    oneLetterApart(token, tokens[index]);
-            }) && differences === 1;
-        });
-    }
+        .toLocaleLowerCase('cs').replace(/y/g, 'i').trim().replace(/\s+/g, ' ');
     function rational(text) {
         const [whole, part = ''] = text.replace(',', '.').split('.');
         return { numerator: BigInt(whole + part), denominator: 10n ** BigInt(part.length) };
@@ -664,11 +536,10 @@ const tutorAssessment = (() => {
         const value = policy.input === 'year' ? rational(String(Number(text))) : parseNumber(text);
         return value ? { text, value } : { error: numericHelp };
     }
-    function matches(matcher, parsed, context = {}) {
+    function matches(matcher, parsed) {
         switch (matcher.type) {
             case 'string': {
-                const normalize = matcher.normalization === 'czech' ? normalizeAnswer :
-                    matcher.normalization === 'language' ? normalizeLanguage : text => text.trim().normalize('NFC');
+                const normalize = matcher.normalization === 'czech' ? normalizeAnswer : text => text.trim().normalize('NFC');
                 return normalize(parsed.text) === normalize(matcher.value);
             }
             case 'number': {
@@ -684,18 +555,16 @@ const tutorAssessment = (() => {
                     (upper < 0 || (upper === 0 && matcher.includeMax));
             }
             case 'array':
-                return matcher.items.some(item => matches(item, parsed, context));
-            case 'typo':
-                return typoMatches(matcher, parsed.text, context);
+                return matcher.items.some(item => matches(item, parsed));
             default:
                 throw new Error(`Unsupported answer matcher: ${matcher.type}`);
         }
     }
-    function evaluate(policy, raw, context = {}) {
+    function evaluate(policy, raw) {
         const parsed = parseInput(policy, raw);
         if (parsed.error) return { fraction: 0, correct: false, valid: false, status: 'invalid', message: parsed.error };
-        const fraction = matches(policy.exact, parsed, context) ? 1 :
-            policy.partial && matches(policy.partial.match, parsed, context) ? policy.partial.credit : 0;
+        const fraction = matches(policy.exact, parsed) ? 1 :
+            policy.partial && matches(policy.partial.match, parsed) ? policy.partial.credit : 0;
         return {
             fraction, correct: fraction === 1, valid: true,
             status: fraction === 1 ? 'correct' : fraction > 0 ? 'partial' : 'incorrect',
@@ -722,8 +591,7 @@ const tutorAssessment = (() => {
             partial: { credit: .5, match: { type: 'range', min: String(year - 9), max: String(year + 9), includeMin: true, includeMax: true } }
         };
     }
-    return { parseNumber, parseInput, compare, evaluate, normalizeAnswer, normalizeLanguage, knownWords,
-        oneLetterApart, legacyMathsPolicy, legacyHistoryPolicy };
+    return { parseNumber, parseInput, compare, evaluate, normalizeAnswer, legacyMathsPolicy, legacyHistoryPolicy };
 })();
 
 if (typeof module !== 'undefined') module.exports = tutorAssessment;
@@ -1012,13 +880,12 @@ function initializeLearning(lesson, document) {
     let activeCardId;
     let selectedTimelineRow;
     let mousePosition;
-    const cardHeading = card => card.querySelector('h2, h3').textContent;
     const sync = () => {
         cards.forEach((card, index) => {
             const complete = explored.has(card.id);
             card.dataset.explored = String(complete);
             segments[index].dataset.explored = String(complete);
-            segments[index].setAttribute('aria-label', `${cardHeading(card)}: ${complete ? 'prozkoumáno' : 'neprozkoumáno'}`);
+            segments[index].setAttribute('aria-label', `${card.querySelector('h2').textContent}: ${complete ? 'prozkoumáno' : 'neprozkoumáno'}`);
             controls[index].checked = complete;
         });
         $('learning-counter').textContent = `${explored.size}/${cards.length} Prozkoumáno`;
@@ -1031,10 +898,6 @@ function initializeLearning(lesson, document) {
     cards.forEach(card => {
         card.tabIndex = -1;
         const footer = node('div', undefined, 'learning-card-footer');
-        if (lesson.subject === 'english') {
-            const listening = card.querySelector('.listening-controls');
-            if (listening) footer.append(listening);
-        }
         const hints = [...card.children].filter(child => child.classList.contains('hint'));
         if (hints.length === 1) {
             const prompt = hints[0].querySelector('.hint-prompt');
@@ -1044,14 +907,13 @@ function initializeLearning(lesson, document) {
         }
         const control = node('input');
         control.type = 'checkbox';
-        control.setAttribute('aria-label', `Prozkoumáno: ${cardHeading(card)}`);
+        control.setAttribute('aria-label', `Prozkoumáno: ${card.querySelector('h2').textContent}`);
         control.addEventListener('change', () => {
             if (control.checked) explored.add(card.id);
             else explored.delete(card.id);
             sync();
         });
         const label = node('label', undefined, 'explored-control');
-        if (lesson.subject === 'english') label.title = control.getAttribute('aria-label');
         label.append(control, node('span', 'Prozkoumáno'));
         footer.append(label);
         card.append(footer);
@@ -1059,7 +921,7 @@ function initializeLearning(lesson, document) {
         const segment = node('button', undefined, 'learning-segment');
         segment.type = 'button';
         segment.setAttribute('aria-controls', card.id);
-        segment.setAttribute('title', cardHeading(card));
+        segment.setAttribute('title', card.querySelector('h2').textContent);
         segment.addEventListener('click', () => focusCard(card));
         $('learning-segments').append(segment);
         segments.push(segment);
@@ -1337,8 +1199,8 @@ function initializeTutorLearning(lesson, subject) {
         hints.push({ content, setOpen, get open() { return trigger.getAttribute('aria-expanded') === 'true'; } });
         return block;
     };
-    const heading = (text, icon, fallback, tag = 'h2') => {
-        const element = node(tag);
+    const heading = (text, icon, fallback) => {
+        const element = node('h2');
         element.append(iconNode(icon || fallback), node('span', text, 'heading-text'));
         return element;
     };
@@ -1356,8 +1218,7 @@ function initializeTutorLearning(lesson, subject) {
         if (!definitionTrigger || !$('definition').matches(':popover-open')) return;
         const anchor = definitionTrigger.getBoundingClientRect();
         const panel = $('definition');
-        // Layout dimensions stay stable while the popup's flip transforms its painted bounds.
-        const bounds = { width: panel.offsetWidth, height: panel.offsetHeight };
+        const bounds = panel.getBoundingClientRect();
         const gap = 12;
         const top = anchor.bottom + gap + bounds.height <= innerHeight
             ? anchor.bottom + gap : anchor.top - gap - bounds.height;
@@ -1382,13 +1243,6 @@ function initializeTutorLearning(lesson, subject) {
         trigger.setAttribute('aria-expanded', 'true');
         $('definition-title').replaceChildren(iconNode(icon), node('span', title));
         $('definition-text').textContent = text;
-        const panel = $('definition');
-        panel.classList.remove('definition-flip');
-        if (trigger.classList.contains('term') && trigger.closest('#learning-content')) {
-            // Replay the entrance when another term replaces an already-open popup.
-            void panel.offsetWidth;
-            panel.classList.add('definition-flip');
-        }
         $('definition').showPopover();
         positionDefinition();
         $('definition-close').focus({ preventScroll: true });
@@ -1481,56 +1335,31 @@ function initializeTutorLearning(lesson, subject) {
         container.append(document.createTextNode(text.slice(offset)));
         if (highlight.target) {
             element.append(container);
-            highlighting.register(container, highlight.target, highlight.offset || 0);
+            highlighting.register(container, highlight.target);
         }
         return element;
     };
     const styles = { note: 'Poznámka', example: 'Příklad', tip: 'Tip', warning: 'Pozor',
-        comment: 'Komentář', fun: 'Zajímavost', extra: 'Zajímavost navíc', quote: 'Citace', important: 'Důležité' };
+        comment: 'Komentář', fun: 'Zajímavost', quote: 'Citace' };
     const styleParagraph = (element, style = 'plain', labelled = true) => {
         if (style !== 'plain') {
             element.className = `${element.className || ''} callout callout-${style}`.trim();
-            if (labelled) {
-                const label = node('strong', `${styles[style]}: `, 'callout-label');
-                if (style === 'important') label.prepend(iconNode('⭐'));
-                element.prepend(label);
-            } else {
-                element.setAttribute('aria-label', styles[style]);
-                if (style === 'important') element.setAttribute('role', 'note');
-            }
+            if (labelled) element.prepend(node('strong', `${styles[style]}: `, 'callout-label'));
+            else element.setAttribute('aria-label', styles[style]);
         }
         return element;
     };
     const paragraphs = (blocks, target) => (blocks || []).map((block, index) =>
         styleParagraph(paragraph(block.text, block.style === 'quote' ? 'blockquote' : 'p',
             { target: target ? `${target}.${index}.text` : undefined }), block.style));
-    const speech = subject.listening ? initializeTutorSpeech({ node, button,
-        warning: $('voice-warning'), voiceSwitch: $('voice-switch') }) : null;
-    const context = { $, node, button, disclose, hint, paragraph, paragraphs, heading, speech };
+    const context = { $, node, button, disclose, hint, paragraph, paragraphs, heading };
     $('topic').textContent = lesson.topic;
     $('subtitle').textContent = lesson.subtitle || 'Každým krokem objevíš něco nového. Zkus to!';
-    subject.renderOriginalIntroduction?.(context, lesson);
-    let originalGroup;
     lesson.original.forEach((section, index) => {
-        if (lesson.subject === 'english' && section.group) {
-            originalGroup = node('section', undefined, 'lesson-section source-group');
-            const title = node('h2', section.group, 'lesson-section-heading');
-            title.id = `original-group-${index}`;
-            originalGroup.setAttribute('aria-labelledby', title.id);
-            originalGroup.append(title);
-            $('original-content').append(originalGroup);
-        }
         const article = node('article', undefined, 'card');
-        article.append(heading(section.heading, section.icon, '📄', originalGroup ? 'h3' : 'h2'));
-        if (section.panelDescription) {
-            const description = node('aside', undefined, 'comic-panel-description');
-            description.lang = 'cs-CZ';
-            description.append(node('p', section.panelDescription));
-            article.append(description);
-        }
+        article.append(heading(section.heading, section.icon, '📄'));
         const text = node('div', undefined, 'original-text');
-        if (section.language) text.lang = section.language;
-        const corrections = (subject.originalCorrections || lesson.corrections || []).filter(correction => correction.section === index)
+        const corrections = (lesson.corrections || []).filter(correction => correction.section === index)
             .sort((a, b) => section.text.indexOf(a.quote) - section.text.indexOf(b.quote));
         let paragraphOffset = 0;
         (section.paragraphs || [{ style: 'plain', text: section.text }]).forEach((block, blockIndex) => {
@@ -1541,9 +1370,8 @@ function initializeTutorLearning(lesson, subject) {
             for (const correction of corrections.filter(item => block.text.includes(item.quote))) {
                 const start = block.text.indexOf(correction.quote);
                 source.append(document.createTextNode(block.text.slice(offset, start)));
-                const mark = definitionButton(correction.quote, correction.title || 'Historická oprava', correction.explanation,
-                    correction.kind === 'spellingVariant' ? 'correction correction-variant' : 'correction', '🔎');
-                mark.title = correction.title ? `${correction.title}: ${correction.explanation}` : correction.explanation;
+                const mark = definitionButton(correction.quote, 'Historická oprava', correction.explanation, 'correction', '🔎');
+                mark.title = correction.explanation;
                 source.append(mark);
                 offset = start + correction.quote.length;
             }
@@ -1555,9 +1383,7 @@ function initializeTutorLearning(lesson, subject) {
         });
         styleParagraph(article, section.style);
         article.append(text);
-        subject.renderOriginalNotes?.(context, article, section, index);
-        subject.renderOriginalControls?.(context, article, section, index);
-        (originalGroup || $('original-content')).append(article);
+        $('original-content').append(article);
     });
     subject.renderLearning(context, lesson);
     const learning = initializeLearning(lesson, document);
@@ -1624,6 +1450,7 @@ function initializeTutorNavigation(context, quiz) {
             $('learning-controls').hidden = tab.dataset.tab !== 'learning';
             $('quiz-tools').hidden = tab.dataset.tab !== 'quiz';
             highlighting.setTab(tab.dataset.tab);
+            learning.setTab(tab.dataset.tab);
             if ($('quiz-tools').hidden) $('quiz-tools').open = false;
             pauseAnswerClock();
             tabs.forEach(other => {
@@ -1632,8 +1459,6 @@ function initializeTutorNavigation(context, quiz) {
                 other.tabIndex = active ? 0 : -1;
                 $(other.dataset.tab).hidden = !active;
             });
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            learning.setTab(tab.dataset.tab);
             resumeAnswerClock();
         };
         if (typeof document.startViewTransition === 'function' && !reducedMotion.matches) {
@@ -1705,7 +1530,6 @@ function initializeTutorResults(lesson, subject, context) {
     const storageKey = `${subject.storagePrefix}:${lesson.id}`;
     let records = [];
     let storageReadable = true;
-    let hasPreviousResults = false;
     let currentRunId = null;
     const warnStorage = message => {
         $('storage-warning').hidden = false;
@@ -1721,10 +1545,6 @@ function initializeTutorResults(lesson, subject, context) {
             throw new Error('Invalid tutor session results');
         }
         records = stored;
-        if (subject.previousStoragePrefix) {
-            const previous = sessionStorage.getItem(`${subject.previousStoragePrefix}:${lesson.id}`);
-            hasPreviousResults = previous !== null && previous !== '[]';
-        }
     } catch (error) {
         storageReadable = false;
         console.warn('Tutor: cannot read session results.', error);
@@ -1733,7 +1553,6 @@ function initializeTutorResults(lesson, subject, context) {
     function renderLeaderboard() {
         const container = $('leaderboard-content');
         container.replaceChildren();
-        if (hasPreviousResults) container.append(node('p', subject.previousResultsNotice));
         if (!records.length) {
             container.append(node('p', 'Zatím žádné výsledky.'));
             return;
@@ -1799,7 +1618,7 @@ function initializeTutorQuiz(lesson, subject, context) {
         control.querySelector('.mode-count').textContent = `${count} ${count < 5 ? 'úlohy' : 'úloh'}`;
     });
     $('answer-help').textContent = subject.answerHelp || '';
-    $('answer-guide').hidden = !subject.answerHelp;
+    $('answer-help').hidden = !subject.answerHelp;
     $('quiz-export').addEventListener('click', () => {
         $('export-error').hidden = true;
         let url;
@@ -1823,28 +1642,6 @@ function initializeTutorQuiz(lesson, subject, context) {
         }
     });
     const results = initializeTutorResults(lesson, subject, context);
-    function feedbackDetails(container, answer, number) {
-        const full = answer.score.total === subject.maximum([answer.question]) ||
-            answer.score.fraction === 1;
-        const state = full ? 'success' : answer.score.total > 0 ? 'partial' : 'incorrect';
-        const labels = {
-            success: ['✓', 'Správně!'],
-            partial: ['!', 'Částečně správně'],
-            incorrect: ['×', 'Tentokrát ne']
-        };
-        const heading = node('div', undefined, `feedback-heading feedback-heading-${state}`);
-        const icon = node('span', labels[state][0], 'feedback-icon');
-        icon.setAttribute('aria-hidden', 'true');
-        const title = node('strong', labels[state][1], 'feedback-title');
-        const pointsLabel = answer.score.total > 0 ? `+${points(answer.score.total)} b` : '0 b';
-        const earned = node('span', pointsLabel, 'feedback-points');
-        heading.append(icon, title, earned);
-        container.append(heading);
-        subject.feedback(context, container, answer, number);
-        if (container === $('feedback')) {
-            container.className = full ? 'success' : answer.score.total > 0 ? 'encouragement' : 'try-again';
-        }
-    }
     let quiz = null;
     let timer = null;
     const warnBeforeUnload = event => {
@@ -1862,7 +1659,6 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('results').hidden = true;
         $('setup').hidden = false;
         $('answers').replaceChildren();
-        $('answer-guide').open = false;
         $('feedback').replaceChildren();
         $('feedback').hidden = true;
         $('next').hidden = true;
@@ -1872,7 +1668,6 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('leaderboard').open = false;
     }
     function pauseAnswerClock() {
-        context.speech?.stop();
         if (quiz && quiz.answerStarted !== null) {
             quiz.questionElapsedMs += Math.max(0, performance.now() - quiz.answerStarted);
             quiz.answerStarted = null;
@@ -1889,7 +1684,6 @@ function initializeTutorQuiz(lesson, subject, context) {
         else resumeAnswerClock();
     });
     function finish() {
-        context.speech?.stop();
         quiz.finished = true;
         window.removeEventListener('beforeunload', warnBeforeUnload);
         clearInterval(timer);
@@ -1903,7 +1697,7 @@ function initializeTutorQuiz(lesson, subject, context) {
         quiz.answers.forEach((answer, index) => {
             const item = node('li');
             item.append(node('strong', answer.question.prompt));
-            feedbackDetails(item, answer, index + 1);
+            subject.feedback(context, item, answer, index + 1);
             $('summary').append(item);
         });
         results.save(quiz.name, quiz.mode, result, answerDurationMs);
@@ -1929,29 +1723,17 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('score').textContent = `Skóre: ${points(quiz.answers.reduce((sum, item) => sum + item.score.total, 0))} b`;
         $('quiz-progress').value = quiz.answers.length;
         $('answers').querySelectorAll('input, button').forEach(control => { control.disabled = true; });
-        if (question.options && subject.correctOption) {
-            const correct = subject.correctOption(question);
-            [...$('answers').querySelectorAll('button')].forEach((control, index) => {
-                const selected = index === values[0];
-                const isCorrect = index === correct;
-                if (!selected && !isCorrect) return;
-                const state = isCorrect ? 'correct' : 'incorrect';
-                const label = isCorrect ? (selected ? 'Správně' : 'Správná odpověď') : 'Tvoje odpověď';
-                control.className = `${control.className || ''} answer-${state}${selected ? ' answer-selected' : ''}`.trim();
-                control.dataset.answerState = state;
-                const mark = node('span', `${isCorrect ? '✓' : '×'} ${label}`, 'answer-state-label');
-                control.append(mark);
-            });
-        }
         $('feedback').replaceChildren();
-        feedbackDetails($('feedback'), answer, quiz.index + 1);
+        subject.feedback(context, $('feedback'), answer, quiz.index + 1);
+        const full = answer.score.total === subject.maximum([question]) ||
+            answer.score.fraction === 1;
+        $('feedback').className = full ? 'success' : answer.score.total > 0 ? 'encouragement' : 'try-again';
         $('feedback').hidden = false;
         $('next').textContent = quiz.index === quiz.questions.length - 1 ? 'Zobrazit výsledek' : 'Další úloha';
         $('next').hidden = false;
         $('next').focus();
     }
     function showQuestion() {
-        context.speech?.stop();
         clearInterval(timer);
         quiz.locked = false;
         quiz.questionElapsedMs = 0;
@@ -1961,24 +1743,15 @@ function initializeTutorQuiz(lesson, subject, context) {
         $('quiz-progress').max = quiz.questions.length;
         $('quiz-progress').value = quiz.answers.length;
         $('question').replaceChildren(node('span', question.prompt, 'question-enter'));
-        $('question-icon').textContent = question.icon || subject.icon || (subject.speedBonus ? '🏰' : '📐');
+        $('question-icon').textContent = question.icon || (subject.speedBonus ? '🏰' : '📐');
         $('difficulty').textContent = (subject.difficultyLabels ||
             { easy: 'Lehký začátek', medium: 'Další krok', hard: 'Závěrečná výzva' })[question.difficulty];
         $('difficulty').dataset.level = question.difficulty;
         $('answers').replaceChildren();
-        $('question-material').replaceChildren();
-        $('question-material').hidden = true;
-        subject.renderQuestion?.(context, question);
         $('feedback').hidden = true;
         $('next').hidden = true;
-        $('answer-guide').open = false;
-        $('answer-guide').hidden = !subject.answerHelp || !!question.options;
         if (question.options) {
-            question.options.forEach((option, index) => {
-                const control = button(option, () => submit([index]));
-                if (subject.optionLanguage) control.lang = subject.optionLanguage(question);
-                $('answers').append(control);
-            });
+            question.options.forEach((option, index) => $('answers').append(button(option, () => submit([index]))));
         } else {
             subject.fields(question, quiz.index).forEach(field => {
                 const label = node('label', field.label);
@@ -1989,7 +1762,6 @@ function initializeTutorQuiz(lesson, subject, context) {
                 input.autocomplete = 'off';
                 input.maxLength = 80;
                 input.spellcheck = false;
-                if (field.language) input.lang = field.language;
                 if (field.inputMode) input.inputMode = field.inputMode;
                 if (subject.answerHelp) input.setAttribute('aria-describedby', 'answer-help');
                 $('answers').append(label, input);
@@ -2001,9 +1773,7 @@ function initializeTutorQuiz(lesson, subject, context) {
         if (subject.speedBonus) {
             quiz.questionStarted = performance.now();
             const update = () => {
-                const elapsed = performance.now() - quiz.questionStarted;
-                const remaining = Math.max(0, 1 - elapsed / 15000);
-                $('bonus').style.opacity = String(Math.max(0, 1 - elapsed / 12000));
+                const remaining = Math.max(0, 1 - (performance.now() - quiz.questionStarted) / 15000);
                 $('bonus-bar').style.transform = `scaleX(${remaining})`;
                 if (!remaining) clearInterval(timer);
             };
@@ -2066,102 +1836,209 @@ function initializeTutorQuiz(lesson, subject, context) {
 
 const { MODES, POINTS, shuffle, grade } = typeof module !== 'undefined' && module.exports
     ? require('./runtime.js') : tutorQuiz;
-
-const { evaluate, normalizeAnswer, legacyHistoryPolicy } = typeof module !== 'undefined' && module.exports
+const { evaluate, legacyMathsPolicy } = typeof module !== 'undefined' && module.exports
     ? require('./assessment.js') : tutorAssessment;
 
-function selectQuestions(questions, mode, random = Math.random) {
-    if (!Object.hasOwn(MODES, mode)) throw new Error(`Unknown quiz mode: ${mode}`);
+function checkAnswer(expected, raw, assessment) {
+    return evaluate(assessment || legacyMathsPolicy(expected), raw);
+}
+
+const PROGRESSIVE_MODES = { easy: [1, 2, 1], medium: [2, 2, 2], hard: [3, 4, 3] };
+const PROGRESSIVE_MINIMUM = Object.fromEntries(['easy', 'medium', 'hard'].map((level, index) =>
+    [level, Math.max(...Object.values(PROGRESSIVE_MODES).map(mix => mix[index]))]));
+const PROGRESSIVE_MEDIUM_MINIMUM = { choice: PROGRESSIVE_MINIMUM.medium / 2, number: PROGRESSIVE_MINIMUM.medium / 2 };
+
+const isProgressive = exercise => Object.hasOwn(exercise, 'type');
+
+function selectExercises(exercises, mode, random = Math.random) {
+    const progressive = exercises.some(isProgressive);
+    if (progressive && !exercises.every(isProgressive)) throw new Error('Cannot mix legacy and progressive maths tasks');
+    const modes = progressive ? PROGRESSIVE_MODES : MODES;
+    if (!Object.hasOwn(modes, mode)) throw new Error(`Unknown maths quiz mode: ${mode}`);
+    if (new Set(exercises.map(exercise => exercise.id)).size !== exercises.length) throw new Error('Duplicate maths task ids');
     const selected = [];
     ['easy', 'medium', 'hard'].forEach((level, index) => {
-        const pool = questions.filter(q => q.difficulty === level);
-        const count = MODES[mode][index];
-        if (pool.length < count) throw new Error(`Not enough ${level} questions`);
-        if (mode === 'hard' && level === 'hard') {
-            const years = pool.filter(q => q.year);
-            if (!years.length) throw new Error('Hard mode needs a year question');
-            const year = shuffle(years, random)[0];
-            const hard = [year, ...shuffle(pool.filter(q => q.id !== year.id), random).slice(0, count - 1)];
-            selected.push(...shuffle(hard, random));
-        } else {
-            selected.push(...shuffle(pool, random).slice(0, count));
-        }
+        const pool = exercises.filter(exercise => exercise.difficulty === level);
+        const count = modes[mode][index];
+        if (pool.length < count) throw new Error(`Not enough ${level} maths tasks`);
+        if (progressive && level === 'medium') {
+            const medium = ['choice', 'number'].flatMap(type => {
+                const typed = pool.filter(exercise => exercise.type === type);
+                if (typed.length < count / 2) throw new Error(`Not enough medium ${type} maths tasks`);
+                return shuffle(typed, random).slice(0, count / 2);
+            });
+            selected.push(...shuffle(medium, random));
+        } else selected.push(...shuffle(pool, random).slice(0, count));
     });
     return selected;
 }
 
-function scoreAnswer(question, answer, elapsedMs) {
-    const result = evaluate(question.assessment || legacyHistoryPolicy(question), typeof answer === 'number' ? String(answer) : answer);
-    const { fraction } = result;
-    const base = POINTS[question.difficulty] * fraction;
-    const bonus = fraction === 1 && elapsedMs >= 0 && elapsedMs < 15000 ? base : 0;
-    return { fraction, base, bonus, total: base + bonus, assessment: result };
+function maximumPoints(exercises) {
+    return exercises.reduce((sum, exercise) => sum + POINTS[exercise.difficulty] + (!isProgressive(exercise) && exercise.difficulty === 'easy' ? 1 : 0), 0);
 }
 
-function compareResults(a, b) {
-    return b.total - a.total || (a.answerDurationMs ?? a.duration * 1000) - (b.answerDurationMs ?? b.duration * 1000);
+function scoreExercise(exercise, answers) {
+    if (exercise.options) {
+        const index = answers[0];
+        const result = Number.isInteger(index) && index >= 0 && index < exercise.options.length
+            ? evaluate(exercise.assessment, String(index))
+            : { fraction: 0, correct: false, valid: false, message: 'Vyber jednu z nabízených odpovědí.' };
+        const base = result.fraction * POINTS[exercise.difficulty];
+        return { steps: [result], base, accuracy: 0, total: base };
+    }
+    const steps = exercise.steps.map((step, index) => checkAnswer(step.answer, answers[index] || '', step.assessment));
+    const base = steps.reduce((sum, step) => sum + step.fraction, 0) * POINTS[exercise.difficulty] / steps.length;
+    const accuracy = !isProgressive(exercise) && exercise.difficulty === 'easy' && steps.every(step => step.correct) ? 1 : 0;
+    return { steps, base, accuracy, total: base + accuracy };
 }
 
-const historySubject = {
-    storagePrefix: 'history-tutor:v1',
-    speedBonus: true,
+function validRecords(records, version = 3) {
+    const modes = version === 4 ? PROGRESSIVE_MODES : MODES;
+    return Array.isArray(records) && records.every(row => row && Object.hasOwn(modes, row.mode) &&
+        row.maximum === modes[row.mode].reduce((sum, count, index) => sum + count * [version === 4 ? 10 : 11, 20, 30][index], 0) &&
+        Number.isFinite(row.total) && row.total >= 0 && row.total <= row.maximum &&
+        Number.isInteger(row.total * 4) && row.grade === grade(row.total, row.maximum));
+}
+
+function formatAnswer(answer) {
+    if (answer.format === 'fraction') return `${answer.numerator}/${answer.denominator}`;
+    const value = answer.value.replace('.', ',');
+    return answer.format === 'length' ? `${value} ${answer.unit}` : value;
+}
+
+const mathsSubject = {
+    storagePrefix: 'maths-tutor:v2',
+    speedBonus: false,
     rules: [
-        'Lehká otázka: 10 bodů. Střední: 20 bodů. Těžká: 30 bodů.',
-        'Za zcela správnou odpověď za méně než 15 sekund získáš 2× body. Tenký proužek postupně bledne a po 12 sekundách zmizí. Bonus platí ještě další 3 sekundy. Po 15 sekundách můžeš dál odpovídat za základní body. Nemusíš spěchat.',
-        'Známka nezávisí na rychlosti: 1 od 80 %, 2 od 60 %, 3 od 40 %, 4 od 20 %, jinak 5.',
-        'Pokusy řadíme podle bodů. Při stejných bodech rozhoduje kratší doba odpovídání. Čtení vysvětlení ani pobyt mimo kvíz se do ní nepočítají. U starších pokusů zůstává původní celková doba.'
+        'Lehká skupina: 4 × 2,5 bodu + 1 bod za vše zcela správně. Střední úloha: 20 bodů. Těžká úloha: 3 × 10 bodů.',
+        'Každý krok má vlastní body. Pokud úloha uznává částečnou odpověď, získáš polovinu bodů za krok.',
+        'Známka: 1 od 80 %, 2 od 60 %, 3 od 40 %, 4 od 20 %, jinak 5. Počítají se i body za všechny správné lehké výpočty.',
+        'Nemusíš spěchat. Dobu odpovídání ukážeme až ve výsledku. Čtení vysvětlení ani pobyt mimo kvíz se nepočítají. Doba nemění body, známku ani pořadí pokusů.'
     ],
-    select: (lesson, mode) => selectQuestions(lesson.questions, mode),
-    maximum: questions => questions.reduce((sum, question) => sum + POINTS[question.difficulty], 0),
-    score: (question, values, elapsed) => scoreAnswer(question, values[0], elapsed),
-    correctOption: question => question.options ? question.answer : undefined,
-    acceptSubmission: values => typeof values[0] !== 'string' || Boolean(values[0].trim()),
-    fields: question => [{ id: 'answer-input', label: 'Tvoje odpověď', inputMode: question.year ? 'numeric' : undefined }],
-    compareResults,
-    validRecord: row => Object.hasOwn(MODES, row.mode) && Number.isFinite(row.total) && row.total >= 0 &&
-        Number.isFinite(row.duration) && row.duration >= 0 && Number.isInteger(row.grade) && row.grade >= 1 && row.grade <= 5,
-    renderLearning({ $, node, paragraphs, hint, heading }, lesson) {
-        const chunks = node('div');
-        chunks.id = 'chunks';
-        lesson.chunks.forEach((chunk, index) => {
+    answerHelp: 'Řiď se zadáním. V číselném poli napiš jen číslo v jednotce určené otázkou. Jednotku připiš jen v poli označeném „včetně jednotky“: mm, cm, dm, m nebo km (například 1,5 m). Stejnou hodnotu lze zapsat různě: 7/4 = 1 3/4 = 1,75 a 0.5 = 1/2. Pokud úloha žádá určitý zápis, jiný zápis může získat jen část bodů nebo žádné. Prázdná odpověď získá 0 bodů. Po odeslání už odpovědi nezměníš.',
+    select: (lesson, mode) => selectExercises(lesson.exercises, mode),
+    maximum: maximumPoints,
+    score: scoreExercise,
+    acceptSubmission: () => true,
+    fields: (exercise, index) => exercise.steps.map((step, stepIndex) => ({
+        id: `answer-${stepIndex}`,
+        label: `${index + 1}${exercise.difficulty === 'easy' ? 'abcd'[stepIndex] : `.${stepIndex + 1}`}: ${step.prompt}${step.answer.format === 'length' ? ' (včetně jednotky)' : ''}`
+    })),
+    compareResults: (a, b) => b.total - a.total,
+    validRecord: row => validRecords([row]),
+    renderLearning({ $, node, paragraph, paragraphs, disclose, hint, heading }, lesson) {
+        const examples = node('div');
+        examples.id = 'examples';
+        lesson.examples.forEach((example, index) => {
+            const key = `examples.${index}`;
             const article = node('article', undefined, 'card');
-            article.id = `learning-chunk-${index}`;
+            article.id = `learning-example-${index}`;
             article.dataset.learningCard = 'true';
-            article.tabIndex = -1;
-            article.append(heading(chunk.heading, chunk.icon, '🏰'),
-                hint(chunk.sentences.join(' '), chunk.explanation, 'p', {
-                    prompt: `chunks.${index}.sentences`, explanation: `chunks.${index}.explanation`
-                }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`));
-            chunks.append(article);
+            article.append(heading(example.heading, example.icon, '📐'),
+                hint(example.prompt, example.hint, 'p', { prompt: `${key}.prompt`, explanation: `${key}.hint` }),
+                ...paragraphs(example.paragraphs, `${key}.paragraphs`));
+            const steps = node('ol');
+            example.steps.forEach((step, stepIndex) => {
+                const item = node('li');
+                const detail = disclose('Odkrýt krok', paragraph(step.calculation, 'p', { target: `${key}.steps.${stepIndex}.calculation` }),
+                    paragraph(step.explanation, 'p', { target: `${key}.steps.${stepIndex}.explanation` }));
+                item.append(detail);
+                steps.append(item);
+            });
+            const answer = disclose('Výsledek', paragraph(example.answer, 'p', { target: `${key}.answer` }));
+            article.append(steps, answer);
+            examples.append(article);
         });
-        $('learning-content').append(chunks);
+        const intro = node('article', undefined, 'card');
+        intro.append(heading('Teď to zkus samostatně', undefined, '✏️'),
+            node('p', 'Začni lehkými příklady a postupuj k těžším. Nejprve počítej bez pomoci. Nápovědu nebo řešení si otevři, až je potřebuješ.'));
+        const exercises = node('div');
+        exercises.id = 'exercises';
+        const levels = lesson.version === 4
+            ? { easy: 'Porozumění: ano/ne', medium: 'Výběr nebo jeden výpočet', hard: 'Navazující výpočty' }
+            : { easy: 'Lehká skupina', medium: 'Slovní úloha', hard: 'Úloha ve třech krocích' };
+        const ordered = ['easy', 'medium', 'hard'].flatMap(level => lesson.exercises.filter(exercise => exercise.difficulty === level));
+        ordered.forEach((exercise, index) => {
+            const key = `exercises.${lesson.exercises.indexOf(exercise)}`;
+            const article = node('article', undefined, 'card');
+            article.id = `learning-exercise-${exercise.id}`;
+            article.dataset.learningCard = 'true';
+            article.append(heading(`${index + 1}. ${levels[exercise.difficulty]}`, exercise.icon, '✏️'),
+                paragraph(exercise.prompt, 'p', { target: `${key}.prompt` }));
+            if (exercise.options) {
+                article.append(paragraph(`Možnosti: ${exercise.options.join(' · ')}`),
+                    hint('Nápověda', exercise.hint, 'h3', { explanation: `${key}.hint` }),
+                    disclose('Řešení', paragraph(`Správná odpověď: ${exercise.options[exercise.answer]}`),
+                        paragraph(exercise.solution, 'p', { target: `${key}.solution` })));
+            }
+            (exercise.steps || []).forEach((step, stepIndex) => {
+                const label = exercise.difficulty === 'easy' ? `${index + 1}${'abcd'[stepIndex]}` : `${index + 1}.${stepIndex + 1}`;
+                article.append(hint(`${label}: ${step.prompt}`, step.hint, 'h3', {
+                    prompt: `${key}.steps.${stepIndex}.prompt`, explanation: `${key}.steps.${stepIndex}.hint`, prefix: label.length + 2
+                }), disclose('Řešení', paragraph(`Správná odpověď: ${formatAnswer(step.answer)}`),
+                    paragraph(step.solution, 'p', { target: `${key}.steps.${stepIndex}.solution` })));
+            });
+            article.append(disclose('Vysvětlení celé úlohy', paragraph(exercise.explanation, 'p', { target: `${key}.explanation` })));
+            exercises.append(article);
+        });
+        $('learning-content').append(examples, intro, exercises);
     },
-    feedback({ node }, container, { question, values, score }) {
-        const correct = question.type === 'text' ? question.acceptedAnswers[0] : question.options[question.answer];
-        const display = question.type === 'text' ? values[0] : question.options[values[0]];
-        const correction = score.fraction === 1 ? '' : ` Správná odpověď: ${correct}.`;
-        const response = score.fraction === 1 ? '' : ` Tvoje odpověď: ${display}.${correction}`;
-        const message = score.fraction === 1 ? '' :
-            score.fraction > 0 || !score.assessment.valid ? `${score.assessment.message} ` : '';
-        container.append(node('p', `${message}${response} ${question.explanation} Body: ${score.total}${score.bonus ? ` (bonus +${score.bonus})` : ''}.`.trim(),
-            score.fraction > 0 ? 'correct' : 'incorrect'));
+    feedback({ node }, container, { question: exercise, values, score }, number) {
+        const points = value => String(value).replace('.', ',');
+        if (exercise.options) {
+            const result = score.steps[0];
+            container.append(node('p', `${result.message} Tvoje odpověď: ${exercise.options[values[0]] ?? '(bez odpovědi)'}`,
+                result.correct ? 'correct' : 'incorrect'),
+                node('p', `Správná odpověď: ${exercise.options[exercise.answer]}. ${exercise.solution}`));
+        }
+        (exercise.steps || []).forEach((step, index) => {
+            const label = exercise.difficulty === 'easy' ? `${number}${'abcd'[index]}` : `${number}.${index + 1}`;
+            const result = score.steps[index];
+            container.append(node('h3', `${label}: ${step.prompt}`),
+                node('p', `${result.message} Tvoje odpověď: ${values[index] || '(bez odpovědi)'}`, result.fraction > 0 ? 'correct' : 'incorrect'),
+                node('p', `Body za výpočet: ${points(result.fraction * POINTS[exercise.difficulty] / exercise.steps.length)}.`),
+                node('p', `Správná odpověď: ${formatAnswer(step.answer)}. ${step.solution}`));
+        });
+        container.append(node('p', exercise.explanation),
+            node('p', `Body: ${points(score.total)}${score.accuracy ? ' (včetně 1 bodu za všechny čtyři správné odpovědi)' : ''}.`));
     },
     result(answers, questions) {
-        const base = answers.reduce((sum, answer) => sum + answer.score.base, 0);
-        const bonus = answers.reduce((sum, answer) => sum + answer.score.bonus, 0);
-        const maximum = historySubject.maximum(questions);
-        const mark = grade(base, maximum);
-        return { total: base + bonus, maximum, grade: mark,
-            text: `Body: ${base + bonus} (základ ${base}/${maximum}, bonus ${bonus}). Známka: ${mark}` };
+        const total = answers.reduce((sum, answer) => sum + answer.score.total, 0);
+        const maximum = maximumPoints(questions);
+        const mark = grade(total, maximum);
+        const points = value => String(value).replace('.', ',');
+        return { total, maximum, grade: mark,
+            text: `Body: ${points(total)}/${maximum} (${points(Math.round(total / maximum * 10000) / 100)} %). Známka: ${mark}` };
     }
 };
 
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { normalizeAnswer, shuffle, selectQuestions, scoreAnswer, grade, compareResults };
+function subjectForLesson(lesson) {
+    if (lesson.version !== 4) return mathsSubject;
+    return {
+        ...mathsSubject,
+        storagePrefix: 'maths-tutor:v4',
+        difficultyLabels: { easy: 'Porozumění: ano/ne', medium: 'Výběr nebo jeden výpočet', hard: 'Navazující výpočty' },
+        answerHelp: 'U otázek s možnostmi vyber jednu odpověď. Do číselných polí napiš jen číslo, bez jednotky nebo výrazu jako x = 180. Uznáváme přesně rovnocenná čísla: 7/4 = 1 3/4 = 1,75 a 0.5 = 1/2, pokud zadání nevyžaduje určitý zápis. Prázdná nebo neplatná odpověď získá 0 bodů. Po odeslání už odpovědi nezměníš.',
+        modeCounts: Object.fromEntries(Object.entries(PROGRESSIVE_MODES).map(([mode, mix]) => [mode, mix.reduce((sum, count) => sum + count, 0)])),
+        validRecord: row => validRecords([row], 4),
+        rules: [
+            'Lehká otázka ano/ne: 10 bodů. Střední výběr nebo jeden výpočet: 20 bodů. Těžká úloha: 30 bodů rozdělených rovnoměrně mezi její 2 až 4 odpovědi.',
+            'V každém kvízu je výběr odpovědi i jeden samostatný výpočet. Obtížnosti jdou od lehké k těžké. Za správnost není další bonus.',
+            'Každá číselná odpověď má vlastní body. Pokud zadání nabízí částečné uznání, získáš polovinu bodů za daný krok. Výběr odpovědi nemá částečné body.',
+            'Známka: 1 od 80 %, 2 od 60 %, 3 od 40 %, 4 od 20 %, jinak 5. Maximum lehkého kvízu je 80, středního 120 a těžkého 200 bodů.',
+            mathsSubject.rules[3]
+        ]
+    };
 }
+
 if (typeof document !== 'undefined') {
-    initializeTutor(JSON.parse(document.getElementById('lesson-data').textContent), historySubject);
+    const lesson = JSON.parse(document.getElementById('lesson-data').textContent);
+    initializeTutor(lesson, subjectForLesson(lesson));
 }
+if (typeof module !== 'undefined') module.exports = {
+    formatAnswer, checkAnswer, selectExercises, scoreExercise, maximumPoints, grade, validRecords,
+    PROGRESSIVE_MODES, PROGRESSIVE_MINIMUM, PROGRESSIVE_MEDIUM_MINIMUM, subjectForLesson
+};
 </script>
 </body>
 </html>

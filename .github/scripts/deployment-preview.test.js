@@ -7,7 +7,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const workflow = fs.readFileSync(path.join(__dirname, '..', 'workflows', 'azure-static-web-apps.yml'), 'utf8').replace(/\r\n/g, '\n');
-const script = workflow.match(/        run: \|\n([\s\S]+)$/)[1].replace(/^ {10}/gm, '');
+const script = workflow.match(/      - name: Comment on deployment preview[\s\S]*?        run: \|\n([\s\S]+)$/)[1].replace(/^ {10}/gm, '');
 const bash = process.platform === 'win32'
     ? path.join(process.env.ProgramFiles, 'Git', 'bin', 'bash.exe')
     : 'bash';
@@ -61,6 +61,7 @@ test('one changed file creates one comment with both links and an encoded file p
     const args = writes([
         { filename: 'site/history/a lesson #1.html', status: 'added' },
         { filename: 'site/i/index.html', status: 'modified' },
+        { filename: 'site/staticwebapp.config.json', status: 'added' },
         { filename: 'site/old.html', status: 'removed' },
         { filename: 'README.md', status: 'modified' }
     ]);
@@ -80,6 +81,8 @@ test('lesson image folders do not hide the direct link to their published page',
 
 test('zero or multiple preview files keep the stage link and remove the direct link on update', () => {
     for (const files of [[], [
+        { filename: 'site/staticwebapp.config.json', status: 'modified' }
+    ], [
         { filename: 'site/a.html', status: 'modified' },
         { filename: 'site/b.html', status: 'added' }
     ]]) {
