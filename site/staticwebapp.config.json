@@ -22,7 +22,6 @@
     { "route": "/velka-valka-a-masaryk-img/masarykuv-stul.webp", "redirect": "/history/velka-valka-a-masaryk-img/masarykuv-stul.webp", "statusCode": 301 },
     { "route": "/velka-valka-a-masaryk-img/praha.webp", "redirect": "/history/velka-valka-a-masaryk-img/praha.webp", "statusCode": 301 },
     { "route": "/velka-valka-a-masaryk-img/holub.webp", "redirect": "/history/velka-valka-a-masaryk-img/holub.webp", "statusCode": 301 },
-    { "route": "/velka-valka-a-masaryk-img/manifest.json", "redirect": "/history/velka-valka-a-masaryk-img/manifest.json", "statusCode": 301 },
-    { "route": "/lessons", "redirect": "/lessons/", "statusCode": 301 }
+    { "route": "/velka-valka-a-masaryk-img/manifest.json", "redirect": "/history/velka-valka-a-masaryk-img/manifest.json", "statusCode": 301 }
   ]
 }
