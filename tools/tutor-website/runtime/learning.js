@@ -245,10 +245,12 @@ function initializeTutorLearning(lesson, subject) {
     const imageData = $('lesson-images')?.textContent ? JSON.parse($('lesson-images').textContent) : { files: {} };
     const figure = file => {
         const data = imageData.files[file];
-        if (!data) return undefined;
+        const source = `${imageData.folder}/${file}`;
+        // Only relative <lesson-id>-img/<name>.webp paths, never other URLs.
+        if (!data || !/^[a-z0-9]+(?:-[a-z0-9]+)*-img\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(source)) return undefined;
         const element = node('figure', undefined, `lesson-figure ${data.height > data.width ? 'lesson-figure-portrait' : 'lesson-figure-wide'}`);
         const image = node('img');
-        image.src = `${imageData.folder}/${encodeURIComponent(file)}`;
+        image.src = source;
         image.alt = data.alt;
         image.width = data.width;
         image.height = data.height;
