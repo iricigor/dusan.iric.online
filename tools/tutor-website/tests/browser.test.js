@@ -102,7 +102,7 @@ test('many learning segments shrink to fit before scrolling at their minimum wid
     }
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await evaluate('window.switchTutorTab("learning")');
-    for (const width of [1172, 768, 320]) {
+    for (const width of [1600, 1000, 768, 320]) {
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
         await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
         const geometry = await evaluate(`(() => {
@@ -1139,11 +1139,13 @@ test('learning navigation, completion tones and timeline scrolling stay coordina
             const counter = document.getElementById('learning-counter');
             return bar.getAttribute('role') === 'navigation' && counter.getAttribute('role') === 'progressbar' &&
                 Number(counter.getAttribute('aria-valuemax')) === ${total} &&
+                counter.getAttribute('aria-valuetext') === \`0/${total} Prozkoumáno\` &&
+                counter.querySelector('.counter-label').getBoundingClientRect().width <= 1 &&
                 [...bar.children].every(button => button.tagName === 'BUTTON' &&
                     button.getAttribute('aria-label').length > 0 && button.getAttribute('aria-controls') &&
-                    !button.closest('[role="progressbar"]') && button.getBoundingClientRect().width >= 44 &&
+                    !button.closest('[role="progressbar"]') && button.getBoundingClientRect().width >= 15 &&
                     button.getBoundingClientRect().height >= 44);
-        })()`), true, `${subject}: segments are accessible navigation with separate progress semantics`);
+        })()`), true, `${subject}: segments are accessible navigation with separate progress semantics and a numeric-only visible counter at 1024px`);
         await evaluate('document.querySelector(".learning-segment:last-child").focus()');
         await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
         await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
@@ -1307,5 +1309,112 @@ test('legacy offline pages download complete lessons without upgrading their con
     }
     assert.deepEqual(browser.exceptions, []);
     assert.deepEqual(browser.network, []);
+});
+
+test('wide screens use the 1400px shell with a readable measure, compact header and two-column answers', {
+    skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification',
+    timeout: 60000
+}, async t => {
+    const { directory, client, evaluate, exceptions, network } = await openBrowser(t);
+    const frame = () => evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+    const file = path.join(directory, 'wide-history.html');
+    fs.writeFileSync(file, renderLesson('history', history));
+    await client.send('Page.navigate', { url: pathToFileURL(file).href });
+    for (let attempt = 0; attempt < 100; attempt++) {
+        if (await evaluate(`document.getElementById('topic')?.textContent === ${JSON.stringify(history.topic)}`)) break;
+        await delay(20);
+    }
+    await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    for (const [width, height] of [[1870, 900], [390, 844]]) {
+        const wide = width >= 1024;
+        await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+        await evaluate(`window.switchTutorTab('learning')`);
+        await evaluate('window.scrollTo(0, 0)');
+        await frame();
+        const top = await evaluate(`(() => {
+            const header = document.getElementById('page-header');
+            const text = document.querySelector('#learning-content .card p');
+            const style = getComputedStyle(text);
+            const context = document.createElement('canvas').getContext('2d');
+            context.font = style.fontSize + ' ' + style.fontFamily;
+            const sample = 'Před povstáním vládli v českých zemích Habsburkové, rod se třemi panovníky. ';
+            const tabs = document.getElementById('tab-quiz').getBoundingClientRect();
+            const counter = document.getElementById('learning-counter').getBoundingClientRect();
+            const tools = document.getElementById('learning-controls').getBoundingClientRect();
+            return {
+                header: header.getBoundingClientRect().height, scrollHeight: document.documentElement.scrollHeight,
+                main: document.querySelector('main').getBoundingClientRect().width,
+                characters: text.getBoundingClientRect().width / (context.measureText(sample).width / sample.length),
+                capped: Math.abs(text.getBoundingClientRect().width - parseFloat(style.maxInlineSize)) <= 1,
+                timeline: document.querySelector('.learning-timeline').getBoundingClientRect().width,
+                toolbarInTabRow: tabs.right <= counter.left && counter.right <= tools.left &&
+                    tools.top < tabs.bottom && tools.bottom > tabs.top && counter.top < tabs.bottom,
+                overflow: document.documentElement.scrollWidth > innerWidth
+            };
+        })()`);
+        assert.equal(top.overflow, false, `${width}: no horizontal overflow`);
+        if (wide) {
+            assert.equal(top.main, 1368, 'lesson panel fills the 1400px shell');
+            assert.ok(top.header <= 150, `expanded header is compact: ${top.header}px`);
+            assert.equal(top.toolbarInTabRow, true, 'progress and tools share the tab row');
+            assert.equal(top.capped, true, 'wide text stops at the reading measure');
+            assert.ok(top.characters >= 85 && top.characters <= 105, `about 90–100 characters per line: ${top.characters}`);
+            assert.ok(top.timeline > 256 && top.timeline <= 416, `timeline uses extra width up to 26rem: ${top.timeline}px`);
+        }
+        await evaluate('window.scrollTo(0, 1200)');
+        await frame();
+        const scrolled = await evaluate(`(() => {
+            const header = document.getElementById('page-header');
+            const title = document.getElementById('topic').getBoundingClientRect();
+            return {
+                compact: header.classList.contains('header-compact'), header: header.getBoundingClientRect().height,
+                scrollY: window.scrollY, scrollHeight: document.documentElement.scrollHeight,
+                subtitle: document.getElementById('subtitle').checkVisibility(),
+                singleLine: title.height <= 32, theme: document.getElementById('theme').getBoundingClientRect().height,
+                overflow: document.documentElement.scrollWidth > innerWidth
+            };
+        })()`);
+        assert.equal(scrolled.compact, true, `${width}: header compacts after scrolling`);
+        assert.ok(scrolled.header < top.header - 40, `${width}: compact header saves height (${top.header} → ${scrolled.header})`);
+        if (wide) assert.ok(scrolled.header <= 110, `compact wide header: ${scrolled.header}px`);
+        assert.equal(scrolled.scrollY, 1200, `${width}: compaction never moves the scroll position`);
+        assert.equal(scrolled.scrollHeight, top.scrollHeight, `${width}: compaction keeps the document height`);
+        assert.equal(scrolled.subtitle, false);
+        assert.equal(scrolled.singleLine, true, `${width}: compact title uses one line`);
+        assert.ok(scrolled.theme >= 44, `${width}: theme switch keeps its target`);
+        assert.equal(scrolled.overflow, false);
+        await evaluate(`document.querySelectorAll('.learning-segment')[3].click()`);
+        await frame();
+        assert.deepEqual(await evaluate(`(() => {
+            const header = document.getElementById('page-header');
+            const card = document.getElementById(document.querySelectorAll('.learning-segment')[3].getAttribute('aria-controls'));
+            return { compact: header.classList.contains('header-compact'),
+                aligned: Math.abs(card.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 16) < 2 };
+        })()`), { compact: true, aligned: true }, `${width}: segment navigation lands below the compact header`);
+        await evaluate(`document.querySelectorAll('.learning-segment')[0].click()`);
+        await frame();
+        assert.equal(await evaluate(`(() => {
+            const header = document.getElementById('page-header');
+            const card = document.getElementById(document.querySelectorAll('.learning-segment')[0].getAttribute('aria-controls'));
+            return Math.abs(card.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 16) < 2 &&
+                (${!wide} || !header.classList.contains('header-compact') && header.getBoundingClientRect().height === ${top.header});
+        })()`), true, `${width}: returning to the first card lands below the header, restoring it at the top of the page`);
+        await evaluate(`window.switchTutorTab('quiz')`);
+        const columns = await evaluate(`(() => {
+            const game = document.getElementById('game');
+            const answers = document.getElementById('answers');
+            game.hidden = false;
+            answers.replaceChildren(...['A', 'B', 'C', 'D'].map(text => Object.assign(document.createElement('button'), { type: 'button', textContent: text })));
+            const choice = getComputedStyle(answers).gridTemplateColumns.split(' ').length;
+            answers.prepend(document.createElement('input'));
+            const typed = getComputedStyle(answers).gridTemplateColumns.split(' ').length;
+            answers.replaceChildren();
+            game.hidden = true;
+            return { choice, typed };
+        })()`);
+        assert.deepEqual(columns, { choice: wide ? 2 : 1, typed: 1 }, `${width}: choice answers use two columns only on wide screens`);
+    }
+    assert.deepEqual(exceptions, []);
+    assert.deepEqual(network, []);
 });
 });

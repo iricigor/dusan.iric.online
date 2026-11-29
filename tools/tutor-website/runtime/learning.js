@@ -25,6 +25,49 @@ function initializeTutorLearning(lesson, subject) {
         return element;
     };
     const highlighting = tutorHighlights.initialize(lesson, document);
+    const stickyHeader = (() => {
+        const header = $('page-header');
+        const height = () => header.getBoundingClientRect().height;
+        let compact = false;
+        let delta;
+        const measure = () => {
+            if (delta === undefined) {
+                header.classList.toggle('header-compact', false);
+                const expanded = height();
+                header.classList.toggle('header-compact', true);
+                delta = Math.max(0, expanded - height());
+                header.classList.toggle('header-compact', compact);
+            }
+            return delta;
+        };
+        const apply = value => {
+            compact = value;
+            header.classList.toggle('header-compact', value);
+            // The bottom margin keeps the in-flow height constant, so content never jumps while the header shrinks.
+            header.style.marginBottom = value ? `${measure()}px` : '';
+        };
+        const sync = () => {
+            const value = measure() > 0 && window.scrollY > measure();
+            if (value !== compact) apply(value);
+        };
+        // Registered before the learning controller so it measures the updated header on each scroll.
+        document.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', () => {
+            delta = undefined;
+            if (compact) apply(true);
+            sync();
+        });
+        return {
+            sync,
+            // Header height once the page is scrolled so that element sits just below the header.
+            heightFor(element) {
+                const current = height();
+                const small = compact ? current : current - measure();
+                const top = element.getBoundingClientRect().top + window.scrollY;
+                return top - small - 16 > measure() ? small : small + measure();
+            }
+        };
+    })();
     const hints = [];
     const hint = (text, explanation, tag = 'p', targets = {}) => {
         const block = node('div', undefined, 'hint');
@@ -84,8 +127,9 @@ function initializeTutorLearning(lesson, subject) {
         const top = $('page-header').getBoundingClientRect().bottom + 16;
         const bounds = element.getBoundingClientRect();
         if (bounds.top < top || bounds.bottom > innerHeight) {
-            element.style.scrollMarginTop = `${top}px`;
+            element.style.scrollMarginTop = `${stickyHeader.heightFor(element) + 16}px`;
             element.scrollIntoView({ block: 'start' });
+            stickyHeader.sync();
         }
     };
     let definitionTrigger = null;
@@ -316,7 +360,7 @@ function initializeTutorLearning(lesson, subject) {
         (originalGroup || $('original-content')).append(article);
     });
     subject.renderLearning(context, lesson);
-    const learning = initializeLearning(lesson, document);
+    const learning = initializeLearning(lesson, document, stickyHeader);
     const learningDetails = [...$('learning-content').querySelectorAll('details')];
     const syncLearningControls = () => {
         $('expand-learning').disabled = learningDetails.every(details => details.open) && hints.every(hint => hint.open);
@@ -336,6 +380,6 @@ function initializeTutorLearning(lesson, subject) {
         trigger.prepend(iconNode(entry.icon || '📖'));
         $('glossary').append(trigger);
     });
-    return { ...context, focusContent, closeGlossary, closeQuizTools, highlighting, learning,
+    return { ...context, focusContent, closeGlossary, closeQuizTools, highlighting, learning, stickyHeader,
         finishLearningAnimations: () => hints.forEach(hint => hint.setOpen(hint.open, false)) };
 }

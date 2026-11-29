@@ -18,6 +18,7 @@ async function checkExport({ client, evaluate, capture, downloads, subject, less
             const tools = document.getElementById('quiz-tools');
             const cog = tools.querySelector('summary');
             const tabs = document.querySelector('[role="tablist"]').getBoundingClientRect();
+            const lastTab = document.getElementById('tab-quiz').getBoundingClientRect();
             const restingOpacity = getComputedStyle(cog).opacity;
             const initiallyClosed = !tools.open;
             cog.click();
@@ -32,7 +33,8 @@ async function checkExport({ client, evaluate, capture, downloads, subject, less
                 !!cog.querySelector('svg[aria-hidden="true"]') &&
                 tools.parentElement.classList.contains('lesson-tools') && !tools.closest('[role="tablist"]') &&
                 !document.getElementById('setup').contains(tools) && Number(restingOpacity) <= .7 &&
-                trigger.top >= tabs.bottom && trigger.width >= 44 && trigger.height >= 44 &&
+                (innerWidth >= 1024 ? trigger.left >= lastTab.right && trigger.top < lastTab.bottom && trigger.bottom > lastTab.top :
+                    trigger.top >= tabs.bottom) && trigger.width >= 44 && trigger.height >= 44 &&
                 panel.left >= 0 && panel.right <= innerWidth && panel.bottom <= innerHeight &&
                 panel.width <= Math.min(14 * rootFontSize, innerWidth - 2 * rootFontSize) &&
                 panel.height <= 80 &&

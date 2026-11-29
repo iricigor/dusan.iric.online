@@ -117,8 +117,10 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                     assert.equal(await evaluate(`[...document.querySelectorAll('#original-content article')].every(article => {
                         const style = getComputedStyle(article);
                         const available = article.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-                        return Math.abs(article.querySelector('.original-text').getBoundingClientRect().width - available) <= 1;
-                    })`), true, `${subject}/${width}/${theme}: original text fills each card's inner width`);
+                        const text = article.querySelector('.original-text');
+                        return Math.abs(text.getBoundingClientRect().width -
+                            Math.min(available, parseFloat(getComputedStyle(text).maxInlineSize))) <= 1;
+                    })`), true, `${subject}/${width}/${theme}: original text fills each card's inner width up to the reading measure`);
                 }
                 if (tab === 'learning') {
                     assert.equal(await evaluate(`(() => {
@@ -168,15 +170,20 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                     assert.equal(await evaluate(`(() => {
                         const controls = document.getElementById('learning-controls');
                         const tabs = document.querySelector('[role="tablist"]').getBoundingClientRect();
+                        const lastTab = document.getElementById('tab-quiz').getBoundingClientRect();
                         const bounds = controls.getBoundingClientRect();
-                        return !controls.closest('.tab-bar') && bounds.top >= tabs.bottom &&
+                        // Wide screens place the toolbar at the end of the tab row; narrower screens give it its own row.
+                        return !controls.closest('.tab-bar') && (innerWidth >= 1024 ?
+                            bounds.left >= lastTab.right && bounds.top < lastTab.bottom && bounds.bottom > lastTab.top &&
+                            bounds.left >= document.getElementById('learning-counter').getBoundingClientRect().right :
+                            bounds.top >= tabs.bottom) &&
                             [...controls.querySelectorAll('button')].every(button => {
                                 const rect = button.getBoundingClientRect();
                                 return button.textContent === '' && !!button.querySelector('svg[aria-hidden="true"]') &&
                                     button.title === button.getAttribute('aria-label') &&
                                     rect.width >= 44 && rect.height >= 44;
                             });
-                    })()`), true, `${subject}/${width}/${theme}: labelled learning tools below the full-width tabs`);
+                    })()`), true, `${subject}/${width}/${theme}: labelled learning tools in the lesson toolbar (tab row from 1024px, below the tabs otherwise)`);
                     assert.equal(await evaluate(`[...document.querySelectorAll('#learning-content details')].every(details =>
                         getComputedStyle(details).borderTopWidth === '0px' &&
                         details.querySelector('summary').getBoundingClientRect().height <= 36 &&
