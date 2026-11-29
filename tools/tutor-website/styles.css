@@ -74,23 +74,26 @@ button, input { font: inherit; }
 button { cursor: pointer; min-height: 44px; border: 1px solid var(--border); border-radius: .6rem; padding: .6rem .9rem; background: var(--card); color: var(--text); transition: background-color .2s, border-color .2s, transform .2s; }
 button:where(:not(:disabled):not(.term):not(.correction)):hover { background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
 button:hover { border-color: var(--primary); color: var(--primary); }
-.tab-bar { display: flex; align-items: stretch; gap: .5rem; margin-top: .5rem; border-bottom: 1px solid var(--border); }
+.tab-bar { display: flex; align-items: stretch; gap: .5rem; margin-top: .5rem; border-bottom: 2px solid color-mix(in srgb, var(--primary) 35%, var(--border)); }
 .lesson-tools { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; }
 .lesson-tools:not(:has(> :not([hidden]))) { display: none; }
-.tab-groups { display: flex; flex: 1; align-items: flex-end; gap: .75rem; min-width: 0; margin: 0; }
-.tab-group { --group: var(--primary); display: flex; align-items: flex-end; gap: .35rem; min-width: 0; }
+.tab-groups { display: flex; flex: 1; align-items: flex-end; gap: .5rem; min-width: 0; margin: 0; }
+.tab-group { --group: var(--primary); display: flex; align-items: flex-end; gap: .2rem; min-width: 0; border-radius: .9rem .9rem 0 0; }
 .tab-group[data-group="test"] { --group: var(--violet); }
-.tab-group-tabs { display: flex; gap: .35rem; min-width: 0; }
-.tab-group-label { align-self: center; display: inline-flex; align-items: center; gap: .25rem; min-height: 36px; margin-bottom: .35rem; padding: .2rem .75rem; border: 0; border-radius: .5rem; background: var(--group); color: var(--card); font-size: .9rem; font-weight: bold; line-height: 1.2; white-space: nowrap; }
-.tab-group-label[aria-expanded="true"] { cursor: default; }
-button.tab-group-label:hover { background: var(--group); color: var(--card); }
-.tab-group-label[aria-expanded="false"] { box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--text) 45%, transparent); }
-.tab-group-label[aria-expanded="false"]:hover { background: color-mix(in srgb, var(--group) 85%, var(--text)); }
+/* The open group is a tinted folder sheet holding its tabs; a closed group is a solid folder tab. */
+.tab-group:has(> .tab-group-label[aria-expanded="true"]) { padding: .2rem .3rem 0; background: color-mix(in srgb, var(--group) 13%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--group) 30%, transparent); }
+.tab-group-tabs { display: flex; gap: .2rem; min-width: 0; }
+.tab-group-label { display: inline-flex; align-items: center; gap: .25rem; min-height: 36px; padding: 0 .6rem; border: 0; font-weight: bold; line-height: 1.2; white-space: nowrap; }
+.tab-group-label[aria-expanded="true"] { align-self: center; margin: 0 .2rem .2rem 0; background: transparent; color: var(--group); font-size: .95rem; cursor: default; }
+button.tab-group-label[aria-expanded="true"]:hover { background: transparent; color: var(--group); }
+.tab-group-label[aria-expanded="false"] { align-self: flex-end; min-height: 42px; padding: 0 1rem; border-radius: .8rem .8rem 0 0; background: var(--group); color: var(--card); font-size: .9rem; }
+button.tab-group-label[aria-expanded="false"]:hover { background: color-mix(in srgb, var(--group) 85%, var(--text)); color: var(--card); }
 .tab-group-chevron { width: 1rem; height: 1rem; flex-shrink: 0; }
 .tab-group-label[aria-expanded="true"] .tab-group-chevron { display: none; }
-.tab-groups [role="tab"] { display: flex; flex: 0 1 auto; width: 10rem; align-items: center; justify-content: center; gap: .5rem; min-width: 0; border: 1px solid transparent; border-radius: .65rem .65rem 0 0; margin-bottom: -1px; color: var(--muted); background: var(--bg); font-weight: bold; line-height: 1.4; white-space: nowrap; }
+.tab-groups [role="tab"] { display: flex; flex: 0 1 auto; width: 9rem; align-items: center; justify-content: center; gap: .5rem; min-width: 0; margin: 0; border: 0; border-radius: .65rem .65rem 0 0; color: color-mix(in srgb, var(--group) 70%, var(--text)); background: transparent; font-weight: bold; line-height: 1.4; white-space: nowrap; }
+.tab-groups [role="tab"]:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--group) 10%, var(--card)); }
 .tab-groups [role="tab"] .tab-icon { color: var(--group); }
-.tab-groups [role="tab"][aria-selected="true"] { position: relative; background: var(--card); color: var(--text); border-color: var(--border); border-bottom-color: var(--card); box-shadow: inset 0 3px var(--group); }
+.tab-groups [role="tab"][aria-selected="true"] { position: relative; background: var(--card); color: var(--text); box-shadow: 0 -2px 6px -3px color-mix(in srgb, var(--text) 30%, transparent); }
 .tab-soon { padding: 0 .4rem; border-radius: 2rem; background: color-mix(in srgb, var(--group) 15%, var(--card)); color: var(--group); font-size: .7rem; line-height: 1.5; }
 .tab-icon { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
 .header-actions { display: flex; flex-shrink: 0; gap: .5rem; }
@@ -460,11 +463,12 @@ header.header-compact { padding-top: .5rem; }
     body[data-subject="english"] .learning-card-footer .explored-control { justify-content: center; }
     body[data-subject="english"] .learning-card-footer .hint-toggle { grid-column: 2; padding-inline: .6rem; }
     .tab-bar { gap: 0; }
-    .tab-groups { gap: .35rem; }
+    .tab-groups { gap: .3rem; }
     .tab-group { gap: .2rem; }
     .tab-group:has(> .tab-group-label[aria-expanded="true"]) { flex: 1; }
     .tab-group-tabs { flex: 1; gap: .2rem; }
-    .tab-group-label { padding: .2rem .5rem; font-size: .8rem; }
+    .tab-group-label[aria-expanded="true"] { padding: 0 .35rem; font-size: .8rem; }
+    .tab-group-label[aria-expanded="false"] { padding: 0 .55rem; font-size: .8rem; }
     .tab-groups [role="tab"] { flex: 1 1 0; width: auto; gap: .25rem; padding: .5rem .3rem; font-size: .85rem; }
     .tab-soon { display: none; }
     .lesson-tools { gap: 0; }

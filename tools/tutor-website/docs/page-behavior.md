@@ -141,10 +141,11 @@ Shared Fluent-inspired attached icon-and-label tabs, soft elevated cards and
 theme-aware accents establish hierarchy without a UI library. Four one-word tabs
 sit in two browser-style tab groups: **Učení** (Text, Studuj) uses the subject
 accent and **Test** (Kvíz, Tisk) uses violet. Each group starts with a colored
-label. Only the active tab's group is open; the other group collapses to its
-label with a `›` chevron. Clicking a collapsed label opens that group at its
+label. Only the active tab's group is open: a tinted folder sheet holding its label and tabs.
+The other group collapses to a solid folder tab with its
+label and a `›` chevron. Clicking a collapsed label opens that group at its
 first tab (Text or Kvíz) and focuses it; the open group's label does nothing.
-The active tab joins the content panel; tabs share a 10rem desktop width and
+The active tab is a raised card-colored tab; tabs share a 9rem desktop width and
 shrink equally on screens up to 550px, where tab icons are hidden at 400px and
 below. Each group's tabs form a labelled tablist with a single tab stop;
 Left/Right/Home/End move within the open group.

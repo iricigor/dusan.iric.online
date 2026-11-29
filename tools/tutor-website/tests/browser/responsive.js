@@ -256,7 +256,7 @@ async function checkResponsiveLayout({ client, evaluate, capture, subject, lesso
                             Math.abs(tabs.left - panel.left) <= 1 &&
                             Math.abs(tabs.right - panel.right) <= 1 &&
                             Math.max(...widths) - Math.min(...widths) <= 1 &&
-                            (innerWidth < 1024 || widths.every(width => width >= 158 && width <= 162));
+                            (innerWidth < 1024 || widths.every(width => width >= 142 && width <= 146));
                     })()`), true, `${subject}/${width}/${theme}: attached tabs and single-row name`);
                     assert.equal(await evaluate(`(() => {
                         const canvas = document.createElement('canvas');
