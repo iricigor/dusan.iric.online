@@ -3,6 +3,13 @@
 const assert = require('node:assert/strict');
 const { setTimeout: delay } = require('node:timers/promises');
 
+// Polling right after a navigation can hit the old page while it is being replaced; treat that as not ready yet.
+const settled = promise => promise.catch(error => {
+    if (/navigated or closed|context was destroyed/i.test(error.message)) return false;
+    throw error;
+});
+
+
 async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject, lesson }) {
     const startGuardedQuiz = () => evaluate(`(async () => {
         await window.switchTutorTab('quiz');
@@ -117,8 +124,8 @@ async function checkQuizGuard({ client, evaluate, capture, handleDialog, subject
     await startGuardedQuiz();
     await handleDialog(() => client.send('Page.reload'), true, 'beforeunload');
     for (let attempt = 0; attempt < 100; attempt++) {
-        if (await evaluate(`document.getElementById('topic')?.textContent === ${JSON.stringify(lesson.topic)} &&
-            document.querySelector('[aria-selected="true"]')?.dataset.tab === 'original'`)) break;
+        if (await settled(evaluate(`document.getElementById('topic')?.textContent === ${JSON.stringify(lesson.topic)} &&
+            document.querySelector('[aria-selected="true"]')?.dataset.tab === 'original'`))) break;
         await delay(50);
     }
     assert.equal(await unloadProtected(), false, `${subject}: accepted reload discards unfinished attempt`);
