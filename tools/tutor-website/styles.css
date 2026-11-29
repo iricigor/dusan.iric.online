@@ -187,6 +187,7 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
     mask-composite: intersect; }
+body[data-subject="biology"] .lesson-figure img { -webkit-mask-image: none; mask-image: none; }
 #learning-content .card:has(> .lesson-figure-portrait) :is(.callout, blockquote) { display: flow-root; }
 .lesson-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
 .lesson-figure-wide { width: fit-content; }

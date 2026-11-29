@@ -40,7 +40,8 @@ function compareResults(a, b) {
     return b.total - a.total || (a.answerDurationMs ?? a.duration * 1000) - (b.answerDurationMs ?? b.duration * 1000);
 }
 
-function createKnowledgeSubject({ storagePrefix, icon, requireYear = false, correctionTitle = 'Historická oprava' }) {
+function createKnowledgeSubject({ storagePrefix, icon, requireYear = false, correctionTitle = 'Historická oprava',
+    illustrationNote = 'Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové prameny.' }) {
     const subject = {
         storagePrefix,
         icon,
@@ -68,7 +69,7 @@ function createKnowledgeSubject({ storagePrefix, icon, requireYear = false, corr
                 const intro = node('section', undefined, 'learning-intro');
                 intro.setAttribute('aria-label', 'Úvod k učivu');
                 if (topicFigure) intro.append(topicFigure);
-                intro.append(node('p', 'Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové prameny.', 'ai-note'));
+                intro.append(node('p', illustrationNote, 'ai-note'));
                 $('learning-content').append(intro);
             }
             let portraits = 0;

@@ -8,5 +8,8 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 if (typeof document !== 'undefined') {
     initializeTutor(JSON.parse(document.getElementById('lesson-data').textContent),
-        biologyKnowledge.createKnowledgeSubject({ storagePrefix: 'biology-tutor:v6', icon: '🌿', correctionTitle: 'Přírodovědné upřesnění' }));
+        biologyKnowledge.createKnowledgeSubject({
+            storagePrefix: 'biology-tutor:v6', icon: '🌿', correctionTitle: 'Přírodovědné upřesnění',
+            illustrationNote: 'Obrázky jsou ilustrace vytvořené pomocí AI. Pomáhají s učením, nejsou to fotografie.'
+        }));
 }

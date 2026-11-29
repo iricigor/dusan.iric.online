@@ -26,6 +26,12 @@ wait for explicit confirmation to start implementation.
 
 - Teach ten-year-old learners, including non-native Czech speakers. Use short
   sentences, familiar situations and explanations of new terminology.
+- Teach the core concept at the learner's school level, not an exhaustive
+  scientific account. Accept useful age-appropriate simplifications. Do not
+  mark a sound school-level generalization as an error merely because exceptions
+  exist. Correct genuine errors briefly; include exceptions only when needed
+  for the lesson's objective or explicitly requested. Apply this to corrections,
+  explanations, glossary entries and quizzes, not just the main teaching text.
 - Converse with the user in their language, including factual review, questions,
   limitations and handoff summaries.
 - All lesson-page content must be Czech, including original material,
@@ -96,8 +102,8 @@ wait for explicit confirmation to start implementation.
   reviewed dates only when useful, or intentionally omit the timeline.
 - Save draft JSON and output HTML in the caller's session artifact directory,
   outside the repository. Use absolute paths in handoffs and user-facing results.
-  History lessons with AI illustrations keep their images in `<lesson-id>-img`
-  next to `<lesson-id>.html`; see tutor-history.
+  History and biology lessons with AI illustrations keep their images in
+  `<lesson-id>-img` next to `<lesson-id>.html`; see their subject profiles.
   Do not overwrite an existing artifact without permission for that exact file.
 - Request `build` from `tutor-website`. It validates, generates and performs
   technical page checks for the Text, Studuj, Kvíz and Tisk tabs, including the

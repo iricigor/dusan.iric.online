@@ -25,7 +25,7 @@ test('biology default builds through guarded handoff and retains source numberin
     assert.equal(lesson.original[10].heading, '11. Jak živočichové dýchají?');
     const turtle = lesson.corrections.find(correction => correction.section === 12);
     assert.ok(lesson.original[12].text.includes(turtle.quote));
-    assert.match(turtle.explanation, /jen některé vodní želvy/);
+    assert.match(turtle.explanation, /dýchají vzduch plícemi/);
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'biology-build-'));
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
     const inputPath = path.join(directory, `${lesson.id}.json`);
@@ -61,7 +61,7 @@ test('biology rejects incompatible subject fields and invalid source corrections
         source => { source.version = 3; },
         source => { source.timeline = []; },
         source => { source.questions.find(question => question.difficulty === 'hard').year = false; },
-        source => { source.chunks[0].image = 'plant.webp'; },
+        source => { source.chunks[0].image = '../plant.webp'; },
         source => { source.questions[0].assessment.exact.value = '1'; },
         source => { source.corrections[0].sourceUrl = 'https://example.org/unlisted'; },
         source => { source.corrections[0].quote = 'Not present in the source'; },
@@ -72,6 +72,18 @@ test('biology rejects incompatible subject fields and invalid source corrections
         assert.throws(() => validateLesson('biology', source), /Invalid biology lesson/);
     }
     assert.throws(() => renderLesson('history', lesson), /Invalid lesson/);
+});
+
+test('biology sample teaches school-level concepts without exception-focused corrections or questions', () => {
+    const teaching = JSON.stringify({
+        corrections: lesson.corrections, chunks: lesson.chunks,
+        glossary: lesson.glossary, questions: lesson.questions
+    });
+    assert.doesNotMatch(teaching, /kytov|češul|nedokonal|evolučn|šištic|povinnost|ne každý|ne všechny|všech ryb/);
+    assert.ok(!lesson.corrections.some(correction => [0, 1, 5, 9, 11, 14, 15].includes(correction.section)));
+    assert.match(lesson.chunks[9].sentences.join(' '), /Obojživelníci.*žijí ve vodě i na souši/);
+    assert.match(lesson.questions.find(question => question.id === 'm-promena').prompt, /po housence a před dospělcem/);
+    assert.match(lesson.questions.find(question => question.id === 'm-zelvy').prompt, /umožňuje pomocné dýchání/);
 });
 
 test('biology runtime renders learning and finishes every mode with separate results', () => {

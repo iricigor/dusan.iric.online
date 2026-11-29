@@ -1,17 +1,17 @@
-# History lesson images
+# History and biology lesson images
 
 [Generator quick start and contract index](../README.md).
 
 ## Scope and sources
 
-History lessons may show **AI-generated illustrations** in **Studuj**: one
+History and biology lessons may show **AI-generated images** in **Studuj**: one
 optional topic image in an introduction above the explanations and at most one
 optional image per learning chunk. About half the chunks is a reasonable upper
 target, not a requirement. Maths and English reject image fields. Prepared
 defaults and existing lessons stay image-free and valid without a version change.
 
-The history tutor generates images only after the user explicitly asks for
-them, using the host's image-generation tool, and follows the prompt, style,
+The subject tutor generates images only after the user explicitly asks for
+them, using the host's image-generation tool. History follows the prompt, style,
 key-person and historical-correctness rules in
 `.github/agents/tutor-history.agent.md`: a soft hand-painted style,
 at least one in five images in portrait format, portraits of one or two key
@@ -19,9 +19,23 @@ people that resemble their well-known depictions, and every visible detail
 (flags, uniforms, glasses, buildings) checked for the period. AI-drawn maps
 that involve borders are not allowed because their historical borders are
 unreliable. Images are
-illustrations, never historical evidence. The page adds one Czech note to the
+illustrations, never historical evidence. History adds one Czech note to the
 introduction: „Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové
 prameny.“ Individual images carry no separate AI label.
+
+Biology follows `.github/agents/tutor-biology.agent.md`: simplified educational
+diagrams with little detail, Czech text explanations and pointer arrows or
+leader lines. Verify every label's spelling, position and pointer endpoint
+against the depicted part, and every stage label against the depicted stage.
+Check readability after conversion and on narrow screens. At most one biology
+image per lesson may be a detailed illustration. History's no-lettering rule
+and historical visual checks remain unchanged; the labelled-diagram policy
+is biology-specific. Biology's shared note reads: „Obrázky jsou ilustrace
+vytvořené pomocí AI. Pomáhají s učením, nejsou to fotografie.“
+Aim for at least one in five biology images to be portrait, rounding up for
+small sets, with labels re-laid out and checked in the tall composition.
+Biology images are displayed without the decorative edge fade, so labels and
+pointer endpoints near the frame remain fully visible; history keeps its vignette.
 
 ## Files and naming
 

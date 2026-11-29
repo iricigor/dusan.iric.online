@@ -192,6 +192,21 @@ test('common owns shared pedagogy and workflow without duplicating website techn
     assert.ok(maths.includes('not length `2000 m`'));
 });
 
+test('biology guidance prioritizes school-level teaching and verified labelled educational diagrams', () => {
+    const common = profiles.find(profile => profile.name === 'tutor-common').body.replace(/\s+/g, ' ');
+    assert.ok(common.includes('Accept useful age-appropriate simplifications'));
+    assert.ok(common.includes('not just the main teaching text'));
+    const biology = profiles.find(profile => profile.name === 'tutor-biology').body.replace(/\s+/g, ' ');
+    for (const rule of ['not exceptions', 'simple educational diagrams', 'at most one detailed',
+        'Czech text explanations inside the images', 'pointer endpoint',
+        'after WebP conversion', 'narrow screens', 'biology-specific',
+        'at least one in five images in portrait orientation']) {
+        assert.ok(biology.toLowerCase().includes(rule.toLowerCase()), rule);
+    }
+    assert.doesNotMatch(biology, /Ask for no text or lettering|contract has no lesson illustrations/);
+    assert.ok(profiles.find(profile => profile.name === 'tutor-history').body.includes('no text, no lettering'));
+});
+
 test('website owns numerical task quotas while subjects retain educational difficulty definitions', () => {
     for (const name of ['tutor-common', 'tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english']) {
         const body = profiles.find(profile => profile.name === name).body;

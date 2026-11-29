@@ -172,7 +172,7 @@
           "version": { "const": 6 },
           "questions": { "items": { "not": { "required": ["year"] } } }
         },
-        "not": { "anyOf": [{ "required": ["timeline"] }, { "required": ["topicImage"] }] }
+        "not": { "required": ["timeline"] }
       }
     },
     {

@@ -7,16 +7,26 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { setTimeout: delay } = require('node:timers/promises');
 const { renderLesson } = require('../build.js');
-const lesson = require('../examples/rostliny-a-zivocichove.json');
+const defaultLesson = require('../examples/rostliny-a-zivocichove.json');
 const { browserPath, openBrowser } = require('./helpers/browser.js');
 
 test('biology default runs offline with preserved source, learning, corrections and every quiz mode', {
     skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification'
 }, async t => {
     const { directory, client, evaluate, capture, exceptions, network } = await openBrowser(t);
+    let lesson = defaultLesson;
     const file = process.env.TUTOR_BIOLOGY_DRAFT_PATH || path.join(directory, `${lesson.id}.html`);
     if (!process.env.TUTOR_BIOLOGY_DRAFT_PATH) fs.writeFileSync(file, renderLesson('biology', lesson));
-    else assert.equal(fs.readFileSync(file, 'utf8'), renderLesson('biology', lesson), 'Review the current generated draft, not stale HTML');
+    else {
+        const html = fs.readFileSync(file, 'utf8');
+        lesson = JSON.parse(html.match(/id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+        const core = structuredClone(lesson);
+        delete core.topicImage;
+        core.chunks.forEach(chunk => { delete chunk.image; });
+        assert.deepEqual(core, defaultLesson, 'The illustrated draft must preserve the current prepared teaching');
+        const images = path.join(path.dirname(file), `${lesson.id}-img`);
+        assert.equal(html, renderLesson('biology', lesson, undefined, images), 'Review the current generated draft, not stale HTML');
+    }
     await client.send('Page.navigate', { url: pathToFileURL(file).href });
     for (let attempt = 0; attempt < 100; attempt++) {
         if (await evaluate('document.querySelectorAll("[data-learning-card]").length === 16')) break;
@@ -32,6 +42,23 @@ test('biology default runs offline with preserved source, learning, corrections 
     await evaluate('document.querySelector("#original-content .correction").click()');
     assert.match(await evaluate('document.getElementById("definition-title").textContent'), /Přírodovědné upřesnění/);
     await evaluate('document.getElementById("definition-close").click()');
+    await evaluate(`window.switchTutorTab('learning')`);
+    const images = await evaluate(`(async () => {
+        const images = [...document.querySelectorAll('.lesson-figure img')];
+        for (const image of images) {
+            image.scrollIntoView();
+            await image.decode();
+        }
+        scrollTo(0, 0);
+        return images.map(image => ({ loaded: image.naturalWidth > 0, alt: image.alt, source: image.getAttribute('src') }));
+    })()`);
+    const references = [lesson.topicImage, ...lesson.chunks.map(chunk => chunk.image)].filter(Boolean);
+    assert.deepEqual(images.map(image => image.source), references.map(file => `${lesson.id}-img/${file}`));
+    assert.ok(images.every(image => image.loaded && image.alt.trim()));
+    if (references.length) {
+        assert.match(await evaluate('document.querySelector(".ai-note").textContent'), /Pomáhají s učením/);
+        assert.doesNotMatch(await evaluate('document.querySelector(".ai-note").textContent'), /dobové prameny/);
+    }
     for (const width of [320, 1280]) {
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
         for (const theme of ['light', 'dark']) {

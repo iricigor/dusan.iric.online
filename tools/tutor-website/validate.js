@@ -241,7 +241,7 @@ function validateLesson(subject, lesson) {
         });
     }
     const images = referencedImages(lesson);
-    if (images.length && subject !== 'history') images.forEach(({ at }) => errors.push(`${at}: lesson images are currently history-only`));
+    if (images.length && !knowledge) images.forEach(({ at }) => errors.push(`${at}: lesson images are supported only for history and biology`));
     const seenImages = new Set();
     images.forEach(({ file, at }) => {
         if (seenImages.has(file)) errors.push(`${at}: each image file may be used only once`);

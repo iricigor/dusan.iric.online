@@ -1,8 +1,8 @@
 # Internal tutor website generator
 
 Requires Node.js 22+. No npm packages, Python, AI keys, runtime network, or
-external page assets, except optional history images stored beside the page
-(see [History lesson images](docs/images.md)). `tutor-website` remains internal-only; subject tutors own
+external page assets, except optional history/biology images stored beside the page
+(see [History and biology lesson images](docs/images.md)). `tutor-website` remains internal-only; subject tutors own
 educational content, Czech-language review, rendered educational review and
 publication approval. The website helper owns technical review of generated pages.
 Never change `gems` for this workflow.
@@ -36,6 +36,8 @@ See [Biology v6](docs/biology.md) for the opt-in Czech natural-science tutor,
 the screenshot-based plants/animals default, sourced factual corrections and
 history-style quizzes without historical year questions. Biology reuses the
 shared page and knowledge adapter, with green paper and separate session results.
+It accepts school-level simplifications and optional simple Czech-labelled
+educational diagrams, with at most one detailed illustrative image.
 
 ## Discover, author, hand off
 
@@ -79,7 +81,7 @@ See [Shared page behavior and ownership](docs/page-behavior.md#learning-progress
 
 ### Optional history images
 
-See [History lesson images](docs/images.md#files-and-naming) for AI illustrations, the `<lesson-id>-img` folder, manifest, WebP limits, conversion and publication.
+See [History and biology lesson images](docs/images.md#files-and-naming) for AI images, the `<lesson-id>-img` folder, manifest, WebP limits, conversion and publication. Biology uses simple labelled educational diagrams; history's illustration guidance remains separate.
 
 ### Authored and child-added inline highlighting
 

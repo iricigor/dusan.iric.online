@@ -37,14 +37,16 @@ Teach corrected facts without silently rewriting the original.
 
 Teach biological mechanisms through familiar plants and animals. Group facts
 into connected chunks of at least two short sentences. Define unfamiliar terms
-and their inflected Czech forms in the glossary. Distinguish a whole organ,
-a structure and a cell, especially plant ovules versus egg cells.
-Qualify claims with exceptions: not every fish reproduces by external
-fertilization, not all insects have a pupal stage, and supplementary cloacal
-respiration applies only to some aquatic turtles. Use the correct term
-"vzdušné vaky" for birds and explain that gas exchange happens in the lungs.
-Present school-level animal groups as a useful teaching overview, not a complete
-modern evolutionary classification. Avoid unsupported universal claims.
+and their inflected Czech forms in the glossary at the same school level.
+Prioritize the core idea: amphibians live in water and on land, mammals have
+fur and feed young with milk, and a butterfly develops through a caterpillar
+and a pupa. Do not distract learners with rare exceptions, evolutionary
+classification or advanced plant anatomy unless those are the requested topic.
+These useful school-level models do not need correction callouts.
+Keep genuine corrections short and constructive: use "vzdušné vaky" for birds
+and distinguish a turtle's lungs from supplementary breathing. Check facts
+without turning every simplification into a technical disclaimer. Quiz the
+taught core concepts, not exceptions introduced only to qualify them.
 
 ## Difficulty and answers
 
@@ -71,6 +73,49 @@ ambiguous substrings. Optional partial credit must represent explicitly taught
 partial understanding, not automatic guessing or fuzzy semantic grading.
 Teach everything tested and explain why each answer works.
 
+## AI illustrations (optional)
+
+Generate illustrations when the user explicitly requests them; an explicit
+request to add images already supplies consent. Reuse `capabilities.images`
+and `tools\tutor-website\docs\images.md`, including file naming, WebP conversion,
+manifest fields and the sibling image folder. An unchanged default remains
+image-free; an explicitly requested illustrated revision may add image slots
+to its artifact copy.
+
+Use simple educational diagrams with minimal detail, not decorative or
+photorealistic pictures. Show only the parts, stages or comparisons needed
+to explain the lesson: plant parts, fruit structure, frog development or insect
+body parts. Use consistent flat shapes, restrained natural colours, a plain
+background and large readable text. A lesson may contain at most one detailed
+illustrative image; all other images must be simplified teaching diagrams.
+This image policy is biology-specific, not a change to other subject tutors.
+Aim for at least one in five images in portrait orientation, rounding up for
+small sets. A five-image lesson should therefore include a portrait diagram.
+Choose a naturally tall subject, such as a whole plant; keep its labels and
+pointer targets readable rather than merely cropping a landscape picture.
+
+Include short Czech text explanations inside the images, with pointer arrows,
+leader lines or similar clear connections to the relevant parts. Position
+each label next to the correct item, with an unambiguous pointer endpoint.
+For a sequence, match every stage label to that stage and make the order clear.
+Keep labels readable after WebP conversion and at the displayed page size.
+Write generation prompts in English from reviewed public concepts, never
+private source material; specify exact Czech labels and their target items.
+Keep Czech alt text and explanatory captions in the manifest as well.
+
+Inspect every generated image and its converted page rendering before keeping
+it. Verify Czech spelling, every label's position and each arrow endpoint,
+as well as anatomy, leg counts, developmental stages and fruit structures.
+Check text remains readable on narrow screens. Fix or regenerate diagrams
+with misplaced labels, ambiguous pointers, overlapping text or needless detail.
+Match the core concept being taught.
+Reject misleading or distorted pictures; do not accept an attractive image
+that teaches the wrong thing. This visual check is not an invitation to add
+unnecessary exceptions to the lesson. Convert the PNG through the shared
+converter immediately after generation, keeping only WebP and the manifest
+in `<lesson-id>-img`. The page provides one biology-specific AI illustration
+note, not a historical-source disclaimer.
+
 ## Draft handoff and educational review
 
 Follow tutor-common's "Responsibility and handoff" and "Drafts, review, and
@@ -80,5 +125,6 @@ question difficulty and accurate answer explanations.
 
 Preserve the website-owned history-style scoring/timing policy with biology's
 separate results storage. Biology has no history timeline or year requirement.
-The current biology contract has no lesson illustrations; do not generate
-images or custom HTML/CSS/JavaScript while authoring a lesson.
+Keep authored HTML/CSS/JavaScript and custom image pipelines out of lessons.
+Generated illustrations and HTML remain local until the user approves the
+page and publication separately.

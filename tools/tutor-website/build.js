@@ -59,7 +59,7 @@ function capabilities(subject) {
         answerDuration: 'active-answering-only-excludes-feedback-and-hidden-quiz',
         inlineHighlighting: { colors: [...colors], tabs: ['original', 'learning'], childStorage: 'tab-session-including-reloads' },
         optionalTimeline: subject === 'history',
-        ...(subject === 'history' ? { images: {
+        ...(knowledge ? { images: {
             source: 'ai-generated-illustrations', placements: ['topic', 'chunk'], maxPerChunk: 1, recommendedChunkCoverage: 0.5,
             format: 'webp', maxWidth: IMAGE_LIMITS.longSide, maxHeight: IMAGE_LIMITS.shortSide,
             maxPortraitWidth: IMAGE_LIMITS.shortSide, maxPortraitHeight: IMAGE_LIMITS.longSide, maxBytes: IMAGE_LIMITS.maxBytes,

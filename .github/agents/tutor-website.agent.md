@@ -79,13 +79,15 @@ quiz scores and resets on reload. History may optionally supply `timeline`
 events linked by zero-based chunk index, with reviewed event years and optional
 birth/death brackets. No timeline metadata means no rail or reserved space;
 keep old lesson JSON valid. Preserve card order while sorting timeline nodes.
-History may also reference AI illustrations by file name only: `topicImage`
+History and biology may also reference AI images by file name only: `topicImage`
 for a Studuj introduction and at most one chunk `image`. They are separate
 WebP files in `<lesson-id>-img` next to `<lesson-id>.html`, never embedded.
 `tools\tutor-website\images.js` validates the folder and its `manifest.json`
 (Czech alt/caption, generation prompt) and converts generated PNGs; the page
 shows one shared AI note, portrait images beside the text and wider images
-below it. See `tools\tutor-website\docs\images.md`. Other subjects reject images.
+below it. See `tools\tutor-website\docs\images.md`. Maths and English reject images.
+Follow tutor-biology's labelled-diagram rules and biology-specific AI note;
+history's illustration guidance is unchanged.
 Use the generator README's metadata shapes, responsive behavior and limits.
 The generator supports guided learning examples and separate quiz practice, exact typed
 answer evaluation, partial scoring, grades and named per-lesson browser-session
@@ -105,17 +107,14 @@ Disclose these limitations.
 Never coerce maths into history-specific content or assessment rules.
 Any other unsupported subject or operation must receive an explicit explanation.
 
-Biology v6 is documented in `tools\tutor-website\docs\biology.md`; read it and
-`tools\tutor-website\examples\rostliny-a-zivocichove.json` before authoring or
-building. It uses history-style original/review/sources/corrections/chunks/questions,
-shared question assessment and the same speed-bonus policy, but has no `year`
-fields, year-question guarantee, timeline or images. Keep biology results in
-`biology-tutor:v6`, separate from every other subject. Use green field-notebook
-paper in the shared stylesheet, preserving both themes and existing interactions.
-Confirm screenshot transcription with main numbering and subpoints kept separate.
-Verify correction popovers and review all biological generalizations before
-presenting a local draft. Do not substitute historical biographies for biological
-definitions, or apply English spelling/listening policies to biology.
+Biology v6: read `tools\tutor-website\docs\biology.md` and its plants/animals
+default before building. It shares history's reviewed-content shapes,
+assessment, speed bonus and optional image pipeline, without `year` or timeline.
+Use separate `biology-tutor:v6` results and the shared green paper in both themes.
+Confirm source transcription, preserving main numbering and nested subpoints.
+Follow tutor-common's school-level teaching policy across corrections, glossary
+and questions. Do not substitute historical biographies or English listening
+policies for biology.
 
 English v6 (v5 plus optional `multiChoice`) is documented in `tools\tutor-website\docs\english.md`; read it and
 `tools\tutor-website\examples\my-collections.json` before authoring or building.
@@ -347,7 +346,7 @@ The caller sends these named fields in its custom-agent request:
 | Field | Meaning |
 |-------|---------|
 | `operation` | `capabilities` or `build` |
-| `subject` | `history`, `maths` or `english` |
+| `subject` | `history`, `biology`, `maths` or `english` |
 | `artifactDirectory` | Absolute caller session artifact directory; required for a build |
 | `inputPath` | Absolute lesson JSON path inside that directory; required for a build |
 | `outputPath` | Absolute new `.html` path inside that directory; required for a build |

@@ -10,6 +10,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { renderLesson } = require('../build.js');
 const { IMAGE_LIMITS, convertToWebp, readWebpSize } = require('../images.js');
 const history = require('../examples/defenestrace.json');
+const biology = require('../examples/rostliny-a-zivocichove.json');
 const { browserPath, openBrowser } = require('./helpers/browser.js');
 
 // Mimics the image tool's PNG output with a detailed RGB pattern.
@@ -41,12 +42,13 @@ function png(width, height) {
         chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
-test('converted AI illustrations load offline beside or below history explanations and stack on narrow screens', {
+for (const subject of ['history', 'biology']) {
+test(`converted AI images load offline beside or below ${subject} explanations and stack on narrow screens`, {
     skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification',
     timeout: 120000
 }, async t => {
     const { directory, client, evaluate, capture, exceptions, network } = await openBrowser(t);
-    const lesson = structuredClone(history);
+    const lesson = structuredClone(subject === 'history' ? history : biology);
     const images = path.join(directory, `${lesson.id}-img`);
     const sources = { 'topic.webp': [1536, 1024], 'okno.webp': [1024, 1536], 'snem.webp': [1024, 1024], 'kral.webp': [1024, 1536] };
     for (const [file, [width, height]] of Object.entries(sources)) {
@@ -71,7 +73,7 @@ test('converted AI illustrations load offline beside or below history explanatio
         'kral.webp': { alt: 'Král v zimním plášti.', prompt: 'king in winter cloak' }
     }));
     const file = path.join(directory, `${lesson.id}.html`);
-    fs.writeFileSync(file, renderLesson('history', lesson, undefined, images));
+    fs.writeFileSync(file, renderLesson(subject, lesson, undefined, images));
     await client.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
     await client.send('Page.navigate', { url: pathToFileURL(file).href });
     for (let attempt = 0; attempt < 100 && !await evaluate(`!!document.querySelector('[data-learning-card]')`); attempt++) await delay(20);
@@ -97,6 +99,7 @@ test('converted AI illustrations load offline beside or below history explanatio
         const wide = card(1);
         return {
             loaded: figures.map(figure => figure.querySelector('img').naturalWidth),
+            masks: figures.map(figure => getComputedStyle(figure.querySelector('img')).maskImage),
             alts: figures.map(figure => figure.querySelector('img').alt),
             captions: figures.map(figure => figure.querySelector('figcaption')?.textContent || null),
             notes: [...document.querySelectorAll('.ai-note')].map(note => note.closest('.learning-intro') && note.textContent),
@@ -109,9 +112,12 @@ test('converted AI illustrations load offline beside or below history explanatio
     })()`);
     const desktop = await layout();
     assert.deepEqual(desktop.loaded, [800, 533, 600, 533]);
+    assert.ok(desktop.masks.every(mask => subject === 'biology' ? mask === 'none' : mask.includes('linear-gradient')));
     assert.deepEqual(desktop.alts, ['Pražský hrad nad řekou.', 'Otevřené okno hradní kanceláře.', 'Shromáždění stavů v sále.', 'Král v zimním plášti.']);
     assert.deepEqual(desktop.captions, ['Praha kolem roku 1618', 'Okno kanceláře', null, null]);
-    assert.deepEqual(desktop.notes, ['Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové prameny.']);
+    assert.deepEqual(desktop.notes, [subject === 'history'
+        ? 'Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové prameny.'
+        : 'Obrázky jsou ilustrace vytvořené pomocí AI. Pomáhají s učením, nejsou to fotografie.']);
     assert.ok(desktop.introFigure);
     assert.deepEqual([desktop.first.float, desktop.third.float, desktop.wide.float], ['right', 'left', 'none']);
     assert.ok(desktop.first.beside && desktop.third.beside && desktop.first.footerClear && desktop.third.footerClear, JSON.stringify(desktop));
@@ -141,6 +147,7 @@ test('converted AI illustrations load offline beside or below history explanatio
     await capture('images-other-theme');
     await client.send('Emulation.setDeviceMetricsOverride', { width: 400, height: 800, deviceScaleFactor: 1, mobile: true });
     const narrow = await layout();
+    assert.deepEqual(narrow.masks, desktop.masks);
     assert.deepEqual([narrow.first.float, narrow.third.float], ['none', 'none']);
     assert.ok(narrow.first.above && narrow.third.above && narrow.first.fits && narrow.third.fits && narrow.wide.fits, JSON.stringify(narrow));
     assert.equal(narrow.overflow, false);
@@ -149,3 +156,4 @@ test('converted AI illustrations load offline beside or below history explanatio
     assert.deepEqual(exceptions, []);
     assert.deepEqual(network, []);
 });
+}

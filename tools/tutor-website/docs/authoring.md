@@ -196,6 +196,9 @@ failed verification; ask before substituting foreign-language references.
 Mark corrections with an exact, uniquely occurring quote, its zero-based original
 section, explanation and listed source URL. Describe sourced additions in
 `review`, use simple Czech, teach every quiz answer, and avoid duplicate padding.
+Across subject tutors, teach the core concept at the learner's school level.
+Do not flag harmless age-appropriate simplifications merely because exceptions
+exist; reserve short corrections for genuine errors or essential misunderstandings.
 At each person's first mention in authored teaching content, explain their
 title/role, birth–death dates, father and, where relevant, reign dates and
 territory. Verify the biography against consulted references and disclose

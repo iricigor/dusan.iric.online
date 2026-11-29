@@ -15,8 +15,9 @@ Required fields are `id`, `topic`, an encouraging `subtitle`, `audience`,
 `original`, `review`, `sources`, `corrections`, `glossary`, `chunks` and
 `questions`. It reuses the history-style question and reviewed-content shapes
 in the single shared schema. Unlike history, biology questions omit `year`;
-`timeline`, `topicImage` and chunk images are unsupported. English-only fields
-and maths exercises are not biology content.
+`timeline` is unsupported. Optional `topicImage` and chunk `image` fields reuse
+the [shared image contract](images.md). English-only fields and maths exercises
+are not biology content.
 
 ## Review and teaching
 
@@ -29,11 +30,33 @@ Teach corrected mechanisms in connected chunks and provide inflected glossary
 forms. Review consulted Czech references, disclose uncertainty and ask before
 substituting foreign-language sources.
 
-Qualify school-level generalizations, distinguishing plant ovules from egg
-cells, pollination from fertilization, and complete from incomplete insect
-metamorphosis. Bird air sacs support airflow but gas exchange takes place in
-the lungs. Supplementary cloacal respiration is a feature of some aquatic
-turtles, not every turtle or a replacement for their lungs.
+Teach the core school-level model, not an exhaustive account of exceptions.
+Amphibians living in water and on land and mammals having fur are useful
+age-appropriate simplifications, not reasons for correction callouts. Explain
+butterfly development without a digression into other insect life cycles.
+Apply the same level to explanations, glossary entries and questions.
+Keep genuine corrections brief: the correct bird term is "vzdušné vaky",
+and a turtle's supplementary breathing does not replace its lungs.
+
+## Educational images
+
+Use simplified educational diagrams with little detail, plain backgrounds
+and clear shapes. Include short Czech text explanations inside each diagram,
+with pointer arrows or leader lines connecting labels to the correct parts.
+Verify every generated label, its spelling, its placement and the exact
+pointer endpoint; check stage labels against their developmental stages.
+Inspect the converted image at the actual page size, including narrow screens,
+to ensure labels remain readable. Fix or regenerate ambiguous or misleading
+diagrams. At most one image per lesson may be a detailed illustration.
+These rules apply only to biology, not the other subject tutors.
+Aim for at least one in five images in portrait orientation, rounding up for
+small sets. Re-layout labels and pointers for the portrait composition rather
+than cropping them; verify the actual dimensions and readability after conversion.
+
+Use the existing optional topic image and at most one image per chunk, WebP
+limits, manifest and sibling `<lesson-id>-img` folder. There is no separate
+biology image engine. The page uses one biology-specific AI illustration note,
+not history's disclaimer about historical sources.
 
 ## Questions and scoring
 
@@ -67,11 +90,14 @@ approved screenshot transcription: 16 numbered main sections plus its final
 revision checklist. Section 10 keeps its five vertebrate groups as subpoints;
 section 11 remains animal breathing. Reviewed teaching covers all 16 topics
 and the bank contains 50 varied questions. Consulted references and
-qualifications are recorded in the source JSON; reusing that default is not
+the age-appropriate review are recorded in the source JSON; reusing that default is not
 a claim of newly verified references.
 
-Copy the prepared JSON unchanged into the caller's session artifact directory
-and use the guarded shared `build` handoff. Generated HTML remains outside the
+For ordinary default requests, copy the prepared JSON unchanged into the caller's
+session artifact directory and use the guarded shared `build` handoff. The
+repository default stays image-free for portable builds. An explicitly requested
+illustrated revision adds image references to its artifact copy, with generated
+images alongside it. Generated HTML remains outside the
 repository until explicit approval of both the page and publication. Tutor
 implementation approval is not publication approval. Leave gems and existing
 published lessons unchanged.
