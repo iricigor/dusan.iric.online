@@ -146,10 +146,11 @@ image above the explanations and at most one image per explanation chunk.
   behind or as generic period figures, not as claimed likenesses.
 - No text, letters, numbers, dates, signatures, coats of arms with lettering
   or labelled maps in the image; add "no text, no lettering" to every prompt.
-- Do not generate maps. Image models draw convincing but wrong historical
-  borders (for example 1914 Serbia without Kosovo and today's North
-  Macedonia, or Russian Poland given to Germany). Use a place, object or
-  person instead, and explain territories in the text.
+- Do not draw maps that involve borders (states, empires, alliances, fronts or
+  territorial changes). Image models draw convincing but wrong historical
+  borders, for example 1914 Serbia without Kosovo and today's North
+  Macedonia, or Russian Poland given to Germany. Show a place, object or
+  person instead and explain territories in the text.
 - Keep clothing, buildings, tools and weapons plausible for the time and place.
   Avoid gore, cruelty, fear-inducing close-ups and modern objects; show violent
   events (battles, executions, defenestration) indirectly and calmly.
