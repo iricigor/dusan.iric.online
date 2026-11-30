@@ -81,24 +81,44 @@ and `tools\tutor-website\docs\images.md`, including file naming, WebP conversion
 manifest fields and the sibling image folder. An unchanged default remains
 image-free; an explicitly requested illustrated revision may add image slots
 to its artifact copy.
+For an illustrated lesson, cover strictly more than half of the learning
+topics with chunk images. Count illustrated chunks, not a decorative topic
+image; the minimum is half the chunk count rounded down, plus one. Verify
+this coverage before presenting the draft. This does not change image-free
+default builds or the image policy of other subject tutors.
 
-Use simple educational diagrams with minimal detail, not decorative or
-photorealistic pictures. Show only the parts, stages or comparisons needed
-to explain the lesson: plant parts, fruit structure, frog development or insect
-body parts. Use consistent flat shapes, restrained natural colours, a plain
-background and large readable text. A lesson may contain at most one detailed
-illustrative image; all other images must be simplified teaching diagrams.
+Use clean, accurate educational illustrations comparable to a good primary-school
+přírodověda textbook, not clip-art, kindergarten drawings, geometric shapes or
+photographs. Show only the parts, stages or comparisons needed to explain the
+lesson, on a plain background. Depict the specific organism taught and keep it
+identifiable: a carp with its real fins, barbels and body shape, not a generic
+fish outline. Keep proportions, part counts and anatomy plausible: skeletons
+show a skull with jaw, vertebrae, ribs joined to the spine, pelvis and jointed
+limbs; a flower section shows its real organs. Use only image-generation
+artwork, never hand-drawn primitive shapes; ask for no text in the artwork.
+Reject any image whose organism is generic, cartoonish, anatomically wrong or
+unidentifiable. A lesson may contain at most one detailed scene; keep other
+images focused teaching illustrations.
 This image policy is biology-specific, not a change to other subject tutors.
 Aim for at least one in five images in portrait orientation, rounding up for
 small sets. A five-image lesson should therefore include a portrait diagram.
 Choose a naturally tall subject, such as a whole plant; keep its labels and
 pointer targets readable rather than merely cropping a landscape picture.
 
-Include short Czech text explanations inside the images, with pointer arrows,
-leader lines or similar clear connections to the relevant parts. Position
-each label next to the correct item, with an unambiguous pointer endpoint.
+Add short Czech text explanations in a controlled lettering step after
+generation, with pointer arrows to the relevant parts. Position each label
+next to the correct item, with an unambiguous pointer endpoint.
 For a sequence, match every stage label to that stage and make the order clear.
 Keep labels readable after WebP conversion and at the displayed page size.
+Use one rounded sans-serif font with full Czech diacritics, such as Nunito
+ExtraBold, at one size per orientation for all diagrams; never mix in a
+fallback font for accented letters or accept AI-drawn lettering.
+Plan the final displayed width before choosing the composition and label size.
+Compare diagram lettering with the surrounding lesson text: it must not look
+like an oversized heading. Check the smallest displayed size as well; simplify
+or re-layout crowded diagrams rather than shrinking their labels excessively.
+Keep the page's faded edges. Leave a generous clear outer margin around all
+labels and pointer endpoints so the vignette cannot wash them out.
 Write generation prompts in English from reviewed public concepts, never
 private source material; specify exact Czech labels and their target items.
 Keep Czech alt text and explanatory captions in the manifest as well.

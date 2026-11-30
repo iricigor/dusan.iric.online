@@ -6,8 +6,8 @@
 
 History and biology lessons may show **AI-generated images** in **Studuj**: one
 optional topic image in an introduction above the explanations and at most one
-optional image per learning chunk. About half the chunks is a reasonable upper
-target, not a requirement. Maths and English reject image fields. Prepared
+optional image per learning chunk. For history, about half the chunks is a
+reasonable upper target, not a requirement. Maths and English reject image fields. Prepared
 defaults and existing lessons stay image-free and valid without a version change.
 
 The subject tutor generates images only after the user explicitly asks for
@@ -23,19 +23,32 @@ illustrations, never historical evidence. History adds one Czech note to the
 introduction: „Obrázky jsou ilustrace vytvořené pomocí AI, nejsou to dobové
 prameny.“ Individual images carry no separate AI label.
 
-Biology follows `.github/agents/tutor-biology.agent.md`: simplified educational
-diagrams with little detail, Czech text explanations and pointer arrows or
-leader lines. Verify every label's spelling, position and pointer endpoint
+Biology follows `.github/agents/tutor-biology.agent.md`: clean, accurate
+textbook-quality illustrations of the specific organisms taught (never
+clip-art, kindergarten drawings or hand-drawn primitive shapes), generated
+without text. Czech labels and pointer arrows are added afterwards in a
+controlled lettering step. Verify every label's spelling, position and pointer endpoint
 against the depicted part, and every stage label against the depicted stage.
 Check readability after conversion and on narrow screens. At most one biology
-image per lesson may be a detailed illustration. History's no-lettering rule
+image per lesson may be a detailed scene. History's no-lettering rule
 and historical visual checks remain unchanged; the labelled-diagram policy
 is biology-specific. Biology's shared note reads: „Obrázky jsou ilustrace
 vytvořené pomocí AI. Pomáhají s učením, nejsou to fotografie.“
 Aim for at least one in five biology images to be portrait, rounding up for
 small sets, with labels re-laid out and checked in the tall composition.
-Biology images are displayed without the decorative edge fade, so labels and
-pointer endpoints near the frame remain fully visible; history keeps its vignette.
+For explicitly illustrated biology lessons, require images on strictly more
+than half the learning chunks: `floor(chunkCount / 2) + 1`, excluding a topic
+image. This is an authoring/review requirement, not a breaking restriction on
+existing partial-image lessons or portable image-free defaults.
+Use one rounded sans-serif font with full Czech diacritics, such as Nunito
+ExtraBold, so accented letters never fall back to another font. Plan labels for the intended
+displayed width and compare them with the surrounding text, not just the
+source PNG size. Wide biology figures are capped at twenty rem; other subjects
+retain their existing sizing. Re-layout crowded diagrams to keep labels
+readable at narrow sizes, rather than making them disproportionately large
+on desktop or tiny on mobile.
+Biology keeps the shared faded-edge vignette. Leave a generous clear outer
+margin around every label and pointer endpoint so none enters the faded area.
 
 ## Files and naming
 

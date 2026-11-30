@@ -197,10 +197,14 @@ test('biology guidance prioritizes school-level teaching and verified labelled e
     assert.ok(common.includes('Accept useful age-appropriate simplifications'));
     assert.ok(common.includes('not just the main teaching text'));
     const biology = profiles.find(profile => profile.name === 'tutor-biology').body.replace(/\s+/g, ' ');
-    for (const rule of ['not exceptions', 'simple educational diagrams', 'at most one detailed',
-        'Czech text explanations inside the images', 'pointer endpoint',
+    for (const rule of ['not exceptions', 'textbook', 'at most one detailed',
+        'Czech text explanations', 'pointer endpoint',
         'after WebP conversion', 'narrow screens', 'biology-specific',
-        'at least one in five images in portrait orientation']) {
+        'at least one in five images in portrait orientation',
+        'strictly more than half', 'Count illustrated chunks',
+        'full Czech diacritics', 'final displayed width',
+        'never hand-drawn primitive shapes', 'generic, cartoonish',
+        "Keep the page's faded edges"]) {
         assert.ok(biology.toLowerCase().includes(rule.toLowerCase()), rule);
     }
     assert.doesNotMatch(biology, /Ask for no text or lettering|contract has no lesson illustrations/);

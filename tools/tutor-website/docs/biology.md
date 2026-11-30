@@ -40,18 +40,33 @@ and a turtle's supplementary breathing does not replace its lungs.
 
 ## Educational images
 
-Use simplified educational diagrams with little detail, plain backgrounds
-and clear shapes. Include short Czech text explanations inside each diagram,
-with pointer arrows or leader lines connecting labels to the correct parts.
-Verify every generated label, its spelling, its placement and the exact
+Use clean, accurate textbook-quality illustrations of the specific organisms
+taught, not clip-art, kindergarten drawings, geometric shapes or photographs.
+Keep anatomy plausible (fins, leg counts, skull, vertebrae, ribs, jointed limbs,
+real flower organs) and reject generic, cartoonish or unidentifiable organisms.
+Generate artwork without text and never substitute hand-drawn primitive shapes.
+Add short Czech labels with pointer arrows to the correct parts in a controlled
+lettering step. Verify every label, its spelling, its placement and the exact
 pointer endpoint; check stage labels against their developmental stages.
 Inspect the converted image at the actual page size, including narrow screens,
 to ensure labels remain readable. Fix or regenerate ambiguous or misleading
-diagrams. At most one image per lesson may be a detailed illustration.
+diagrams. At most one image per lesson may be a detailed scene.
 These rules apply only to biology, not the other subject tutors.
+An explicitly illustrated lesson must cover strictly more than half its
+learning chunks with images: `floor(chunkCount / 2) + 1` is the minimum.
+A decorative topic image does not count. The sixteen-topic sample therefore
+needs at least nine illustrated topics. Image-free default builds remain valid.
 Aim for at least one in five images in portrait orientation, rounding up for
 small sets. Re-layout labels and pointers for the portrait composition rather
 than cropping them; verify the actual dimensions and readability after conversion.
+Use one rounded sans-serif font with full Czech diacritics, such as Nunito
+ExtraBold, at one size per orientation; accented letters must not fall back to
+another font. Plan source lettering for the actual displayed
+width, not merely the PNG resolution; compare it with the adjacent lesson text.
+The shared page caps wide biology diagrams at twenty rem. Verify readable
+labels at narrow sizes without oversized lettering on desktop.
+Retain faded edges, with all labels and pointer endpoints inside a generous
+clear outer margin.
 
 Use the existing optional topic image and at most one image per chunk, WebP
 limits, manifest and sibling `<lesson-id>-img` folder. There is no separate

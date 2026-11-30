@@ -100,6 +100,7 @@ test(`converted AI images load offline beside or below ${subject} explanations a
         return {
             loaded: figures.map(figure => figure.querySelector('img').naturalWidth),
             masks: figures.map(figure => getComputedStyle(figure.querySelector('img')).maskImage),
+            widths: figures.map(figure => box(figure.querySelector('img')).width),
             alts: figures.map(figure => figure.querySelector('img').alt),
             captions: figures.map(figure => figure.querySelector('figcaption')?.textContent || null),
             notes: [...document.querySelectorAll('.ai-note')].map(note => note.closest('.learning-intro') && note.textContent),
@@ -112,7 +113,8 @@ test(`converted AI images load offline beside or below ${subject} explanations a
     })()`);
     const desktop = await layout();
     assert.deepEqual(desktop.loaded, [800, 533, 600, 533]);
-    assert.ok(desktop.masks.every(mask => subject === 'biology' ? mask === 'none' : mask.includes('linear-gradient')));
+    assert.ok(desktop.masks.every(mask => mask.includes('linear-gradient')));
+    if (subject === 'biology') assert.ok(desktop.widths.every(width => width <= 320.5), JSON.stringify(desktop.widths));
     assert.deepEqual(desktop.alts, ['Pražský hrad nad řekou.', 'Otevřené okno hradní kanceláře.', 'Shromáždění stavů v sále.', 'Král v zimním plášti.']);
     assert.deepEqual(desktop.captions, ['Praha kolem roku 1618', 'Okno kanceláře', null, null]);
     assert.deepEqual(desktop.notes, [subject === 'history'
