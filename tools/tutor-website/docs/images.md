@@ -36,15 +36,26 @@ is biology-specific. Biology's shared note reads: „Obrázky jsou ilustrace
 vytvořené pomocí AI. Pomáhají s učením, nejsou to fotografie.“
 Aim for at least one in five biology images to be portrait, rounding up for
 small sets, with labels re-laid out and checked in the tall composition.
-For explicitly illustrated biology lessons, require images on strictly more
+Before generation, biology asks about images in every learning section,
+selected sections only, or none, unless the current request already states
+the choice. Wait for the answer and record the choice in the draft handoff.
+Every-section coverage requires an image on every chunk; selected-section
+coverage respects the agreed selection even below the general target.
+For explicitly illustrated biology lessons without an explicit section selection, require images on strictly more
 than half the learning chunks: `floor(chunkCount / 2) + 1`, excluding a topic
 image. This is an authoring/review requirement, not a breaking restriction on
 existing partial-image lessons or portable image-free defaults.
 Use one rounded sans-serif font with full Czech diacritics, such as Nunito
 ExtraBold, so accented letters never fall back to another font. Plan labels for the intended
 displayed width and compare them with the surrounding text, not just the
-source PNG size. Wide biology figures are capped at twenty rem; other subjects
-retain their existing sizing. Re-layout crowded diagrams to keep labels
+source PNG size. Wide biology figures use their intrinsic width up to fifty rem
+and the card width, without upscaling; portraits grow to twenty rem on desktop
+and stack at up to sixteen rem on narrow screens. Other subjects retain their
+existing sizing. Review the actual biology page at 1440px and
+1920px desktop widths and 375px mobile width at normal zoom. Report an unreadably small result and
+request a separately approved website change rather than claiming tutor
+prompts fix a renderer limit or adding custom page styles.
+Re-layout crowded diagrams to keep labels
 readable at narrow sizes, rather than making them disproportionately large
 on desktop or tiny on mobile.
 Biology keeps the shared faded-edge vignette. Leave a generous clear outer

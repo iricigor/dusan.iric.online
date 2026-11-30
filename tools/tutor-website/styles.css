@@ -187,13 +187,14 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
     mask-composite: intersect; }
-body[data-subject="biology"] .lesson-figure-wide { width: min(100%, 20rem); }
-body[data-subject="biology"] .lesson-figure-wide img { width: 100%; max-height: none; }
+body[data-subject="biology"] .lesson-figure-wide { max-width: min(100%, 50rem); }
+body[data-subject="biology"] .lesson-figure-wide img { max-height: none; }
 #learning-content .card:has(> .lesson-figure-portrait) :is(.callout, blockquote) { display: flow-root; }
 .lesson-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
 .lesson-figure-wide { width: fit-content; }
 .learning-intro .lesson-figure { margin-top: 0; }
 .lesson-figure-portrait { width: min(38%, 15rem); margin: .25rem 0 1rem; }
+body[data-subject="biology"] .lesson-figure-portrait { width: min(38%, 20rem); }
 .lesson-figure-portrait img { width: 100%; max-height: none; }
 .lesson-figure-end { float: right; margin-left: 1.25rem; }
 .lesson-figure-start { float: left; margin-right: 1.25rem; }

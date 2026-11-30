@@ -114,7 +114,18 @@ test(`converted AI images load offline beside or below ${subject} explanations a
     const desktop = await layout();
     assert.deepEqual(desktop.loaded, [800, 533, 600, 533]);
     assert.ok(desktop.masks.every(mask => mask.includes('linear-gradient')));
-    if (subject === 'biology') assert.ok(desktop.widths.every(width => width <= 320.5), JSON.stringify(desktop.widths));
+    if (subject === 'biology') {
+        assert.deepEqual(desktop.widths, [800, 320, 600, 320]);
+        for (const width of [1440, 1920]) {
+            await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+            const wideScreen = await layout();
+            assert.deepEqual(wideScreen.widths, [800, 320, 600, 320], `${width}: diagrams use source width without upscaling`);
+            assert.ok(wideScreen.first.fits && wideScreen.third.fits && wideScreen.wide.fits);
+            assert.ok(wideScreen.first.beside && wideScreen.third.beside && wideScreen.wide.below);
+            assert.equal(wideScreen.overflow, false);
+            await capture(`images-${width}`);
+        }
+    }
     assert.deepEqual(desktop.alts, ['Pražský hrad nad řekou.', 'Otevřené okno hradní kanceláře.', 'Shromáždění stavů v sále.', 'Král v zimním plášti.']);
     assert.deepEqual(desktop.captions, ['Praha kolem roku 1618', 'Okno kanceláře', null, null]);
     assert.deepEqual(desktop.notes, [subject === 'history'
@@ -153,6 +164,21 @@ test(`converted AI images load offline beside or below ${subject} explanations a
     assert.deepEqual([narrow.first.float, narrow.third.float], ['none', 'none']);
     assert.ok(narrow.first.above && narrow.third.above && narrow.first.fits && narrow.third.fits && narrow.wide.fits, JSON.stringify(narrow));
     assert.equal(narrow.overflow, false);
+    if (subject === 'biology') {
+        for (const width of [320, 375, 550, 551, 768]) {
+            await client.send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width <= 550 });
+            const responsive = await layout();
+            assert.ok(responsive.first.fits && responsive.third.fits && responsive.wide.fits, `${width}: all figures fit`);
+            assert.ok(responsive.widths.every((size, index) => size <= responsive.loaded[index]), `${width}: no upscaling`);
+            assert.equal(responsive.overflow, false, `${width}: no horizontal overflow`);
+            if (width <= 550) {
+                assert.deepEqual([responsive.first.float, responsive.third.float], ['none', 'none']);
+                assert.ok(responsive.first.above && responsive.third.above);
+            }
+        }
+        await client.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 800, deviceScaleFactor: 1, mobile: true });
+        await layout();
+    }
     await show('#learning-chunk-0');
     await capture('images-narrow');
     assert.deepEqual(exceptions, []);
