@@ -40,6 +40,15 @@ and a turtle's supplementary breathing does not replace its lungs.
 
 ## Educational images
 
+Before generating a learning page, the biology tutor asks whether to include
+images in every learning section, selected sections only, or no images, and
+waits for the answer. A choice already explicit in the current request needs
+no repeated question; an unanswered question is not image-generation consent.
+Record the choice in the draft handoff. Every-section coverage means one
+relevant image for every learning chunk; a topic image does not count.
+For selected sections, agree on the selection and respect it even if it falls
+below the general coverage target. For no images, omit all image fields.
+
 Use clean, accurate textbook-quality illustrations of the specific organisms
 taught, not clip-art, kindergarten drawings, geometric shapes or photographs.
 Keep anatomy plausible (fins, leg counts, skull, vertebrae, ribs, jointed limbs,
@@ -52,7 +61,7 @@ Inspect the converted image at the actual page size, including narrow screens,
 to ensure labels remain readable. Fix or regenerate ambiguous or misleading
 diagrams. At most one image per lesson may be a detailed scene.
 These rules apply only to biology, not the other subject tutors.
-An explicitly illustrated lesson must cover strictly more than half its
+An explicitly illustrated lesson without an explicit section selection must cover strictly more than half its
 learning chunks with images: `floor(chunkCount / 2) + 1` is the minimum.
 A decorative topic image does not count. The sixteen-topic sample therefore
 needs at least nine illustrated topics. Image-free default builds remain valid.
@@ -65,6 +74,14 @@ another font. Plan source lettering for the actual displayed
 width, not merely the PNG resolution; compare it with the adjacent lesson text.
 The shared page caps wide biology diagrams at twenty rem. Verify readable
 labels at narrow sizes without oversized lettering on desktop.
+Review the actual Studuj page at 1440px and 1920px desktop widths and 375px
+mobile width, at normal browser zoom. Check the organism, lettering and pointer
+targets, not merely the source resolution. Avoid excessive blank space within
+the illustration while retaining the clear margin needed for faded edges.
+Increasing PNG resolution does not remove the renderer's twenty-rem cap.
+If that cap makes a diagram too small, report it and request a separately
+approved website change; tutor-only work must not modify shared CSS or inject
+custom styles into a lesson.
 Retain faded edges, with all labels and pointer endpoints inside a generous
 clear outer margin.
 

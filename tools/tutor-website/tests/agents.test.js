@@ -237,6 +237,20 @@ test('website owns numerical task quotas while subjects retain educational diffi
     }
 });
 
+test('biology asks for image coverage and reviews actual wide-screen readability without renderer workarounds', () => {
+    const biology = profiles.find(profile => profile.name === 'tutor-biology').body.replace(/\s+/g, ' ');
+    for (const rule of ['ask whether the user wants images in every learning section',
+        'selected sections only, or no images', 'wait for the answer',
+        'without asking again', 'An unanswered question is not consent',
+        'every learning chunk its own relevant image', 'selected-section coverage',
+        'do not add unwanted images', 'Record the chosen coverage',
+        '1440px and 1920px', '375px', 'normal browser zoom',
+        'a larger source PNG does not enlarge', 'separately approved website change',
+        'Do not claim it is fixed through prompting']) {
+        assert.ok(biology.toLowerCase().includes(rule.toLowerCase()), rule);
+    }
+});
+
 test('history owns accurate year-tolerance wording and verified first-mention biographies', () => {
     const history = profiles.find(profile => profile.name === 'tutor-history').body;
     for (const rule of ['never the accepted absolute year endpoints', 'asymmetric or exclusive',
