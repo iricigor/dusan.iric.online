@@ -245,8 +245,8 @@ test('biology asks for image coverage and reviews actual wide-screen readability
         'every learning chunk its own relevant image', 'selected-section coverage',
         'do not add unwanted images', 'Record the chosen coverage',
         '1440px and 1920px', '375px', 'normal browser zoom',
-        'a larger source PNG does not enlarge', 'separately approved website change',
-        'Do not claim it is fixed through prompting']) {
+        'intrinsic width', 'without upscaling', 'separately approved website change',
+        'Do not claim prompting fixes a renderer limit']) {
         assert.ok(biology.toLowerCase().includes(rule.toLowerCase()), rule);
     }
 });

@@ -72,16 +72,16 @@ Use one rounded sans-serif font with full Czech diacritics, such as Nunito
 ExtraBold, at one size per orientation; accented letters must not fall back to
 another font. Plan source lettering for the actual displayed
 width, not merely the PNG resolution; compare it with the adjacent lesson text.
-The shared page caps wide biology diagrams at twenty rem. Verify readable
-labels at narrow sizes without oversized lettering on desktop.
+Wide biology diagrams use their intrinsic width up to fifty rem and the card
+width, without upscaling; portrait diagrams grow to twenty rem on desktop and
+stack at up to sixteen rem on narrow screens. Verify readable labels at narrow
+sizes without oversized lettering on desktop.
 Review the actual Studuj page at 1440px and 1920px desktop widths and 375px
 mobile width, at normal browser zoom. Check the organism, lettering and pointer
 targets, not merely the source resolution. Avoid excessive blank space within
 the illustration while retaining the clear margin needed for faded edges.
-Increasing PNG resolution does not remove the renderer's twenty-rem cap.
-If that cap makes a diagram too small, report it and request a separately
-approved website change; tutor-only work must not modify shared CSS or inject
-custom styles into a lesson.
+If the shared layout still makes a diagram too small, report it and request a
+separately approved website change. Do not inject custom styles into a lesson.
 Retain faded edges, with all labels and pointer endpoints inside a generous
 clear outer margin.
 
