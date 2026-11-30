@@ -38,6 +38,31 @@ Apply the same level to explanations, glossary entries and questions.
 Keep genuine corrections brief: the correct bird term is "vzdušné vaky",
 and a turtle's supplementary breathing does not replace its lungs.
 
+## Studuj lists
+
+Biology learning chunks may add an optional `structure` that groups their
+canonical `sentences` by zero-based index into display blocks:
+
+```json
+"structure": [
+  { "type": "text", "sentences": [0] },
+  { "type": "numbered", "sentences": [1, 2, 3, 4] },
+  { "type": "text", "sentences": [5] }
+]
+```
+
+`text` blocks render as paragraphs (several sentences join with a space),
+`bulleted` as an unordered list and `numbered` as an ordered list, one
+sentence per row. Use bullets for parallel facts and numbers for genuine
+counts or sequences. The validator requires every sentence index exactly
+once and in order, at least two blocks, at least two items per list, and a
+`text` block immediately before every list, so a section never starts with a
+list and each list has its own introduction. The sentence text itself is
+unchanged: the `chunks.<index>.sentences` highlight target, its offsets in
+the space-joined text, glossary buttons and the hint remain the same, and the
+hint toggle follows the whole structured content. Without `structure`, a chunk
+renders as one paragraph as before. Other subjects reject the field.
+
 ## Educational images
 
 Before generating a learning page, the biology tutor asks whether to include

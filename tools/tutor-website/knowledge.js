@@ -62,7 +62,25 @@ function createKnowledgeSubject({ storagePrefix, icon, requireYear = false, corr
         compareResults,
         validRecord: row => Object.hasOwn(MODES, row.mode) && Number.isFinite(row.total) && row.total >= 0 &&
             Number.isFinite(row.duration) && row.duration >= 0 && Number.isInteger(row.grade) && row.grade >= 1 && row.grade <= 5,
-        renderLearning({ $, node, paragraphs, hint, heading, figure }, lesson) {
+        renderLearning({ $, node, paragraph, paragraphs, hint, heading, figure }, lesson) {
+            // Optional biology structure groups canonical sentences; highlight offsets stay in the space-joined text.
+            const structured = (chunk, target) => {
+                const starts = [];
+                chunk.sentences.reduce((offset, sentence) => (starts.push(offset), offset + sentence.length + 1), 0);
+                const content = node('div');
+                chunk.structure.forEach(block => {
+                    if (block.type === 'text') {
+                        content.append(paragraph(block.sentences.map(sentence => chunk.sentences[sentence]).join(' '), 'p',
+                            { target, offset: starts[block.sentences[0]] }));
+                        return;
+                    }
+                    const list = node(block.type === 'numbered' ? 'ol' : 'ul', undefined, 'learning-list');
+                    block.sentences.forEach(sentence => list.append(paragraph(chunk.sentences[sentence], 'li',
+                        { target, offset: starts[sentence] })));
+                    content.append(list);
+                });
+                return content;
+            };
             const topicFigure = lesson.topicImage && figure(lesson.topicImage);
             const chunkFigures = lesson.chunks.map(chunk => chunk.image && figure(chunk.image));
             if (topicFigure || chunkFigures.some(Boolean)) {
@@ -85,7 +103,8 @@ function createKnowledgeSubject({ storagePrefix, icon, requireYear = false, corr
                 if (portrait) image.classList.add(portraits++ % 2 ? 'lesson-figure-start' : 'lesson-figure-end');
                 article.append(heading(chunk.heading, chunk.icon, icon), ...(portrait ? [image] : []),
                     hint(chunk.sentences.join(' '), chunk.explanation, 'p', {
-                        prompt: `chunks.${index}.sentences`, explanation: `chunks.${index}.explanation`
+                        prompt: `chunks.${index}.sentences`, explanation: `chunks.${index}.explanation`,
+                        content: chunk.structure && structured(chunk, `chunks.${index}.sentences`)
                     }), ...paragraphs(chunk.paragraphs, `chunks.${index}.paragraphs`, {
                         extraLabelled: !chunk.heading.startsWith('Zajímavost navíc:')
                     }), ...(image && !portrait ? [image] : []));

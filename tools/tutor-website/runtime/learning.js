@@ -71,7 +71,7 @@ function initializeTutorLearning(lesson, subject) {
     const hints = [];
     const hint = (text, explanation, tag = 'p', targets = {}) => {
         const block = node('div', undefined, 'hint');
-        const prompt = paragraph(text, tag, { target: targets.prompt, prefix: targets.prefix });
+        const prompt = targets.content || paragraph(text, tag, { target: targets.prompt, prefix: targets.prefix });
         prompt.className = 'hint-prompt';
         const content = paragraph(explanation, 'p', { target: targets.explanation });
         content.className = 'hint-content';

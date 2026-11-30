@@ -172,6 +172,11 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
 #learning-content details > :not(summary) { margin: .35rem 0; }
 #learning-content ol { padding-left: 1.4rem; margin: .4rem 0; }
 .hint-prompt { display: flow-root; }
+.hint-prompt > p:has(+ .learning-list) { margin-bottom: .35rem; }
+#learning-content .learning-list { display: flow-root; margin: 0 0 1rem; padding-left: 1.75rem; }
+.learning-list > li { padding-left: .2rem; }
+.learning-list > li + li { margin-top: .3rem; }
+.learning-list > li::marker { color: var(--primary); font-weight: bold; }
 .hint { text-align: center; margin-top: .75rem; }
 .hint-prompt, .hint-drawer { text-align: left; }
 .hint-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; max-width: 100%; margin: .4rem 0; border-radius: 2rem; padding: .4rem .8rem; background: color-mix(in srgb, var(--primary) 10%, var(--card)); color: var(--primary); font-size: .9rem; }

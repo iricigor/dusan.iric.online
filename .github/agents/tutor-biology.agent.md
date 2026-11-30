@@ -38,6 +38,11 @@ Teach corrected facts without silently rewriting the original.
 Teach biological mechanisms through familiar plants and animals. Group facts
 into connected chunks of at least two short sentences. Define unfamiliar terms
 and their inflected Czech forms in the glossary at the same school level.
+Where a chunk lists parallel facts or a real sequence, add the optional chunk
+`structure` so Studuj shows them as separate rows: bulleted for parallel
+facts, numbered for genuine counts or ordered steps. Keep `sentences` as the
+canonical text; never start a section or a list without at least one short
+introductory sentence before it. Keep connected explanations as plain text.
 Prioritize the core idea: amphibians live in water and on land, mammals have
 fur and feed young with milk, and a butterfly develops through a caterpillar
 and a pupa. Do not distract learners with rare exceptions, evolutionary
