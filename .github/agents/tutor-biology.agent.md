@@ -135,10 +135,12 @@ as well as a narrow mobile viewport (375px). Check the organism, labels and
 pointer targets at normal browser zoom, not just the full-resolution artwork.
 Use the available image area for the teaching subject, with enough clear margin
 for the vignette but no unnecessary empty space that makes the subject tiny.
-The shared renderer displays wide biology figures up to their intrinsic width
-within a fifty-rem limit and the available card width, without upscaling.
-Portrait figures grow to twenty rem on desktop and stack at up to sixteen rem
-on narrow screens. Compose and letter diagrams for these actual displayed sizes.
+The shared renderer places wide biology figures beside the text on screens at
+least 1024px wide, at up to their intrinsic width (600px) and no narrower than
+twenty rem; narrower screens stack them below the text within a fifty-rem limit
+and the card width, both without upscaling. Portrait figures keep alternating
+sides, grow to twenty rem on desktop and stack at up to sixteen rem on narrow
+screens. Compose and letter diagrams for these actual displayed sizes.
 If the shared layout still prevents a comfortably readable diagram, disclose
 the limitation and request a separately approved website change. Do not claim
 prompting fixes a renderer limit or inject custom page styles into the lesson.

@@ -48,10 +48,13 @@ existing partial-image lessons or portable image-free defaults.
 Use one rounded sans-serif font with full Czech diacritics, such as Nunito
 ExtraBold, so accented letters never fall back to another font. Plan labels for the intended
 displayed width and compare them with the surrounding text, not just the
-source PNG size. Wide biology figures use their intrinsic width up to fifty rem
-and the card width, without upscaling; portraits grow to twenty rem on desktop
-and stack at up to sixteen rem on narrow screens. Other subjects retain their
-existing sizing. Review the actual biology page at 1440px and
+source PNG size. On screens at least 1024px wide, wide biology figures sit in a
+right-hand column beside the Studuj text, at their intrinsic width up to 37.5rem
+(600px) and never narrower than 20rem; the text column keeps at least 28rem.
+Below 1024px they stack under the text at their intrinsic width up to fifty rem
+and the card width. Neither layout upscales. Portraits keep alternating left/right,
+grow to twenty rem on desktop and stack at up to sixteen rem on narrow screens.
+Other subjects retain their existing sizing. Review the actual biology page at 1440px and
 1920px desktop widths and 375px mobile width at normal zoom. Report an unreadably small result and
 request a separately approved website change rather than claiming tutor
 prompts fix a renderer limit or adding custom page styles.
