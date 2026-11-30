@@ -115,16 +115,26 @@ test(`converted AI images load offline beside or below ${subject} explanations a
     assert.deepEqual(desktop.loaded, [800, 533, 600, 533]);
     assert.ok(desktop.masks.every(mask => mask.includes('linear-gradient')));
     if (subject === 'biology') {
-        assert.deepEqual(desktop.widths, [800, 320, 600, 320]);
+        assert.deepEqual([desktop.widths[0], desktop.widths[1], desktop.widths[3]], [800, 320, 320]);
+        assert.ok(desktop.widths[2] >= 320 && desktop.widths[2] < 600, `1200: the side image shrinks within its track (${desktop.widths[2]})`);
         for (const width of [1440, 1920]) {
             await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
             const wideScreen = await layout();
             assert.deepEqual(wideScreen.widths, [800, 320, 600, 320], `${width}: diagrams use source width without upscaling`);
             assert.ok(wideScreen.first.fits && wideScreen.third.fits && wideScreen.wide.fits);
-            assert.ok(wideScreen.first.beside && wideScreen.third.beside && wideScreen.wide.below);
+            assert.ok(wideScreen.first.beside && wideScreen.third.beside && wideScreen.wide.beside && wideScreen.wide.footerClear);
             assert.equal(wideScreen.overflow, false);
             await capture(`images-${width}`);
         }
+        for (const [width, beside] of [[1023, false], [1024, true]]) {
+            await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+            const boundary = await layout();
+            assert.equal(boundary.wide.beside, beside, `${width}: wide diagram placement`);
+            assert.equal(boundary.wide.below, !beside, `${width}: stacked below the text`);
+            assert.ok(boundary.widths[2] >= 320 && boundary.wide.fits && !boundary.overflow, `${width}: readable diagram fits`);
+        }
+        await client.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
+        await layout();
     }
     assert.deepEqual(desktop.alts, ['Pražský hrad nad řekou.', 'Otevřené okno hradní kanceláře.', 'Shromáždění stavů v sále.', 'Král v zimním plášti.']);
     assert.deepEqual(desktop.captions, ['Praha kolem roku 1618', 'Okno kanceláře', null, null]);
@@ -134,7 +144,8 @@ test(`converted AI images load offline beside or below ${subject} explanations a
     assert.ok(desktop.introFigure);
     assert.deepEqual([desktop.first.float, desktop.third.float, desktop.wide.float], ['right', 'left', 'none']);
     assert.ok(desktop.first.beside && desktop.third.beside && desktop.first.footerClear && desktop.third.footerClear, JSON.stringify(desktop));
-    assert.ok(desktop.wide.below && desktop.wideOrder && desktop.wide.fits, JSON.stringify(desktop.wide));
+    assert.ok((subject === 'biology' ? desktop.wide.beside && desktop.wide.footerClear : desktop.wide.below) &&
+        desktop.wideOrder && desktop.wide.fits, JSON.stringify(desktop.wide));
     assert.equal(desktop.cards, lesson.chunks.length);
     assert.equal(desktop.overflow, false);
     const show = selector => evaluate(`scrollTo(0, document.querySelector('${selector}').getBoundingClientRect().top + scrollY -
@@ -171,6 +182,7 @@ test(`converted AI images load offline beside or below ${subject} explanations a
             assert.ok(responsive.first.fits && responsive.third.fits && responsive.wide.fits, `${width}: all figures fit`);
             assert.ok(responsive.widths.every((size, index) => size <= responsive.loaded[index]), `${width}: no upscaling`);
             assert.equal(responsive.overflow, false, `${width}: no horizontal overflow`);
+            assert.ok(responsive.wide.below, `${width}: wide diagram stacks below the text`);
             if (width <= 550) {
                 assert.deepEqual([responsive.first.float, responsive.third.float], ['none', 'none']);
                 assert.ok(responsive.first.above && responsive.third.above);

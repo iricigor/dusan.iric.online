@@ -85,7 +85,7 @@ WebP files in `<lesson-id>-img` next to `<lesson-id>.html`, never embedded.
 `tools\tutor-website\images.js` validates the folder and its `manifest.json`
 (Czech alt/caption, generation prompt) and converts generated PNGs; the page
 shows one shared AI note, portrait images beside the text and wider images
-below it. See `tools\tutor-website\docs\images.md`. Maths and English reject images.
+below it (biology places wider images beside the text from 1024px). See `tools\tutor-website\docs\images.md`. Maths and English reject images.
 Follow tutor-biology's labelled-diagram rules and biology-specific AI note;
 history's illustration guidance is unchanged.
 Use the generator README's metadata shapes, responsive behavior and limits.

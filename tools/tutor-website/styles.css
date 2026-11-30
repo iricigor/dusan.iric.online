@@ -204,6 +204,16 @@ body[data-subject="biology"] .lesson-figure-portrait { width: min(38%, 20rem); }
 .lesson-figure-end { float: right; margin-left: 1.25rem; }
 .lesson-figure-start { float: left; margin-right: 1.25rem; }
 #learning-content .card:has(> .lesson-figure-portrait) > :is(.hint, .learning-card-footer) { clear: both; }
+/* Wide screens: biology diagrams sit beside the text; the image track shrinks to 20rem before the card stacks. */
+@media (min-width: 64rem) {
+    body[data-subject="biology"] #learning-content .card:has(> .lesson-figure-wide) {
+        display: grid; grid-template-columns: minmax(28rem, 1fr) minmax(20rem, 37.5rem); column-gap: 2rem; align-items: start; }
+    body[data-subject="biology"] #learning-content .card:has(> .lesson-figure-wide) > * { grid-column: 1 / -1; }
+    body[data-subject="biology"] #learning-content .card:has(> .lesson-figure-wide) > .hint-prompt { grid-column: 1; grid-row: 2; }
+    body[data-subject="biology"] #learning-content .card:has(> .lesson-figure-wide) > .hint { grid-column: 1; grid-row: 3; }
+    body[data-subject="biology"] #learning-content .card:has(> .lesson-figure-wide) > .lesson-figure-wide {
+        grid-column: 2; grid-row: 2 / span 2; justify-self: center; margin: .5rem 0 0; }
+}
 .ai-note { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
 @media (max-width: 550px) {
     .lesson-figure-portrait { float: none; width: min(100%, 13rem); margin: 0 auto 1rem; }

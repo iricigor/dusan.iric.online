@@ -97,10 +97,12 @@ Use one rounded sans-serif font with full Czech diacritics, such as Nunito
 ExtraBold, at one size per orientation; accented letters must not fall back to
 another font. Plan source lettering for the actual displayed
 width, not merely the PNG resolution; compare it with the adjacent lesson text.
-Wide biology diagrams use their intrinsic width up to fifty rem and the card
-width, without upscaling; portrait diagrams grow to twenty rem on desktop and
+On screens at least 1024px wide, wide biology diagrams sit beside the text at
+up to their intrinsic width (600px), never narrower than twenty rem; below
+1024px they stack under the text, up to fifty rem and the card width. Neither
+layout upscales. Portrait diagrams keep alternating sides, grow to twenty rem on desktop and
 stack at up to sixteen rem on narrow screens. Verify readable labels at narrow
-sizes without oversized lettering on desktop.
+sizes and at the 1024px side-by-side minimum, without oversized lettering on desktop.
 Review the actual Studuj page at 1440px and 1920px desktop widths and 375px
 mobile width, at normal browser zoom. Check the organism, lettering and pointer
 targets, not merely the source resolution. Avoid excessive blank space within
