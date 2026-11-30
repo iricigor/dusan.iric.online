@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..', '..', '..');
 const directory = path.join(root, '.github', 'agents');
-const names = ['tutor-common', 'tutor-history', 'tutor-maths', 'tutor-english', 'tutor-website'];
+const names = ['tutor-common', 'tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english', 'tutor-website'];
 const profiles = names.map(name => {
     const text = fs.readFileSync(path.join(directory, `${name}.agent.md`), 'utf8');
     const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]+)$/);
@@ -35,7 +35,7 @@ test('tutor profiles have consistent names and documented frontmatter fields', (
 
 test('subject tutors are opt-in and internal helpers allow only programmatic selection', () => {
     profiles.forEach(({ name, header }) => {
-        const subject = ['tutor-history', 'tutor-maths', 'tutor-english'].includes(name);
+        const subject = ['tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english'].includes(name);
         assert.match(header, new RegExp(`^user-invocable: ${subject}$`, 'm'));
         assert.match(header, new RegExp(`^disable-model-invocation: ${subject}$`, 'm'));
         const tools = header.match(/^tools: (.+)$/m);
@@ -50,7 +50,7 @@ test('subject and website profiles explicitly load common guidance and handoff i
     profiles.filter(profile => profile.name !== 'tutor-common').forEach(({ body }) => {
         assert.ok(body.includes('Read `.github\\agents\\tutor-common.agent.md` first'));
     });
-    for (const name of ['tutor-history', 'tutor-maths', 'tutor-english']) {
+    for (const name of ['tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english']) {
         const { body } = profiles.find(profile => profile.name === name);
         assert.ok(body.includes('`.github\\agents\\tutor-website.agent.md`'));
     }
@@ -86,7 +86,7 @@ test('subjects author JSON only and website owns shared page behavior and techni
         }
         assert.ok(body.includes('name/nickname'), `${name}: common name requirement`);
     }
-    for (const name of ['tutor-history', 'tutor-maths', 'tutor-english']) {
+    for (const name of ['tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english']) {
         const body = profiles.find(profile => profile.name === name).body.replace(/\s+/g, ' ');
         assert.ok(body.includes('Follow tutor-common\'s "Responsibility and handoff" and "Drafts, review, and publication" sections.'),
             `${name}: shared handoff and approval reference`);
@@ -192,8 +192,27 @@ test('common owns shared pedagogy and workflow without duplicating website techn
     assert.ok(maths.includes('not length `2000 m`'));
 });
 
+test('biology guidance prioritizes school-level teaching and verified labelled educational diagrams', () => {
+    const common = profiles.find(profile => profile.name === 'tutor-common').body.replace(/\s+/g, ' ');
+    assert.ok(common.includes('Accept useful age-appropriate simplifications'));
+    assert.ok(common.includes('not just the main teaching text'));
+    const biology = profiles.find(profile => profile.name === 'tutor-biology').body.replace(/\s+/g, ' ');
+    for (const rule of ['not exceptions', 'textbook', 'at most one detailed',
+        'Czech text explanations', 'pointer endpoint',
+        'after WebP conversion', 'narrow screens', 'biology-specific',
+        'at least one in five images in portrait orientation',
+        'strictly more than half', 'Count illustrated chunks',
+        'full Czech diacritics', 'final displayed width',
+        'never hand-drawn primitive shapes', 'generic, cartoonish',
+        "Keep the page's faded edges"]) {
+        assert.ok(biology.toLowerCase().includes(rule.toLowerCase()), rule);
+    }
+    assert.doesNotMatch(biology, /Ask for no text or lettering|contract has no lesson illustrations/);
+    assert.ok(profiles.find(profile => profile.name === 'tutor-history').body.includes('no text, no lettering'));
+});
+
 test('website owns numerical task quotas while subjects retain educational difficulty definitions', () => {
-    for (const name of ['tutor-common', 'tutor-history', 'tutor-maths', 'tutor-english']) {
+    for (const name of ['tutor-common', 'tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english']) {
         const body = profiles.find(profile => profile.name === name).body;
         assert.ok(body.includes('authoringRequirements'), name);
         assert.ok(body.includes('quizModes'), name);
@@ -203,7 +222,7 @@ test('website owns numerical task quotas while subjects retain educational diffi
     const website = profiles.find(profile => profile.name === 'tutor-website').body;
     assert.ok(website.includes('bank-size requirements'));
     assert.ok(website.includes('supported legacy banks valid'));
-    for (const name of ['tutor-history', 'tutor-maths', 'tutor-english']) {
+    for (const name of ['tutor-history', 'tutor-biology', 'tutor-maths', 'tutor-english']) {
         const body = profiles.find(profile => profile.name === name).body;
         for (const level of ['Easy', 'Medium', 'Hard']) assert.ok(body.includes(`**${level}:**`), name);
     }

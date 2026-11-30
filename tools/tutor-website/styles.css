@@ -6,6 +6,7 @@
     --violet: #7036b0; --teal: #087574;
     --history-accent: #80551d; --maths-accent: #086e79; --english-accent: #a34400;
     --history-paper: #f9f0dd; --maths-paper: #eaf4f7;
+    --biology-accent: #28613b; --biology-paper: #eff6e9;
     --fun: #955900; --fun-paper: #fff0c2;
     --shell: 1400px; --measure: 46em; --gutter: 1rem;
     /* Distance from the viewport edge to the shell; header, panel, bookmark and highlight palette align to it. */
@@ -20,6 +21,7 @@
         --violet: #d7b1ff; --teal: #77dfda;
         --history-accent: #e2c28f; --maths-accent: #8bd5df; --english-accent: #ffb675;
         --history-paper: #2c2e2f; --maths-paper: #1e343f;
+        --biology-accent: #a3d6aa; --biology-paper: #24352b;
         --fun: #ffd47b; --fun-paper: #46371f;
     }
 }
@@ -31,9 +33,11 @@
     --violet: #d7b1ff; --teal: #77dfda;
     --history-accent: #e2c28f; --maths-accent: #8bd5df; --english-accent: #ffb675;
     --history-paper: #2c2e2f; --maths-paper: #1e343f;
+    --biology-accent: #a3d6aa; --biology-paper: #24352b;
     --fun: #ffd47b; --fun-paper: #46371f;
 }
 body[data-subject="history"] { --subject-accent: var(--history-accent); --subject-paper: var(--history-paper); --subject-pattern: radial-gradient(color-mix(in srgb, var(--subject-accent) 8.5%, transparent) .675px, transparent .9px); --subject-pattern-size: 5px 7px; }
+body[data-subject="biology"] { --subject-accent: var(--biology-accent); --subject-paper: var(--biology-paper); --subject-pattern: radial-gradient(color-mix(in srgb, var(--subject-accent) 6%, transparent) .675px, transparent .9px); --subject-pattern-size: 5px 7px; }
 body[data-subject="maths"] { --subject-accent: var(--maths-accent); --subject-paper: var(--maths-paper); --subject-pattern: linear-gradient(color-mix(in srgb, var(--subject-accent) 8.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--subject-accent) 8.5%, transparent) 1px, transparent 1px); --subject-pattern-size: 1rem 1rem; }
 body[data-subject="english"] { --subject-accent: var(--english-accent); --subject-paper: var(--card); --subject-pattern: linear-gradient(transparent 97%, color-mix(in srgb, var(--subject-accent) 4%, transparent) 97%); --subject-pattern-size: 100% 1.75rem; }
 body[data-subject="english"] .original-note.callout-note { --callout: var(--subject-accent); }
@@ -183,6 +187,8 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
     mask-composite: intersect; }
+body[data-subject="biology"] .lesson-figure-wide { width: min(100%, 20rem); }
+body[data-subject="biology"] .lesson-figure-wide img { width: 100%; max-height: none; }
 #learning-content .card:has(> .lesson-figure-portrait) :is(.callout, blockquote) { display: flow-root; }
 .lesson-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
 .lesson-figure-wide { width: fit-content; }
@@ -195,6 +201,7 @@ summary { cursor: pointer; color: var(--primary); padding: .35rem 0; min-height:
 .ai-note { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
 @media (max-width: 550px) {
     .lesson-figure-portrait { float: none; width: min(100%, 13rem); margin: 0 auto 1rem; }
+    body[data-subject="biology"] .lesson-figure-portrait { width: min(100%, 16rem); }
     .lesson-figure img { max-height: 20rem; }
 }
 .learning-progress { display: flex; align-items: center; gap: .75rem; padding: .25rem 0; font-size: .85rem; }

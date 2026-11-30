@@ -342,7 +342,7 @@ function initializeTutorLearning(lesson, subject) {
             for (const correction of corrections.filter(item => block.text.includes(item.quote))) {
                 const start = block.text.indexOf(correction.quote);
                 source.append(document.createTextNode(block.text.slice(offset, start)));
-                const mark = definitionButton(correction.quote, correction.title || 'Historická oprava', correction.explanation,
+                const mark = definitionButton(correction.quote, correction.title || subject.correctionTitle || 'Historická oprava', correction.explanation,
                     correction.kind === 'spellingVariant' ? 'correction correction-variant' : 'correction', '🔎');
                 mark.title = correction.title ? `${correction.title}: ${correction.explanation}` : correction.explanation;
                 source.append(mark);

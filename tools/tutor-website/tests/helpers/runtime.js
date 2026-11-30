@@ -78,7 +78,7 @@ function page(subject = 'history', stored = [], lessonOverride) {
     delete source.timeline;
     const shared = path.join(__dirname, '..', '..');
     const template = fs.readFileSync(path.join(shared, 'template.html'), 'utf8')
-        .replace('@@TIMING@@', subject === 'history' ? '<div id="bonus"><div id="bonus-bar"></div></div>' : '');
+        .replace('@@TIMING@@', ['history', 'biology'].includes(subject) ? '<div id="bonus"><div id="bonus-bar"></div></div>' : '');
     assert.doesNotMatch(template, /type="checkbox"|id="speed"/);
     const elements = new Map([...template.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, new Element()]));
     elements.get('lesson-data').textContent = JSON.stringify(source);
@@ -106,7 +106,7 @@ function page(subject = 'history', stored = [], lessonOverride) {
     let now = 0;
     let serial = 0;
     const intervals = new Map();
-    const storageKey = `${subject}-tutor:v${subject === 'history' ? 1 : source.version === 4 ? 4 : 2}:${source.id}`;
+    const storageKey = `${subject}-tutor:v${subject === 'history' ? 1 : subject === 'biology' ? 6 : source.version === 4 ? 4 : 2}:${source.id}`;
     const storage = new Map([[storageKey, JSON.stringify(stored)]]);
     const documentListeners = {};
     const windowListeners = new Map();

@@ -30,7 +30,7 @@ Never silently translate originals or repair educational content.
 
 ## Owned contracts and current capabilities
 
-All subjects use the shared contract (history version 6, maths version 4, English version 6) in
+All subjects use the shared contract (history/biology version 6, maths version 4, English version 6) in
 `tools\tutor-website\lesson.schema.json`, `tools\tutor-website\validate.js`
 and `tools\tutor-website\README.md`. Read these and the subject's prepared
 example before advising or building. The shared builder is
@@ -44,8 +44,9 @@ The browser-tab favicon stays unchanged. Both decorative webpage marks use
 the transparent, theme-aware inline fragment
 `tools\tutor-website\webpage-logo.svg`, embedded without an opaque tile.
 Do not retrofit published pages.
-History, maths and English content/assessment adapters live alongside them in
-`history.js`, `maths.js` and `english.js`. Prepared lesson sources live in
+History, biology, maths and English content/assessment adapters live alongside them in
+`history.js`, `biology.js`, `maths.js` and `english.js`. History and biology
+share the knowledge-content adapter in `knowledge.js`. Prepared lesson sources live in
 `tools\tutor-website\examples`. Keep common presentation and lifecycle changes in the
 shared assets, not in per-subject copies. The independent Gems workflow is
 not an asset dependency; its selectively adapted design is documented in the
@@ -78,13 +79,15 @@ quiz scores and resets on reload. History may optionally supply `timeline`
 events linked by zero-based chunk index, with reviewed event years and optional
 birth/death brackets. No timeline metadata means no rail or reserved space;
 keep old lesson JSON valid. Preserve card order while sorting timeline nodes.
-History may also reference AI illustrations by file name only: `topicImage`
+History and biology may also reference AI images by file name only: `topicImage`
 for a Studuj introduction and at most one chunk `image`. They are separate
 WebP files in `<lesson-id>-img` next to `<lesson-id>.html`, never embedded.
 `tools\tutor-website\images.js` validates the folder and its `manifest.json`
 (Czech alt/caption, generation prompt) and converts generated PNGs; the page
 shows one shared AI note, portrait images beside the text and wider images
-below it. See `tools\tutor-website\docs\images.md`. Other subjects reject images.
+below it. See `tools\tutor-website\docs\images.md`. Maths and English reject images.
+Follow tutor-biology's labelled-diagram rules and biology-specific AI note;
+history's illustration guidance is unchanged.
 Use the generator README's metadata shapes, responsive behavior and limits.
 The generator supports guided learning examples and separate quiz practice, exact typed
 answer evaluation, partial scoring, grades and named per-lesson browser-session
@@ -103,6 +106,15 @@ answers are supported; arbitrary symbolic answer evaluation and interactive geom
 Disclose these limitations.
 Never coerce maths into history-specific content or assessment rules.
 Any other unsupported subject or operation must receive an explicit explanation.
+
+Biology v6: read `tools\tutor-website\docs\biology.md` and its plants/animals
+default before building. It shares history's reviewed-content shapes,
+assessment, speed bonus and optional image pipeline, without `year` or timeline.
+Use separate `biology-tutor:v6` results and the shared green paper in both themes.
+Confirm source transcription, preserving main numbering and nested subpoints.
+Follow tutor-common's school-level teaching policy across corrections, glossary
+and questions. Do not substitute historical biographies or English listening
+policies for biology.
 
 English v6 (v5 plus optional `multiChoice`) is documented in `tools\tutor-website\docs\english.md`; read it and
 `tools\tutor-website\examples\my-collections.json` before authoring or building.
@@ -212,8 +224,8 @@ with unconditional numeric equivalence. V1/v2 inputs use compatibility policies
 that preserve historical spelling/year tolerance and maths notation restrictions.
 They share grade thresholds and easy-to-hard quiz progression, randomizing
 only within each difficulty. Keep subject themes in the shared stylesheet using
-trusted subject selectors: sepia/amber paper grain for history, blue/teal graph
-paper for maths, orange accents and lined paper for English. Cover entire
+trusted subject selectors: sepia/amber paper grain for history, green field-notebook
+paper for biology, blue/teal graph paper for maths, orange accents and lined paper for English. Cover entire
 original/learning cards (headings and padding included) with softly visible
 textures at moderate strength, not strips behind paragraphs. Preserve
 semantic callouts and neutral quiz/results backgrounds, and support dark mode.
@@ -334,7 +346,7 @@ The caller sends these named fields in its custom-agent request:
 | Field | Meaning |
 |-------|---------|
 | `operation` | `capabilities` or `build` |
-| `subject` | `history`, `maths` or `english` |
+| `subject` | `history`, `biology`, `maths` or `english` |
 | `artifactDirectory` | Absolute caller session artifact directory; required for a build |
 | `inputPath` | Absolute lesson JSON path inside that directory; required for a build |
 | `outputPath` | Absolute new `.html` path inside that directory; required for a build |

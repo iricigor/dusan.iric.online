@@ -12,22 +12,23 @@ const { IMAGE_LIMITS, MANIFEST, imageFolderName, referencedImages, loadLessonIma
 const PUBLICATION_ORIGIN = 'https://dusan.iric.online/';
 
 function capabilities(subject) {
-    if (!['history', 'maths', 'english'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
+    if (!['history', 'maths', 'english', 'biology'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
+    const knowledge = subject === 'history' || subject === 'biology';
     const levels = ['easy', 'medium', 'hard'];
     const modes = subject === 'maths' ? PROGRESSIVE_MODES : MODES;
     return {
-        subject, version: { history: 6, maths: 4, english: 6 }[subject], language: 'cs-CZ', standalone: true,
+        subject, version: { history: 6, maths: 4, english: 6, biology: 6 }[subject], language: 'cs-CZ', standalone: true,
         tabs: ['original', 'learning', 'quiz', 'print'], tabGroups: { learn: ['original', 'learning'], test: ['quiz', 'print'] },
         playerNameRequired: true,
         schemaPath: path.join(__dirname, 'lesson.schema.json'),
         validatorPath: path.join(__dirname, 'validate.js'),
         builderPath: __filename,
         contractPath: path.join(__dirname, 'README.md'),
-        examplePath: path.join(__dirname, 'examples', { history: 'defenestrace.json', maths: 'zlomky-a-prevody-delky.json', english: 'my-collections.json' }[subject]),
+        examplePath: path.join(__dirname, 'examples', { history: 'defenestrace.json', maths: 'zlomky-a-prevody-delky.json', english: 'my-collections.json', biology: 'rostliny-a-zivocichove.json' }[subject]),
         generation: 'lesson-and-quiz',
         assessment: 'available',
         authoringRequirements: {
-            taskUnit: subject === 'history' ? 'question' : 'whole-exercise',
+            taskUnit: knowledge ? 'question' : 'whole-exercise',
             minimumTasks: 30,
             minimumByDifficulty: Object.fromEntries(levels.map((level, index) =>
                 [level, Math.max(...Object.values(modes).map(mix => mix[index]))])),
@@ -44,21 +45,21 @@ function capabilities(subject) {
             ...(subject === 'maths' ? {} : { multipleSelection: {
                 type: 'multiChoice', answerField: 'correctAnswers', indexBase: 0, options: 4, optional: true, minimumPerLesson: 0,
                 correctByDifficulty: { easy: { min: 4, max: 4 }, medium: { min: 1, max: 3 } }, hard: false,
-                forbiddenFields: ['answer', 'acceptedAnswers', 'assessment', ...(subject === 'history' ? ['year'] : ['answerLanguage', 'words', 'direction'])],
+                forbiddenFields: ['answer', 'acceptedAnswers', 'assessment', ...(knowledge ? ['year'] : ['answerLanguage', 'words', 'direction'])],
                 scoring: 'max(0, selectedCorrect - selectedIncorrect) / correctCount of the question points, rounded to whole points',
                 emptySelection: 'rejected-without-locking',
-                ...(subject === 'history' ? { speedBonus: 'fully-correct-only' } : {})
+                ...(knowledge ? { speedBonus: 'fully-correct-only' } : {})
             } }),
-            preferredTaskRange: { min: subject === 'history' ? 50 : 30, max: 100 },
+            preferredTaskRange: { min: knowledge ? 50 : 30, max: 100 },
             minimumTasksEnforcedByValidator: false
         },
         quizModes: Object.fromEntries(Object.entries(modes).map(([mode, mix]) =>
             [mode, Object.fromEntries(levels.map((level, index) => [level, mix[index]]))])),
-        timing: subject === 'history' ? 'mandatory-speed-bonus-before-15000ms' : 'none',
+        timing: knowledge ? 'mandatory-speed-bonus-before-15000ms' : 'none',
         answerDuration: 'active-answering-only-excludes-feedback-and-hidden-quiz',
         inlineHighlighting: { colors: [...colors], tabs: ['original', 'learning'], childStorage: 'tab-session-including-reloads' },
         optionalTimeline: subject === 'history',
-        ...(subject === 'history' ? { images: {
+        ...(knowledge ? { images: {
             source: 'ai-generated-illustrations', placements: ['topic', 'chunk'], maxPerChunk: 1, recommendedChunkCoverage: 0.5,
             format: 'webp', maxWidth: IMAGE_LIMITS.longSide, maxHeight: IMAGE_LIMITS.shortSide,
             maxPortraitWidth: IMAGE_LIMITS.shortSide, maxPortraitHeight: IMAGE_LIMITS.longSide, maxBytes: IMAGE_LIMITS.maxBytes,
@@ -78,7 +79,7 @@ function capabilities(subject) {
 }
 
 function getPublicationUrl(subject, lessonId, publicationPath = `test/${lessonId}.html`) {
-    if (!['history', 'maths', 'english'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
+    if (!['history', 'maths', 'english', 'biology'].includes(subject)) throw new Error(`Unsupported subject: ${subject}`);
     if (typeof publicationPath !== 'string' || publicationPath.startsWith('/') ||
         /[?#\\]/.test(publicationPath) || !publicationPath.endsWith('.html')) {
         throw new Error('publicationPath must be a relative .html path under the site root');
@@ -169,7 +170,7 @@ if (require.main === module) {
     try {
         const [operation, argument, ...extra] = process.argv.slice(2);
         if (extra.length || !argument || !['capabilities', 'build'].includes(operation)) {
-            throw new Error('Usage: node tools\\tutor-website\\build.js capabilities <history|maths|english> OR build <handoff.json>');
+            throw new Error('Usage: node tools\\tutor-website\\build.js capabilities <history|maths|english|biology> OR build <handoff.json>');
         }
         const result = operation === 'capabilities' ? capabilities(argument) : build(JSON.parse(fs.readFileSync(argument, 'utf8')));
         console.log(JSON.stringify(result, null, 2));

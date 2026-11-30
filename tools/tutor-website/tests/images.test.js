@@ -9,6 +9,7 @@ const { build, capabilities, renderLesson } = require('../build.js');
 const { validateLesson } = require('../validate.js');
 const { IMAGE_LIMITS, readWebpSize, convertToWebp } = require('../images.js');
 const history = require('../examples/defenestrace.json');
+const biology = require('../examples/rostliny-a-zivocichove.json');
 const { mathsLesson } = require('./fixture.js');
 
 // Header-only lossless WebP: enough for build-time validation, not for decoding.
@@ -46,7 +47,7 @@ function setup(t, { lesson = illustrated(), files = { 'topic.webp': webp(800, 53
     if (entries) fs.writeFileSync(path.join(images, 'manifest.json'), JSON.stringify(entries));
     const inputPath = path.join(directory, `${lesson.id}.json`);
     fs.writeFileSync(inputPath, JSON.stringify(lesson));
-    const request = { operation: 'build', subject: 'history', artifactDirectory: directory, inputPath, outputPath: path.join(directory, `${lesson.id}.html`) };
+    const request = { operation: 'build', subject: lesson.subject || 'history', artifactDirectory: directory, inputPath, outputPath: path.join(directory, `${lesson.id}.html`) };
     return { directory, images, request, lesson };
 }
 
@@ -70,7 +71,7 @@ test('WebP headers report lossy, lossless and extended dimensions and reject oth
     assert.throws(() => readWebpSize(webp(10, 10).subarray(0, 40)), /RIFF size/);
 });
 
-test('history lessons accept optional image file names; other subjects and invalid names are rejected', () => {
+test('history lessons accept optional image file names; unsupported subjects and invalid names are rejected', () => {
     assert.equal(validateLesson('history', illustrated()).topicImage, 'topic.webp');
     for (const name of ['Topic.webp', 'topic.png', 'img/topic.webp', '../topic.webp', 'topic image.webp', 'https://x.cz/a.webp']) {
         assert.throws(() => validateLesson('history', { ...illustrated(), topicImage: name }), /topicImage/, name);
@@ -78,10 +79,39 @@ test('history lessons accept optional image file names; other subjects and inval
     const duplicate = illustrated();
     duplicate.chunks[1].image = 'topic.webp';
     assert.throws(() => validateLesson('history', duplicate), /used only once/);
-    assert.throws(() => validateLesson('maths', { ...mathsLesson(), topicImage: 'topic.webp' }), /history-only/);
+    assert.throws(() => validateLesson('maths', { ...mathsLesson(), topicImage: 'topic.webp' }), /only for history and biology/);
     assert.equal(capabilities('history').images.format, 'webp');
     assert.equal(capabilities('history').images.embedded, false);
     assert.equal(capabilities('maths').images, undefined);
+});
+
+test('biology reuses guarded topic and chunk images without adding years or changing lesson data', t => {
+    const lesson = structuredClone(biology);
+    lesson.topicImage = 'topic.webp';
+    lesson.chunks[0].image = 'rostlina.webp';
+    lesson.chunks[6].image = 'plody.webp';
+    const entries = {
+        'topic.webp': { alt: 'Rostliny a živočichové.', prompt: 'Simple educational diagram' },
+        'rostlina.webp': { alt: 'Kořen, stonek, list a květ s popisky.', caption: 'Části rostliny', prompt: 'Labelled plant diagram' },
+        'plody.webp': { alt: 'Švestka, jablko a rajče v řezu.', prompt: 'Labelled fruit diagram' }
+    };
+    const { request, images } = setup(t, {
+        lesson, entries,
+        files: { 'topic.webp': webp(800, 533), 'rostlina.webp': webp(450, 600), 'plody.webp': webp(600, 450) }
+    });
+    assert.equal(validateLesson('biology', lesson), lesson);
+    assert.deepEqual(capabilities('biology').images, capabilities('history').images);
+    assert.throws(() => renderLesson('biology', lesson), /Lesson images need/);
+    assert.throws(() => build({ ...request, outputPath: path.join(request.artifactDirectory, 'other.html') }), /must be built as/);
+    const result = build(request);
+    assert.equal(result.imageDirectory, fs.realpathSync(images));
+    assert.deepEqual(result.images.sort(), Object.keys(entries).sort());
+    const html = fs.readFileSync(request.outputPath, 'utf8');
+    assert.deepEqual(JSON.parse(html.match(/id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/)[1]), lesson);
+    assert.equal(JSON.parse(html.match(/id="lesson-images" type="application\/json">([\s\S]*?)<\/script>/)[1]).files['rostlina.webp'].alt, entries['rostlina.webp'].alt);
+    assert.doesNotMatch(html, /data:image\/webp/);
+    lesson.chunks[1].image = 'rostlina.webp';
+    assert.throws(() => validateLesson('biology', lesson), /used only once/);
 });
 
 test('build links verified images from <lesson-id>-img without embedding them or changing exported lesson data', t => {

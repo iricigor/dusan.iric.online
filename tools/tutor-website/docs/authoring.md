@@ -8,6 +8,7 @@ From the repository root in PowerShell:
 
 ```powershell
 node tools\tutor-website\build.js capabilities history
+node tools\tutor-website\build.js capabilities biology
 node tools\tutor-website\build.js capabilities maths
 node tools\tutor-website\build.js capabilities english
 node tools\tutor-website\build.js build "C:\session-artifacts\handoff.json"
@@ -24,18 +25,21 @@ Unsupported subjects/operations fail with a nonzero exit code, not a fallback.
 `examplePath` identifies prepared, reusable default lesson JSON for all subjects.
 The structural test fixture is not teaching material. All subjects use
 **`tools\tutor-website\lesson.schema.json`** and `validate.js`;
-capabilities selects history v6, progressive maths v4 or English v6.
+capabilities selects history/biology v6, progressive maths v4 or English v6.
 Common fields and definitions have one source; conditional subject sections
 preserve their different teaching and assessment needs.
 
 | Subject | Contract | Output now |
 |---|---|---|
 | History | Shared v6, history section | Original text, factual review/corrections, learning, quiz (including optional multiple selection) and session results |
+| Biology | Shared v6, reviewed knowledge section | Czech source/review/corrections, learning, history-style quiz without year questions, separate session results |
 | Maths | Shared v4, maths section | Original material, guided worked examples, separate quiz practice, exact checking, untimed quizzes, partial scoring and named session results |
 | English | Shared v6, English section | Czech guidance, English learning, writing/translation/listening/multiple-selection exercises, untimed quizzes and named session results |
 
 See [English v6](english.md) for bilingual source handling, topic-only content
 size, exercise shapes, local speech requirements and bounded typo policies.
+See [Biology v6](biology.md) for biological review, source numbering and
+the plants/animals sample.
 
 Legacy history v1 and maths v2 JSON remain accepted without rewriting source
 material. Compatibility is limited to lesson data and grading, not old tool
@@ -55,9 +59,9 @@ symbolic answer evaluation and interactive geometry remain unsupported.
 
 `authoringRequirements` is guidance for new lesson authors, not an additional
 structural validator rule. `minimumTasks` is 30 for each subject, counting
-history questions or whole maths/English exercises (`taskUnit`), never maths answer
+history/biology questions or whole maths/English exercises (`taskUnit`), never maths answer
 fields. History `minimumByDifficulty` remains 2/5/3 and its recommendation 6/15/9.
-History and English `authoringRequirements.multipleSelection` describes the
+History, biology and English `authoringRequirements.multipleSelection` describes the
 optional v6 `multiChoice` format (four options, easy 4/4 or medium 1–3
 correct, `minimumPerLesson: 0`). It counts toward its difficulty like any other task.
 Maths v4 minimums are 3/4/3, with at least two medium `choice` and two medium
@@ -71,7 +75,7 @@ For custom source material, use enough guided examples to teach its concepts or
 agree the count with the user. A short topic-only input defaults to six examples,
 unless agreed otherwise. Never pad teaching to match the quiz-bank quota.
 Explicit prepared-default requests still reuse their reviewed JSON unchanged.
-For substantial history material, `preferredTaskRange` is 50–100; maths uses
+For substantial history/biology material, `preferredTaskRange` is 50–100; maths uses
 30–100. Material must support useful distinct tasks: never pad to reach a count.
 `minimumTasksEnforcedByValidator: false` distinguishes the new-authoring total
 from structural validation; the validator still enforces sufficient tasks for every mode.
@@ -85,6 +89,7 @@ numerical entries in every v4 run. These come from the runtime, not authored
 lesson configuration. Selection remains random without
 replacement within each level and presents easy → medium → hard.
 History's hard-mode year guarantee and subject scoring/timing are unchanged.
+Biology uses the same mixes and speed bonus, without a year guarantee.
 English uses 1/1/1, 1/2/2 and 2/5/3 without a year guarantee or speed bonus;
 its recommendation is 6/15/9 and preferred bank range 30-100.
 
@@ -96,6 +101,7 @@ asks for a default/example, it reuses `capabilities.examplePath`:
 | Subject | Prepared source | Topic |
 |---|---|---|
 | History | `tools\tutor-website\examples\defenestrace.json` | Od defenestrace k Bílé hoře |
+| Biology | `tools\tutor-website\examples\rostliny-a-zivocichove.json` | Rostliny a živočichové – příprava na minutovky |
 | Maths | `tools\tutor-website\examples\zlomky-a-prevody-delky.json` | Zlomky a převody jednotek délky |
 | English | `tools\tutor-website\examples\my-collections.json` | Moje sbírky a věci doma (A1) |
 
@@ -190,6 +196,9 @@ failed verification; ask before substituting foreign-language references.
 Mark corrections with an exact, uniquely occurring quote, its zero-based original
 section, explanation and listed source URL. Describe sourced additions in
 `review`, use simple Czech, teach every quiz answer, and avoid duplicate padding.
+Across subject tutors, teach the core concept at the learner's school level.
+Do not flag harmless age-appropriate simplifications merely because exceptions
+exist; reserve short corrections for genuine errors or essential misunderstandings.
 At each person's first mention in authored teaching content, explain their
 title/role, birth–death dates, father and, where relevant, reign dates and
 territory. Verify the biography against consulted references and disclose

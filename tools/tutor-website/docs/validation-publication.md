@@ -59,10 +59,10 @@ Both hosted runs used Node 22 and Chrome; runner variability still applies.
 
 ### Prepared example artifacts
 
-After validation, it discovers all three current defaults through `capabilities`,
+After validation, it discovers all four current defaults through `capabilities`,
 copies their JSON into the runner's temporary directory, and uses the guarded
-shared builder to generate `history.html`, `maths.html` and `english.html`. Download the
-separate **history-example**, **maths-example** and **english-example** artifacts from the workflow
+shared builder to generate `history.html`, `maths.html`, `english.html` and `biology.html`. Download the
+separate **history-example**, **maths-example**, **english-example** and **biology-example** artifacts from the workflow
 run (their names end with the run-attempt number). Each ZIP contains one
 standalone HTML file. A separate, checkout-free reporting job posts a **new**
 PR comment on every run/attempt, with all download links and the validation-run
@@ -87,7 +87,7 @@ all families on one Releases page.
 The merge workflow validates and builds the **actual merged commit**, not the
 PR head or an unrelated newer `main`. A separate job downloads those exact
 validated artifacts and creates the release at that commit with **history.html**,
-**maths.html** and **english.html** as raw HTML assets. Downloads do not require unpacking a ZIP
+**maths.html**, **english.html** and **biology.html** as raw HTML assets. Downloads do not require unpacking a ZIP
 and are not subject to the Actions artifact retention limit. Automatic tutor
 releases use PR-based tags rather than guessing semantic-version increments,
 and `--latest=false` avoids replacing the repository's overall latest release.

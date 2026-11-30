@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Shared tutor lessons: history v6, maths v4, English v6 (legacy support)",
+  "title": "Shared tutor lessons: history/biology v6, maths v4, English v6 (legacy support)",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "id", "topic", "audience", "original", "glossary"],
   "properties": {
     "version": { "enum": [1, 2, 3, 4, 5, 6] },
-    "subject": { "enum": ["history", "maths", "english"] },
+    "subject": { "enum": ["history", "maths", "english", "biology"] },
     "language": { "const": "cs-CZ" },
     "id": { "$ref": "#/$defs/id" },
     "topic": { "$ref": "#/$defs/text" },
@@ -157,6 +157,26 @@
   "allOf": [
     {
       "if": { "anyOf": [
+        { "required": ["subject"], "properties": { "subject": { "const": "history" } } },
+        { "not": { "required": ["subject"] } }
+      ] },
+      "then": { "properties": { "questions": { "items": {
+        "if": { "properties": { "difficulty": { "const": "hard" } } },
+        "then": { "required": ["year"] }
+      } } } }
+    },
+    {
+      "if": { "required": ["subject"], "properties": { "subject": { "const": "biology" } } },
+      "then": {
+        "properties": {
+          "version": { "const": 6 },
+          "questions": { "items": { "not": { "required": ["year"] } } }
+        },
+        "not": { "required": ["timeline"] }
+      }
+    },
+    {
+      "if": { "anyOf": [
         { "properties": { "version": { "const": 5 } } },
         { "required": ["subject"], "properties": { "subject": { "const": "english" } } }
       ] },
@@ -171,7 +191,7 @@
       },
       "else": {
         "properties": {
-          "subject": { "enum": ["history", "maths"] },
+          "subject": { "enum": ["history", "maths", "biology"] },
           "original": { "items": { "not": { "anyOf": [
             { "required": ["panelDescription"] }, { "required": ["group"] }
           ] } } },
@@ -199,7 +219,7 @@
       "then": {
         "required": ["subject", "language", "subtitle"],
         "properties": {
-          "subject": { "enum": ["history", "english"] },
+          "subject": { "enum": ["history", "english", "biology"] },
           "questions": { "items": {
             "if": { "properties": { "type": { "const": "multiChoice" } } },
             "else": { "required": ["assessment"] }
@@ -507,7 +527,7 @@
         {
           "if": { "properties": { "difficulty": { "const": "hard" } } },
           "then": {
-            "required": ["acceptedAnswers", "year"],
+            "required": ["acceptedAnswers"],
             "properties": { "type": { "const": "text" } },
             "not": { "anyOf": [{ "required": ["options"] }, { "required": ["answer"] }] }
           }
