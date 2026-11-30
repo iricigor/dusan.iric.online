@@ -4,11 +4,6 @@
     "caption": "Semeno obsahuje zárodek a zásobní látky. Při klíčení vznikají kořen, stonek a první listy.",
     "prompt": "Unlettered primary-school botany textbook illustration on plain white in a naturally tall portrait composition. Show a single germinating common bean seed with two large pale cotyledons remaining at mid-height, a green shoot rising from between them to two small true leaves at the top, and one main root growing downwards with finer side roots beneath. Botanically plausible continuous young plant, seed coat partly retained on one cotyledon. Large central plant occupies most of the vertical canvas, with clear side gutters. Realistic finely painted educational illustration, not a photograph, cartoon or primitive clip-art. Absolutely no text, labels, numbers, arrows, lettering, brackets or watermark. Czech typography will be added later."
   },
-  "vnitrni-kostra-v2.webp": {
-    "alt": "Lidská kostra: lebka, páteř, hrudní koš, pánev a kloubově spojené končetiny.",
-    "caption": "Lebka chrání mozek, páteř míchu a hrudní koš srdce a plíce. Kostra se svaly umožňuje pohyb.",
-    "prompt": "An UNLETTERED accurate primary-school biology textbook illustration on a plain white background: one complete human skeleton standing upright, frontal view, both arms slightly separated, both hands and both legs visible. Skull with jaw, continuous spine, anatomically coherent rib cage with sternum, pelvis, jointed arm and leg bones, feet. Natural pale ivory painted educational anatomy, calm and not frightening, not cartoon or primitive clip art, portrait composition. Keep empty side margins. ABSOLUTELY NO TEXT anywhere: no labels, no letters, no numbers, no legend, no brackets, no arrows, no captions and no watermark. The image is solely the skeleton; the entire background is empty white. All typography will be added later by a different tool."
-  },
   "pomocne-dychani-zelvy-v2.webp": {
     "alt": "Vodní želva nadechuje vzduch plícemi. Detail u kořene ocasu označuje kloaku.",
     "caption": "Plíce jsou hlavní dýchací orgán želvy. Některým vodním želvám pomáhá přijímat kyslík také výstelka kloaky.",
@@ -78,5 +73,10 @@
     "alt": "Pět skupin obratlovců: kapr, žába, ještěrka, sýkora a pes.",
     "caption": "Ryby mají žábry, obojživelníci žijí ve vodě i na souši, plazi mají šupiny, ptáci peří a savci kojí mláďata.",
     "prompt": "Create one unlettered primary-school zoology textbook comparison plate on plain white, landscape. Arrange exactly five separate realistic animals in two balanced rows, with clear blank space beneath each for labels: top row left common carp with barbels and correct fins, top row center green frog with four limbs, top row right common wall lizard with four legs and a long tail; bottom row left great tit bird with yellow breast, black head and white cheeks, bottom row right ordinary brown domestic dog with four legs. Specific species identifiable, accurate anatomy and proportions, finely painted natural textbook quality, not generic cartoons, not a photo or primitive clip art. No environmental scene. Keep outer 10 percent white margin. Intended later Czech labels ryby, obojživelníci, plazi, ptáci, savci correspond respectively. Render no text, lettering, arrows, symbols or watermark."
+  },
+  "kostra-psa-v2.webp": {
+    "alt": "Kostra psa z boku uvnitř světlého průsvitného těla psa: lebka, páteř pokračující až do ocasu, hrudní koš, pánev a čtyři kloubově spojené končetiny.",
+    "caption": "Kostra je uvnitř těla. Lebka chrání mozek, páteř míchu a hrudní koš srdce a plíce. Ocas psa tvoří obratle.",
+    "prompt": "Step 1: An UNLETTERED accurate primary-school biology textbook illustration on a plain white background, landscape composition: one complete skeleton of a medium-sized dog (like a labrador) standing on all four legs, clean side view facing left, with anatomically correct skull, continuous spine to the tail tip, rib cage, shoulder blade, pelvis and four jointed legs with paws; pale ivory painted educational anatomy; no text. Step 2 (edit of step 1): keep the skeleton exactly as it is and add a pale, semi-transparent body of a short-haired light golden labrador around it, X-ray-style textbook overlay following the natural outline of head with ears, neck, chest, belly, back, legs, paws and full tail, with the skeleton clearly visible through it; plain white background; ABSOLUTELY NO TEXT, labels, arrows or watermark."
   }
 }
