@@ -115,11 +115,47 @@ test('biology runtime renders learning and finishes every mode with separate res
     assert.equal(runtime.records().length, 3);
 });
 
+test('biology structure groups canonical learning sentences into introduced lists', () => {
+    const source = structuredClone(lesson);
+    const chunk = source.chunks[1];
+    chunk.structure = [{ type: 'text', sentences: [0] }, { type: 'numbered', sentences: [1, 2] },
+        { type: 'text', sentences: [3] }, { type: 'bulleted', sentences: [4, 5] }];
+    assert.equal(chunk.sentences.length, 6);
+    const count = chunk.sentences.length;
+    assert.equal(validateLesson('biology', source), source);
+    for (const structure of [
+        [{ type: 'numbered', sentences: [0, 1] }, { type: 'text', sentences: [...Array(count).keys()].slice(2) }],
+        [{ type: 'text', sentences: [0] }, { type: 'bulleted', sentences: [1, 2] }, { type: 'numbered', sentences: [...Array(count).keys()].slice(3) }],
+        [{ type: 'text', sentences: [0] }, { type: 'bulleted', sentences: [1] }, { type: 'text', sentences: [...Array(count).keys()].slice(2) }],
+        [{ type: 'text', sentences: [0] }, { type: 'bulleted', sentences: [2, 1, ...[...Array(count).keys()].slice(3)] }],
+        [{ type: 'text', sentences: [0] }, { type: 'bulleted', sentences: [1, 2] }]
+    ]) {
+        chunk.structure = structure;
+        assert.throws(() => validateLesson('biology', source), /Invalid biology lesson/);
+    }
+    const history = structuredClone(require('../examples/defenestrace.json'));
+    history.chunks[0].structure = [{ type: 'text', sentences: [0] }, { type: 'text', sentences: [...Array(history.chunks[0].sentences.length).keys()].slice(1) }];
+    assert.throws(() => validateLesson('history', history), /Invalid lesson/);
+});
+
+test('biology runtime renders structured sentences as real lists with canonical text', () => {
+    const source = structuredClone(lesson);
+    const chunk = source.chunks[0];
+    chunk.structure = [{ type: 'text', sentences: [0] }, { type: 'numbered', sentences: [...Array(chunk.sentences.length).keys()].slice(1) }];
+    const card = page('biology', [], source).get('learning-content').querySelectorAll('[data-learning-card]')[0];
+    const prompt = card.querySelector('.hint-prompt');
+    assert.equal(prompt.querySelectorAll('p')[0].textContent, chunk.sentences[0]);
+    assert.deepEqual(prompt.querySelectorAll('li').map(item => item.textContent), chunk.sentences.slice(1));
+    assert.equal(prompt.querySelector('ol').classList.contains('learning-list'), true);
+});
+
 test('biology explicit Czech answers and partial selections share the existing scoring contract', () => {
     const recall = lesson.questions.find(question => question.id === 'h-oplozeni');
     assert.equal(scoreAnswer(recall, 'OPLODNENI', 14999).total, 60);
     assert.equal(scoreAnswer(recall, 'oplození', 15000).total, 30);
     assert.equal(scoreAnswer(recall, 'opylení', 0).total, 0);
+    const seed = lesson.questions.find(question => question.id === 'h-semeno');
+    for (const answer of ['semeno', 'semínko', 'seminko']) assert.equal(scoreAnswer(seed, answer, 15000).total, 30, answer);
     const multiple = lesson.questions.find(question => question.id === 'm-vstupy');
     assert.equal(scoreAnswer(multiple, [0], 0).total, 10);
     assert.equal(scoreAnswer(multiple, [0, 1], 0).total, 40);

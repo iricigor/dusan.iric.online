@@ -109,3 +109,54 @@ test('biology default runs offline with preserved source, learning, corrections 
     assert.deepEqual(exceptions, []);
     assert.deepEqual(network, []);
 });
+
+test('biology structured learning lists keep canonical highlights, glossary and hint order', {
+    skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification'
+}, async t => {
+    const { directory, client, evaluate, exceptions, network } = await openBrowser(t);
+    const lesson = structuredClone(defaultLesson);
+    const chunk = lesson.chunks[1];
+    chunk.structure = [{ type: 'text', sentences: [0] }, { type: 'bulleted', sentences: [1, 2] },
+        { type: 'text', sentences: [3] }, { type: 'numbered', sentences: [4, 5] }];
+    const joined = chunk.sentences.join(' ');
+    lesson.highlights = [{ target: 'chunks.1.sentences', quote: 'korunu. Keř', color: 'green' },
+        { target: 'chunks.1.sentences', quote: 'jabloň stromu', color: 'blue' }];
+    const file = path.join(directory, 'structured.html');
+    fs.writeFileSync(file, renderLesson('biology', lesson));
+    await client.send('Page.navigate', { url: pathToFileURL(file).href });
+    for (let attempt = 0; attempt < 100; attempt++) {
+        if (await evaluate('document.querySelectorAll("[data-learning-card]").length === 16')) break;
+        await delay(20);
+    }
+    await evaluate("window.switchTutorTab('learning')");
+    const structure = await evaluate(`(() => {
+        const prompt = document.querySelector('#learning-chunk-1 .hint-prompt');
+        const toggle = document.querySelector('#learning-chunk-1 .hint-toggle');
+        return {
+            toggleAfter: Boolean(prompt.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING) && !prompt.contains(toggle),
+            blocks: [...prompt.children].map(child => child.tagName + ':' + child.textContent.replace(/\\s+/g, ' ').trim()),
+            items: [...prompt.querySelectorAll('li')].map(item => item.textContent.trim()),
+            marks: [...prompt.querySelectorAll('mark')].map(mark => mark.textContent),
+            glossary: prompt.querySelectorAll('.term').length > 0,
+            other: document.querySelectorAll('#learning-chunk-0 .learning-list').length
+        };
+    })()`);
+    assert.equal(structure.toggleAfter, true);
+    assert.deepEqual(structure.blocks.map(block => block.split(':')[0]), ['P', 'UL', 'P', 'OL']);
+    assert.deepEqual(structure.items, chunk.sentences.filter((_, index) => [1, 2, 4, 5].includes(index)));
+    assert.deepEqual(structure.marks, ['korunu.', 'Keř', 'jabloň stromu']);
+    assert.ok(structure.glossary);
+    assert.equal(structure.other, 0);
+    assert.ok(joined.includes('korunu. Keř'));
+    for (const width of [375, 1440]) {
+        await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false, String(width));
+        assert.ok(await evaluate(`(() => {
+            const list = document.querySelector('#learning-chunk-1 ul').getBoundingClientRect();
+            const card = document.getElementById('learning-chunk-1').getBoundingClientRect();
+            return list.left > card.left && list.right <= card.right;
+        })()`), String(width));
+    }
+    assert.deepEqual(exceptions, []);
+    assert.deepEqual(network, []);
+});

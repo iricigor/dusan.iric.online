@@ -681,6 +681,8 @@ test('learning progress, optional timelines and authored/child highlights preser
     };
     const tab = async name => {
         await evaluate(`document.querySelector('[data-tab="${name}"]').click(); document.getAnimations().forEach(animation => animation.finish())`);
+        // Tab updates run inside an asynchronous view transition; wait for the panel instead of a fixed delay.
+        for (let attempt = 0; attempt < 100 && await evaluate(`document.getElementById('${name}').hidden`); attempt++) await delay(20);
         await delay(30);
     };
     const select = async (target, start, end, rootIndex = 0) => {

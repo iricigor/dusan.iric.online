@@ -112,6 +112,8 @@ default before building. It shares history's reviewed-content shapes,
 assessment, speed bonus and optional image pipeline, without `year` or timeline.
 Use separate `biology-tutor:v6` results and the shared green paper in both themes.
 Confirm source transcription, preserving main numbering and nested subpoints.
+Biology chunks may use the optional `structure` field for Studuj lists; keep
+its validator invariants and canonical sentence highlighting (see biology.md).
 Follow tutor-common's school-level teaching policy across corrections, glossary
 and questions. Do not substitute historical biographies or English listening
 policies for biology.

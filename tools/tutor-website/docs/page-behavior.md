@@ -323,7 +323,7 @@ Unsupported targets, missing/ambiguous quotes and invalid colors fail validation
 | Supported target | Source text |
 |---|---|
 | `original.<index>.text` | Whole original section, including its canonical paragraph separators |
-| `chunks.<index>.sentences` / `.explanation` | History summary sentences joined by one space, or its hint |
+| `chunks.<index>.sentences` / `.explanation` | History summary sentences joined by one space, or its hint; biology lists from optional `structure` keep the same joined text and offsets |
 | `chunks.<index>.paragraphs.<index>.text` | Optional history learning paragraph |
 | `examples.<index>.prompt` / `.hint` / `.answer` | Maths worked-example text |
 | `examples.<index>.steps.<index>.calculation` / `.explanation` | Maths worked steps |

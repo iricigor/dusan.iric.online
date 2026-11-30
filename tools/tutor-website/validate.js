@@ -149,6 +149,19 @@ function validateLesson(subject, lesson) {
             errors.push(`$.original[${index}].paragraphs: text joined by blank lines must exactly preserve the original section text`);
         }
     });
+    (lesson.chunks || []).forEach((chunk, index) => {
+        if (!chunk.structure) return;
+        const at = `$.chunks[${index}].structure`;
+        const order = chunk.structure.flatMap(block => block.sentences);
+        if (order.length !== chunk.sentences.length || order.some((sentence, position) => sentence !== position)) {
+            errors.push(`${at}: blocks must use every sentence index exactly once, in order`);
+        }
+        chunk.structure.forEach((block, position) => {
+            if (block.type === 'text') return;
+            if (chunk.structure[position - 1]?.type !== 'text') errors.push(`${at}[${position}]: a list must follow an introductory text block`);
+            if (block.sentences.length < 2) errors.push(`${at}[${position}]: a list needs at least two items`);
+        });
+    });
     if (subject === 'english' && !lesson.original.some(section => section.panelDescription)) {
         for (const key of ['comicIntroduction', 'comicGuidance']) {
             if (Object.hasOwn(lesson, key)) errors.push(`$.${key}: requires an original comic panel with panelDescription`);

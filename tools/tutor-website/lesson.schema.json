@@ -122,6 +122,16 @@
           "icon": { "$ref": "#/$defs/icon" },
           "sentences": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/text" } },
           "explanation": { "$ref": "#/$defs/text" },
+          "structure": {
+            "type": "array", "minItems": 2,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["type", "sentences"],
+              "properties": {
+                "type": { "enum": ["text", "numbered", "bulleted"] },
+                "sentences": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } }
+              }
+            }
+          },
           "image": { "$ref": "#/$defs/imageFile" },
           "audio": { "$ref": "#/$defs/englishAudio" },
           "paragraphs": { "$ref": "#/$defs/paragraphs" }
@@ -173,7 +183,8 @@
           "questions": { "items": { "not": { "required": ["year"] } } }
         },
         "not": { "required": ["timeline"] }
-      }
+      },
+      "else": { "properties": { "chunks": { "items": { "not": { "required": ["structure"] } } } } }
     },
     {
       "if": { "anyOf": [
