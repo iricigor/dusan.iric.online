@@ -1,0 +1,57 @@
+{
+  "topic.webp": {
+    "alt": "Starý dřevěný rozhlasový přijímač na kuchyňském stole vedle hrnku a utěrky. Za oknem s krajkovou záclonou je večerní město.",
+    "caption": "Rádio byl ve válce důležitý zdroj zpráv",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Landscape scene: a 1940s Central European family kitchen table with an old wooden tabletop valve radio receiver (rounded wooden cabinet, round cloth speaker grille, two knobs), a simple ceramic cup and a folded cloth beside it, a window with lace curtain behind, evening lamplight. No people. No text, no lettering, no numbers, no logos, no symbols on the radio."
+  },
+  "bitva-o-britanii.webp": {
+    "alt": "Tři britská stíhací letadla Hurricane letí v řadě nad zelenými poli a bílými křídovými útesy u moře.",
+    "caption": "Stíhačky Hurricane nad pobřežím Anglie",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Landscape scene, summer 1940 over southern England: three British Hawker Hurricane fighter planes (single-engine propeller monoplanes, camouflage green and brown upper surfaces, RAF blue-white-red roundels without any letters) flying in formation high above green fields and white chalk cliffs by the sea, soft clouds, peaceful and calm, no explosions, no smoke, no fire. No text, no lettering, no numbers, no squadron codes."
+  },
+  "zivot-v-protektoratu.webp": {
+    "alt": "Dlážděná ulice starého města se starou červenou tramvají. Lidé v kabátech a kloboucích jdou zády k nám, na vzdálené budově visí červená vlajka.",
+    "caption": "Ulice velkého města za protektorátu",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Landscape scene: a quiet cobblestone street in an old Central European city around 1940, baroque and art nouveau houses, an old red-and-cream city tram from the 1930s, a few small generic period figures seen from behind or far away wearing coats and hats, a plain flag hanging on a distant official building as a dark red shape with no visible symbol, grey sky, calm subdued mood. No text, no lettering, no signs with writing, no numbers, no symbols."
+  },
+  "kufr-na-nadrazi.webp": {
+    "alt": "Starý hnědý kožený kufr stojí sám na prázdném mlhavém nástupišti. Na kufru leží dětská pletená šála.",
+    "caption": "Opuštěný kufr na nádraží",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Portrait format: a single old brown leather suitcase from the 1940s with worn corners and a leather strap, standing alone on an empty railway station platform, a child's small knitted scarf lying on top of it, soft mist and a distant empty railway track behind, quiet and sad but gentle mood, no people, no trains. No text, no lettering, no numbers, no names written on the suitcase, no labels."
+  },
+  "osvobozeni.webp": {
+    "alt": "Radostní lidé v pražské ulici mávají větvičkami šeříku. Z okna visí československá vlajka, v dálce je Pražský hrad.",
+    "caption": "Praha vítá svobodu v květnu 1945",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Landscape scene: a joyful street in old Prague in May 1945, blooming purple lilac bushes in the foreground, small generic period figures seen from a distance and from behind in 1940s clothes waving and holding lilac branches, old baroque houses with windows open, from one window hangs the flag of Czechoslovakia: upper half white, lower half red, with a blue triangle pointing from the left side (hoist) to the centre. No weapons, no tanks, no soldiers in close-up. No text, no lettering, no numbers."
+  },
+  "terezin.webp": {
+    "alt": "Cihlové hradby pevnosti s klenutou branou, kterou zavírají černobíle pruhovaná vrata. Před branou vede přes vodní příkop dřevěný most.",
+    "caption": "Brána pevnosti Terezín",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Landscape scene: the entrance gate area of an 18th-century fortress seen from outside today, massive red-brown brick ramparts, an arched entrance tunnel with a gate painted in bold black and white diagonal stripes, a grassy moat in front, a quiet empty path leading to the gate, pale sky, calm and solemn mood, no people. No text, no lettering, no inscription above the gate, no numbers."
+  },
+  "lidice.webp": {
+    "alt": "Zelená louka s keři růží v popředí. V dálce na mírném kopci stojí skupina bronzových soch dětí.",
+    "caption": "Sousoší lidických dětí a růže",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Landscape scene: a peaceful green memorial meadow in the Czech countryside today, in the middle distance a large group of small dark bronze statues of children standing together on a gentle grassy slope, seen from far away so no faces are visible, in the foreground blooming rose bushes in soft pink, red and white, a quiet path, soft morning sky, calm, hopeful and solemn mood, no real people. No text, no lettering, no plaques, no numbers."
+  },
+  "kostel-v-resslove-ulici.webp": {
+    "alt": "Žlutý barokní kostel na rohu dlážděné ulice. Dole ve zdi je malé zamřížované okénko, před ním leží květiny a hoří svíčky.",
+    "caption": "Okénko krypty, u kterého lidé zapalují svíčky",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm background, one clear main subject, readable at small sizes, no borders or frames. Portrait format: a tall baroque church in Prague on a street corner, cream-yellow facade with white pilasters, a triangular pediment, tall arched windows and a slender roof with a small bell turret, today's peaceful view, at the base of the side wall a small low rectangular crypt window with a bunch of fresh flowers and a few candles lit in front of it. No people. No text, no lettering, no plaque inscriptions, no numbers."
+  },
+  "dve-fronty.webp": {
+    "alt": "Mapa Evropy jen s pobřežím, bez hranic. Nad průlivem u Británie proti sobě letí britské a německé letadlo. Na východě vede od Baltu k Černému moři červený pruh fronty, kde stojí proti sobě německý a sovětský tank.",
+    "caption": "Dvě fronty: letadla nad Británií a tanky na východě",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, readable at small sizes, no borders or frames. Landscape format: a simple illustrated map of Europe in the style of an old parchment children's atlas, showing ONLY the coastline: British Isles, Scandinavia, Iberia, Italy, the Balkans, the Baltic Sea and the Black Sea; land in soft beige-green, sea in soft blue. Absolutely no country borders, no internal lines, no rivers, no city markers, no labels. Two front lines, each drawn as a thick, softly curving glowing band in warm red-orange with soft faded, blurred feathered edges on both sides, like a brushstroke glow, not dashed: 1) WEST: a curved band along the English Channel between France and southern England, with only TWO fairly large propeller fighter planes flying above it, one on each side, facing each other, no explosions. 2) EAST: a curved band running from north to south through Eastern Europe, from near the Gulf of Finland down to the Black Sea, gently bowing eastward; on the west side ONE large grey WWII tank pointing east, on the east side ONE large green WWII tank pointing west, facing each other across the band, a small soft puff of grey smoke, no fire, no people. Planes and tanks clearly visible and big relative to the map, toy-like and friendly. Calm, clear, educational. No text, no lettering, no numbers, no flags, no symbols."
+  },
+  "gabcik-a-kubis.webp": {
+    "alt": "Dva mladí vojáci v hnědozelených uniformách a lodičkách s popruhy padákového postroje. Vlevo nižší Jozef Gabčík s tmavými vlasy, vpravo vyšší Jan Kubiš se světlejšími vlnitými vlasy.",
+    "caption": "Jozef Gabčík (vlevo) a Jan Kubiš (vpravo)",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm plain background, readable at small sizes, no borders or frames. Portrait format: two young Czechoslovak soldiers in 1941 standing side by side, shown from the waist up, calm and serious friendly expressions, both clean-shaven, no glasses. Both wear plain khaki British-style 1940s battledress army uniforms (short waist-length blouse with two breast pockets with buttoned flaps, collar), a khaki side cap (garrison cap) tilted on the head, and a light canvas parachute harness strap over the shoulders. Left man: shorter and stockier, round face, dark brown hair combed back, dark eyes. Right man: taller and slimmer, longer narrow face, light brown wavy hair, gentle smile. Behind them a soft blurred sky. No weapons. No text, no lettering, no badges with writing, no shoulder titles, no numbers, no flags."
+  },
+  "karel-polacek.webp": {
+    "alt": "Muž s tmavými vlnitými vlasy v tmavém obleku a kravatě sedí u stolu s knihami a plnicím perem. Ruku má zamyšleně opřenou o hlavu.",
+    "caption": "Spisovatel Karel Poláček",
+    "prompt": "Soft hand-painted children's book illustration, warm slightly sepia palette, gentle light, simple calm plain background, one clear main subject, readable at small sizes, no borders or frames. Portrait format: a Czech writer from the 1930s, a man about 40 years old, shown from the chest up, round full face, dark wavy hair combed back from the forehead, clean-shaven, no glasses, dark thoughtful eyes with a slight gentle smile, wearing a dark suit jacket, white shirt and dark tie, one hand raised thoughtfully to the side of his head, an old wooden desk with a few books and a fountain pen in soft focus below. No text, no lettering, no writing on the books or paper, no numbers."
+  }
+}

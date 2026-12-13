@@ -39,7 +39,8 @@ test('the catalogue groups every lesson and clearly separates archives', () => {
     const expected = [
         ...moves.map(([, to]) => to),
         'history/defenestrace.html',
-        'history/prvni-ceskoslovenska-republika.html'
+        'history/prvni-ceskoslovenska-republika.html',
+        'history/druha-svetova-valka.html'
     ];
     const lessonLinks = [...catalogue.matchAll(/href="\/((?:history|maths|english)\/[^"]+\.html)"/g)]
         .map(match => match[1]);
