@@ -36,7 +36,11 @@ test('every moved lesson has a direct permanent redirect to a published page', (
 });
 
 test('the catalogue groups every lesson and clearly separates archives', () => {
-    const expected = [...moves.map(([, to]) => to), 'history/defenestrace.html'];
+    const expected = [
+        ...moves.map(([, to]) => to),
+        'history/defenestrace.html',
+        'history/prvni-ceskoslovenska-republika.html'
+    ];
     const lessonLinks = [...catalogue.matchAll(/href="\/((?:history|maths|english)\/[^"]+\.html)"/g)]
         .map(match => match[1]);
     assert.deepEqual(lessonLinks.sort(), expected.sort());
