@@ -209,6 +209,32 @@ Review and source information remain in the embedded lesson metadata, not a
 visible Ověření a doplnění card. Exact-quote factual correction popovers remain.
 Use the website-owned task counts returned by capabilities. History's
 educational difficulty definitions remain in the history tutor profile.
+The history tutor also audits every substantive source point against the actual
+rendered **Studuj** teaching, not just against quiz coverage. Equivalent
+age-appropriate explanations count; presence only in Text, glossary, quiz,
+answer feedback or hidden metadata does not. Report missing/partly taught points
+with their original section and exact source quotation, importance
+(essential/useful/optional) and a brief age/topic-based reason. Fill essential
+gaps in newly authored drafts, then repeat the rendered review; do not pad
+teaching or quizzes with peripheral details. Preserve incorrect originals and
+teach verified corrections separately. Review-only requests report recommended
+changes without silently editing; prepared defaults remain unchanged and any
+gaps are disclosed for a separately approved revision. Topic-only requests
+cannot support a full-source comparison. Include coverage findings, essential
+gaps filled and remaining limitations in the user-facing review, not a new
+visible review card. Structural/technical validation cannot prove coverage.
+
+History original text supports optional two-level grouping using
+`original[].group` for a source main heading and `heading` for its subsection.
+Set `group` on the first subsection only; subsequent sections stay in that
+group until the next `group`. Sections before the first group stay ungrouped.
+The main heading is an accessible h2 and its subsection cards use h3 headings.
+Preserve wording, numbering and reading order, including introductory text;
+confirm the hierarchy with image transcriptions and do not invent groups for
+flat material. See the [original grouping contract](content-contract.md#original-text-grouping).
+Check corrections/highlights against the final section array whenever authoring
+splits material into subsections. Group metadata itself never changes indices.
+
 The prepared bank contains 6 easy, 15 medium and 9 hard questions, with teaching
 extended through the post-battle changes and the Thirty Years' War. Request
 more material if the required useful questions cannot be supported; never pad

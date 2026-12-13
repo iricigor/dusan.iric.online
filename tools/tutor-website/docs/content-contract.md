@@ -28,7 +28,8 @@ Original section styles and original paragraph styles also allow `important`
 labels remain outside source text and the existing exact blank-line reconstruction
 and correction boundaries are unchanged. See the
 [Důležité example and motion rules](page-behavior.md#motivation-semantic-paragraphs-and-motion).
-Authors cannot supply animation, HTML, CSS or grouping fields.
+Authors cannot supply animation, HTML or CSS. Original source grouping is
+available only for history and English, as described below.
 
 For maths v4, `examples` contains 1–100 guided teaching objects. The count follows
 source coverage or user agreement; topic-only lessons default to six as exposed
@@ -105,3 +106,40 @@ No automatic migration or reinterpretation occurs. History v1/v3 remains unchang
 
 Read [assessment policies and exact answer formats](assessment.md) for
 full/partial credit, canonical typed answers and legacy compatibility.
+
+## Original-text grouping
+
+History (including supported legacy versions) and English accept an optional
+plain-text `original[].group`. It starts a main section at that array entry;
+all following original sections belong to it until another entry supplies
+`group`. Set it only at group boundaries, even when titles repeat. Entries
+before the first group remain ungrouped. Maths and biology still reject this
+field, and history still rejects English-only panel descriptions.
+
+For example, the following history excerpt uses a main heading and two source
+subheadings (it illustrates original metadata only, not a complete lesson):
+
+```json
+[
+  {
+    "group": "13. PRVNÍ ČESKOSLOVENSKÁ REPUBLIKA",
+    "heading": "OBYVATELÉ PRVNÍ REPUBLIKY",
+    "text": "V Československé republice žili kromě Čechů a Slováků také národnostní menšiny."
+  },
+  {
+    "heading": "PRŮMYSL",
+    "text": "Hospodářsky nejrozvinutější byly Čechy a Morava."
+  }
+]
+```
+
+The renderer uses a named section with a main h2 and subsection-card h3 headings;
+ungrouped cards keep their existing h2 headings. This is presentation metadata,
+not nested lesson data: original text, order, styled-paragraph reconstruction,
+correction `section` numbers and `original.<index>.text` highlight targets are
+unchanged. Group labels render as inert text, never HTML. Do not copy headings
+out of preserved text merely to restyle an existing lesson. When transcribing
+new material, preserve headings and numbering in the appropriate heading fields,
+retain introductory passages in order, and assign references against the final
+section array. Source grouping is optional; existing ungrouped lessons require
+no migration and keep their original presentation.

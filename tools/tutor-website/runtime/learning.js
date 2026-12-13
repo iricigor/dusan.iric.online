@@ -313,7 +313,7 @@ function initializeTutorLearning(lesson, subject) {
     subject.renderOriginalIntroduction?.(context, lesson);
     let originalGroup;
     lesson.original.forEach((section, index) => {
-        if (lesson.subject === 'english' && section.group) {
+        if (section.group) {
             originalGroup = node('section', undefined, 'lesson-section source-group');
             const title = node('h2', section.group, 'lesson-section-heading');
             title.id = `original-group-${index}`;
