@@ -6,6 +6,43 @@ const lesson = require('../examples/defenestrace.json');
 const mathsLesson = require('../examples/zlomky-a-prevody-delky.json');
 const { page } = require('./helpers/runtime.js');
 
+test('history groups retain ordered subsection cards, original text and correction indices', () => {
+    for (const legacy of [false, true]) {
+        const source = structuredClone(lesson);
+        if (legacy) {
+            source.version = 1;
+            delete source.subject;
+            source.questions.forEach(question => { delete question.assessment; });
+        }
+        source.original[1].group = 'Povstání a válka';
+        source.original[4].group = 'Povstání a válka';
+        const runtime = page('history', [], source);
+        const container = runtime.get('original-content');
+        const groups = container.querySelectorAll('.source-group');
+        assert.equal(groups.length, 2, 'an explicit group starts a new section even when its label repeats');
+        assert.equal(container.children[0].tag, 'article');
+        assert.equal(container.children[0].querySelector('h2').querySelector('.heading-text').textContent, source.original[0].heading);
+        assert.deepEqual(groups.map(group => group.getAttribute('aria-labelledby')), ['original-group-1', 'original-group-4']);
+        groups.forEach((group, index) => {
+            assert.equal(group.querySelector('h2').id, group.getAttribute('aria-labelledby'));
+            assert.equal(group.querySelector('h2').textContent, source.original[[1, 4][index]].group);
+            assert.equal(group.querySelectorAll('article').length, 3);
+            assert.equal(group.querySelectorAll('h3').length, 3);
+        });
+        const cards = container.querySelectorAll('article');
+        assert.deepEqual(cards.map(card => card.querySelector('.heading-text').textContent), source.original.map(section => section.heading));
+        assert.deepEqual(cards.map(card => card.querySelector('.original-text').textContent), source.original.map(section => section.text));
+        source.corrections.forEach(correction => {
+            const button = cards[correction.section].querySelector('.correction');
+            assert.equal(button.textContent, correction.quote);
+            assert.equal(button.title, correction.explanation);
+        });
+    }
+    const runtime = page();
+    assert.equal(runtime.get('original-content').querySelectorAll('.source-group').length, 0);
+    assert.equal(runtime.get('original-content').querySelectorAll('h2').length, lesson.original.length);
+});
+
 test('history extra article headings replace only repeated extra paragraph labels', () => {
     const source = structuredClone(lesson);
     source.chunks[0].heading = 'Zajímavost navíc: Další souvislosti';

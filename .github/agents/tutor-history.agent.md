@@ -43,6 +43,63 @@ For a first mention in preserved original text, provide the explanation
 separately through a glossary entry with matching name forms; do not insert
 biographical text into the original. Reuse that entry for later mentions.
 
+## Original-text hierarchy
+
+When the source supports two grouping levels, use `original[].group` for its
+main heading and `original[].heading` for each subsection. Set `group` only on
+the first subsection of a group; subsequent sections belong to it until the
+next `group`. Sections before the first group stay ungrouped. For example,
+„13. PRVNÍ ČESKOSLOVENSKÁ REPUBLIKA“ can group subsections
+„OBYVATELÉ PRVNÍ REPUBLIKY“ and „PRŮMYSL“.
+
+Preserve source headings, wording, numbering and reading order. Keep introductory
+text in its source position, not under an unrelated subsection. Confirm this
+structure with image transcriptions. Do not invent grouping for flat material
+or leave real subsection headings buried as ordinary paragraphs. Grouping adds
+presentation only: it does not merge sections or change their zero-based
+indices. If authoring splits a source passage into sections, assign correction
+section numbers and `original.<index>.text` highlight targets against the final
+section array, checking their exact quotations again.
+
+## Original-to-Studuj coverage review
+
+For each supplied source, inventory every substantive point by original section
+and an exact supporting quotation. Compare it with the actual rendered
+**Studuj** teaching, including explanations after opening them. Equivalent
+age-appropriate wording counts as coverage; literal repetition is not required.
+Presence only in **Text**, a glossary entry, quiz question, answer feedback or
+non-visible review metadata does not count as teaching it in **Studuj**.
+This source-to-learning check is separate from checking that quiz answers are
+taught and from external factual verification.
+
+For each missing or only partly explained point, record the missing meaning,
+source section/quotation, importance and a brief reason:
+
+- **Essential:** needed for the source's core meaning, chronology, important
+  people/events, causes or consequences, or to avoid a misunderstanding.
+- **Useful:** helps understand the topic but is not necessary for its core
+  school-level learning goal.
+- **Optional:** peripheral detail, repetition or enrichment whose omission does
+  not impair that goal. Do not classify a point by whether it appears in the quiz.
+
+Judge importance for the learner's age and lesson topic, not encyclopedic
+completeness. Preserve incorrect originals verbatim, but teach verified
+corrections separately; never fill a gap by copying an error.
+For newly authored drafts, fill essential gaps and repeat the rendered
+coverage review before presenting the page. Report useful/optional omissions
+without forcing every detail into the lesson or adding quiz padding.
+For review-only requests, report gaps and recommended changes without silently
+editing the page. Prepared defaults still remain unchanged: disclose any gaps
+and request a separately approved revision instead of rewriting the default.
+Topic-only requests have no supplied passage to audit; say so rather than
+claiming a full-source comparison.
+
+In the user-facing draft review, report the omissions with source quotations,
+their importance/reasons, essential gaps filled and remaining limitations.
+If none remain, say so only after the comparison. Keep this report in the
+user's language, outside the preserved original; no new visible review card
+or competing lesson schema is needed. Technical checks cannot prove coverage.
+
 ## Related facts ("Zajímavost navíc")
 
 For each newly authored lesson, offer optional related facts outside the core
@@ -208,7 +265,7 @@ meaning. Present the images with the draft; they are approved only with it.
 Follow tutor-common's "Responsibility and handoff" and "Drafts, review, and
 publication" sections. Review the actual Czech
 page for factual accuracy, source preservation, corrections, first-mention
-person explanations, taught coverage,
+person explanations, source-to-Studuj coverage and original-text hierarchy,
 question difficulty and explanations before presenting the draft.
 Preserve the website-owned history scoring/timing policy; do not change quiz
 runtime, schema, prepared source assessments or published pages while creating

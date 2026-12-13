@@ -28,6 +28,77 @@ assert.ok(Number.isSafeInteger(Number(concurrency)), 'TUTOR_BROWSER_CONCURRENCY 
 // Only independent browsers overlap; shared-page scenarios retain their order.
 describe('offline browser coverage', { concurrency: Number(concurrency) }, () => {
 
+test('history source groups retain two heading levels, corrections and source highlights offline', {
+    skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification'
+}, async t => {
+    const { directory, client, evaluate, capture, exceptions, network } = await openBrowser(t);
+    const lesson = structuredClone(history);
+    lesson.original[0].group = 'Povstání a bitva';
+    lesson.original[4].group = 'Důsledky a válka';
+    const file = path.join(directory, 'history-source-groups.html');
+    fs.writeFileSync(file, renderLesson('history', lesson));
+    await client.send('Page.navigate', { url: pathToFileURL(file).href });
+    for (let attempt = 0; attempt < 100; attempt++) {
+        if (await evaluate('document.querySelectorAll(".source-group").length === 2')) break;
+        await delay(20);
+    }
+    assert.deepEqual(await evaluate(`(() => {
+        const cards = [...document.querySelectorAll('#original-content article')];
+        return {
+            groups: [...document.querySelectorAll('.source-group')].map(group => ({
+                heading: group.querySelector('h2').textContent,
+                labelled: group.getAttribute('aria-labelledby') === group.querySelector('h2').id,
+                cards: group.querySelectorAll('article > h3').length
+            })),
+            headings: cards.map(card => card.querySelector('h3 .heading-text').textContent),
+            text: cards.map(card => card.querySelector('.original-text').textContent),
+            highlights: cards.map(card => [...card.querySelectorAll('mark[data-highlight-color]')].map(mark => mark.textContent).join('')),
+            corrections: cards.flatMap((card, section) => [...card.querySelectorAll('.correction')].map(button => ({
+                section, quote: button.textContent, explanation: button.title
+            })))
+        };
+    })()`), {
+        groups: [
+            { heading: lesson.original[0].group, labelled: true, cards: 4 },
+            { heading: lesson.original[4].group, labelled: true, cards: 3 }
+        ],
+        headings: lesson.original.map(section => section.heading),
+        text: lesson.original.map(section => section.text),
+        highlights: lesson.original.map((section, index) => (lesson.highlights || [])
+            .filter(mark => mark.target === `original.${index}.text`).map(mark => mark.quote).join('')),
+        corrections: lesson.corrections.map(({ section, quote, explanation }) => ({ section, quote, explanation }))
+    });
+    for (const correction of lesson.corrections) {
+        await evaluate(`document.querySelectorAll('#original-content article')[${correction.section}].querySelector('.correction').click()`);
+        assert.equal(await evaluate('document.getElementById("definition-text").textContent'), correction.explanation);
+        await evaluate('document.getElementById("definition-close").click()');
+    }
+    for (const width of [320, 760, 1280]) {
+        await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        for (const theme of ['light', 'dark']) {
+            await evaluate(`document.documentElement.dataset.theme = '${theme}'`);
+            assert.deepEqual(await evaluate(`(() => {
+                const groups = [...document.querySelectorAll('.source-group')];
+                return {
+                    overflow: document.documentElement.scrollWidth > innerWidth,
+                    hierarchy: groups.every(group => {
+                        const main = group.querySelector('h2'), sub = group.querySelector('h3');
+                        return parseFloat(getComputedStyle(main).fontSize) > parseFloat(getComputedStyle(sub).fontSize) &&
+                            main.getBoundingClientRect().bottom <= sub.getBoundingClientRect().top;
+                    }),
+                    contained: groups.every(group => [...group.querySelectorAll('article')].every(card => {
+                        const parent = group.getBoundingClientRect(), bounds = card.getBoundingClientRect();
+                        return bounds.left >= parent.left && bounds.right <= parent.right;
+                    }))
+                };
+            })()`), { overflow: false, hierarchy: true, contained: true }, `${width}/${theme}`);
+            await capture(`history-source-groups-${width}-${theme}`);
+        }
+    }
+    assert.deepEqual(exceptions, []);
+    assert.deepEqual(network, []);
+});
+
 test('history extra article labels appear only in the title while callouts stay accessible', {
     skip: !browserPath && 'No local Edge/Chrome; set TUTOR_BROWSER_PATH for browser verification'
 }, async t => {

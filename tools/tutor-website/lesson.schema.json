@@ -203,9 +203,7 @@
       "else": {
         "properties": {
           "subject": { "enum": ["history", "maths", "biology"] },
-          "original": { "items": { "not": { "anyOf": [
-            { "required": ["panelDescription"] }, { "required": ["group"] }
-          ] } } },
+          "original": { "items": { "not": { "required": ["panelDescription"] } } },
           "chunks": { "items": { "not": { "anyOf": [
             { "required": ["chapter"] }, { "required": ["layout"] }
           ] } } }
@@ -214,6 +212,10 @@
           { "required": ["originalNotes"] }, { "required": ["comicIntroduction"] }, { "required": ["comicGuidance"] }
         ] }
       }
+    },
+    {
+      "if": { "required": ["subject"], "properties": { "subject": { "enum": ["maths", "biology"] } } },
+      "then": { "properties": { "original": { "items": { "not": { "required": ["group"] } } } } }
     },
     {
       "if": { "properties": { "version": { "const": 3 } } },

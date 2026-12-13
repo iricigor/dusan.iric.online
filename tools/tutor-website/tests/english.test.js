@@ -277,7 +277,7 @@ test('English grouping and layouts are optional plain-text metadata without chan
     }
     const history = structuredClone(require('../examples/defenestrace.json'));
     for (const [collection, field, value] of [
-        ['original', 'group', 'Skupina'], ['chunks', 'chapter', 'Kapitola'], ['chunks', 'layout', 'reading']
+        ['chunks', 'chapter', 'Kapitola'], ['chunks', 'layout', 'reading']
     ]) {
         const other = structuredClone(history);
         other[collection][0][field] = value;

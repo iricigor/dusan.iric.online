@@ -237,9 +237,9 @@ body[data-subject="biology"] .lesson-figure-portrait { width: min(38%, 20rem); }
 .explored-control:has(:checked) { background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
 body[data-subject="english"] :is(#original-content, #learning-content) .card:not(.callout) { border-color: color-mix(in srgb, var(--border) 65%, var(--card)); box-shadow: none; }
 body[data-subject="english"] #original-content .card:has(.original-card-footer) { margin-bottom: 2rem; }
-body[data-subject="english"] .lesson-section { min-width: 0; margin-block: 0 2.5rem; }
-body[data-subject="english"] .lesson-section-heading { margin: 0 0 1.25rem; padding-top: .5rem; color: var(--text); font-size: 1.5rem; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere; }
-body[data-subject="english"] .lesson-section .card > h3:first-child { margin-top: 0; font-size: 1.15rem; line-height: 1.4; color: var(--primary); }
+body:is([data-subject="english"], [data-subject="history"]) .lesson-section { min-width: 0; margin-block: 0 2.5rem; }
+body:is([data-subject="english"], [data-subject="history"]) .lesson-section-heading { margin: 0 0 1.25rem; padding-top: .5rem; color: var(--text); font-size: 1.5rem; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere; }
+body:is([data-subject="english"], [data-subject="history"]) .lesson-section .card > h3:first-child { margin-top: 0; font-size: 1.15rem; line-height: 1.4; color: var(--primary); }
 body[data-subject="english"] .english-passage { max-width: 70ch; }
 body[data-subject="english"] .english-dialogue p { margin-block: .6rem; }
 body[data-subject="english"] .english-examples p { margin-block: .85rem; }

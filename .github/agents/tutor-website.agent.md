@@ -70,6 +70,8 @@ Never create a competing schema or silently upgrade legacy data or stored scores
 Optional `highlights` uses supported text targets, exact uniquely occurring
 quotes and yellow/blue/green markers on original and learning text. Keep
 source text exact and reject overlapping authored quotes or arbitrary HTML/CSS.
+History and English support `original[].group`: h2 main sections with h3 cards,
+preserving source order and indices. History tutors own source-to-Studuj review.
 The shared `highlights.js` controller also supports child-selected markers and
 removal, preserving definition buttons and saving edits separately in
 tab-scoped sessionStorage, including reloads. Warn explicitly on storage failures.

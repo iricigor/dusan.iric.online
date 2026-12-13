@@ -72,6 +72,44 @@ test('legacy history v1 and maths v2 use the same validator without inventing or
     assert.throws(() => schemaErrors({}, { $ref: './lesson.schema.json' }), /Unsupported schema reference/);
 });
 
+test('history source groups preserve data and references across current and legacy versions', () => {
+    for (const version of [1, 3, 6]) {
+        const lesson = structuredClone(history);
+        lesson.version = version;
+        if (version === 1) {
+            delete lesson.subject;
+            lesson.questions.forEach(question => { delete question.assessment; });
+        }
+        lesson.original[1].group = 'Povstání a bitva';
+        lesson.original[4].group = '</script><img src=x onerror=alert(1)>';
+        const before = structuredClone(lesson);
+        assert.equal(validateLesson('history', lesson), lesson);
+        const html = renderLesson('history', lesson);
+        assert.deepEqual(JSON.parse(html.match(/type="application\/json">([\s\S]*?)<\/script>/)[1]), before);
+        assert.deepEqual(lesson, before);
+        assert.ok(!html.includes(lesson.original[4].group));
+        for (const group of ['', ' ', null, {}, ['Skupina']]) {
+            const invalid = structuredClone(lesson);
+            invalid.original[1].group = group;
+            assert.throws(() => validateLesson('history', invalid), /original\[1\]\.group/);
+        }
+        const invalid = structuredClone(lesson);
+        invalid.corrections[0].section = 0;
+        assert.throws(() => validateLesson('history', invalid), /quote/);
+    }
+    for (const [subject, source] of [
+        ['maths', mathsLesson()], ['biology', require('../examples/rostliny-a-zivocichove.json')]
+    ]) {
+        const lesson = structuredClone(source);
+        lesson.original[0].group = 'Skupina';
+        assert.throws(() => validateLesson(subject, lesson), /forbidden properties/);
+    }
+    const lesson = structuredClone(history);
+    lesson.original[0].group = 'Skupina';
+    lesson.original[0].panelDescription = 'English-only panel metadata';
+    assert.throws(() => validateLesson('history', lesson), /forbidden properties/);
+});
+
 test('semantic paragraphs are shared, plain-text only and reject arbitrary styling fields', () => {
     for (const [subject, source, sectionKey] of [['history', history, 'chunks'], ['maths', mathsLesson(), 'examples']]) {
         for (const style of ['plain', 'note', 'example', 'tip', 'warning', 'comment', 'fun', 'quote']) {
